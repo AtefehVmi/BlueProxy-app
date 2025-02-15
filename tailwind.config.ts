@@ -17,9 +17,35 @@ export default {
         foreground: "var(--foreground)",
         grey: "#787878",
         lightGrey: "#C0C0C033",
+        textLightGrey: "#B1B1B1",
+        borderGrey: "#E2E2E2",
+        grey2: "#F5F5F5",
+        deepBlue: "#10141E",
+        borderGrey2: "#EDEDED",
+        lightBlue: "#1290FF",
       },
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",
+        "auth-bg": "url('/auth/auth-image.jpg')",
+      },
+      maxWidth: {
+        layout: "347px",
+      },
+      fontSize: {
+        xxs: ["10px", "12px"],
+      },
+      boxShadow: {
+        "checkbox-inset": "0px 4px 6.6px -3px rgba(144, 144, 144, 0.25) inset",
+        "auth-shadow":
+          "0px 11px 24px 0px #9999991A, 0px 43px 43px 0px #99999917, 0px 98px 59px 0px #9999990D, 0px 173px 69px 0px #99999903, 0px 271px 76px 0px #99999900",
+        "input-focus":
+          "0px 11px 9px -12px #C5C5C540, 0px 0px 0px 2px #1290FF4D, 0px 12px 7.2px -10px #1290FF40",
+        "input-normal": "0px 11px 9px -12px #C5C5C540",
+        button:
+          "0px 4px 4.4px 0px #191F2F inset, 0px 8px 13px -6px #10141E4A, 0px 1px 0px 0px #05070A",
+      },
+      backdropBlur: {
+        "20": "20px",
       },
     },
   },
