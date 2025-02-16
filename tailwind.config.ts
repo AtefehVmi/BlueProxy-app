@@ -50,6 +50,9 @@ export default {
       backdropBlur: {
         "20": "20px",
       },
+      borderRadius: {
+        "10": "10px",
+      },
     },
   },
 

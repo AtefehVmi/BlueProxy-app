@@ -96,7 +96,7 @@ const SignUpPage = () => {
             <h1 className="text-base text-center leading-5 font-semibold">
               Welcome
             </h1>
-            <p className="text-xs leading-4 text-center font-medium mt-2 text-textLightGrey">
+            <p className="text-xs text-center font-medium mt-2 text-textLightGrey">
               Start using proxies
             </p>
           </div>
@@ -176,7 +176,7 @@ const SignUpPage = () => {
           />
           <label
             htmlFor="remember"
-            className="text-xs leading-4 font-medium cursor-pointer"
+            className="text-xs font-medium cursor-pointer"
           >
             Remember me
           </label>
@@ -187,7 +187,7 @@ const SignUpPage = () => {
         </Button>
       </form>
 
-      <div className="text-center font-medium text-xs leading-4 text-textLightGrey mt-3.5">
+      <div className="text-center font-medium text-xs text-textLightGrey mt-3.5">
         Already have an account?{" "}
         <Link href={"/sign-in"} className="text-lightBlue">
           Sign In

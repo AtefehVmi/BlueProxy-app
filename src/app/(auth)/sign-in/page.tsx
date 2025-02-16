@@ -75,14 +75,14 @@ const SignInPage = () => {
     <div>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-white/75  backdrop-blur-20 shadow-auth-shadow p-3.5 rounded-[10px] border"
+        className="bg-white/75 backdrop-blur-20 shadow-auth-shadow p-3.5 rounded-10 border"
       >
         <div className="flex flex-col gap-4">
           <div>
             <h1 className="text-base text-center leading-5 font-semibold">
               Welcome Back
             </h1>
-            <p className="text-xs leading-4 text-center font-medium mt-2 text-textLightGrey">
+            <p className="text-xs text-center font-medium mt-2 text-textLightGrey">
               Good to see you again
             </p>
           </div>
@@ -146,7 +146,7 @@ const SignInPage = () => {
           />
           <label
             htmlFor="remember"
-            className="text-xs leading-4 font-medium cursor-pointer"
+            className="text-xs font-medium cursor-pointer"
           >
             Remember me
           </label>
@@ -157,7 +157,7 @@ const SignInPage = () => {
         </Button>
       </form>
 
-      <div className="text-center font-medium text-xs leading-4 text-textLightGrey mt-3.5">
+      <div className="text-center font-medium text-xs text-textLightGrey mt-3.5">
         Don&apos;t have an account?{" "}
         <Link href={"/sign-up"} className="text-lightBlue">
           Sign Up

@@ -1,16 +1,18 @@
 import DesktopSidebar from "@/components/DesktopSidebar";
+import Footer from "@/components/Footer";
 import React from "react";
 
 const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
   children,
 }) => {
   return (
-    <div className="bg-white flex flex-col w-full h-screen text-black">
+    <div className="bg-[#F4F4F5] flex flex-col w-full h-screen text-black">
       <div className="flex overflow-hidden">
         <DesktopSidebar />
-        <main className="grow p-5 overflow-y-auto pb-20 lg:pb-0 max-h-[100vh_+_77px] lg:max-h-[100vh_-_77px]">
-          {children}
-        </main>
+        <div className="bg-white mt-9 mb-6 mr-5 rounded-10 w-full">
+          <main className="grow overflow-y-auto max-h-screen">{children}</main>
+          <Footer />
+        </div>
       </div>
     </div>
   );
