@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { ToastContainer } from "react-toastify";
+import { Suspense } from "react";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -22,7 +24,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${instrumentSans.variable} antialiased`}>
-        {children}
+        <ToastContainer
+          position="top-right"
+          toastStyle={{
+            borderRadius: "5px",
+          }}
+          className={"toast-container"}
+        />
+        <Suspense>{children}</Suspense>
       </body>
     </html>
   );

@@ -14,6 +14,7 @@ type CustomProps = {
   label?: string;
   description?: string | React.ReactNode;
   allocateSpaceForDescription?: boolean;
+  labelAdorment?: string;
 };
 
 export type InputTextProps = CustomProps &
@@ -30,6 +31,7 @@ const InputText = (props: InputTextProps) => {
     description,
     startAdornment,
     endAdornment,
+    labelAdorment,
     allocateSpaceForDescription = false,
     onFocus,
     onBlur,
@@ -67,7 +69,7 @@ const InputText = (props: InputTextProps) => {
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex justify-center items-center py-3 rounded-[4px] border border-solid border-borderGrey",
+      "relative flex justify-center items-center py-3.5 rounded-[4px] border border-solid border-borderGrey",
       focus
         ? "border-lightBlue shadow-input-focus"
         : "border-borderGrey shadow-input-normal"
@@ -88,7 +90,16 @@ const InputText = (props: InputTextProps) => {
 
   return (
     <Field className={classes.root}>
-      {label && <Label className={classes.label}>{label}</Label>}
+      {label && (
+        <div className="flex justify-between items-center">
+          <Label className={classes.label}>{label}</Label>
+          {labelAdorment && (
+            <span className="text-xxs font-medium text-lightBlue cursor-pointer">
+              {labelAdorment}
+            </span>
+          )}
+        </div>
+      )}
       <div className={classes.inputWrapper}>
         <span className={classes.startAdornment}>
           {startAdornment && startAdornment}

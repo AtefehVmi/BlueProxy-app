@@ -23,6 +23,7 @@ export default {
         deepBlue: "#10141E",
         borderGrey2: "#EDEDED",
         lightBlue: "#1290FF",
+        borderGrey3: "#F2F2F2",
       },
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",
@@ -41,6 +42,8 @@ export default {
         "input-focus":
           "0px 11px 9px -12px #C5C5C540, 0px 0px 0px 2px #1290FF4D, 0px 12px 7.2px -10px #1290FF40",
         "input-normal": "0px 11px 9px -12px #C5C5C540",
+        "outlined-button":
+          "0px 6px 5px -5px #B5B5B53B, 0px 1px 0px 0px #DEDEDE",
         button:
           "0px 4px 4.4px 0px #191F2F inset, 0px 8px 13px -6px #10141E4A, 0px 1px 0px 0px #05070A",
       },

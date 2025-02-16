@@ -7,12 +7,13 @@ import cn from "@/utils/cn";
 type Url = string | UrlObject;
 
 type CustomProps = {
-  variant?: "primary";
+  variant?: "primary" | "outlined";
   className?: string;
   loading?: boolean;
   disabled?: boolean;
   Icon?: React.ElementType;
   children?: React.ReactNode;
+  RightIcon?: React.ElementType;
 };
 
 // Define the props for the anchor tag
@@ -32,17 +33,20 @@ const Button = ({
   variant = "primary",
   className,
   Icon,
+  RightIcon,
   children,
   loading,
   disabled,
   ...props
 }: PropsType) => {
   const baseStyle =
-    "flex items-center justify-center gap-2.5 text-center rounded-md px-2 text-xs leading-4 font-medium disabled:cursor-not-allowed shadow-button";
+    "flex items-center justify-center gap-2.5 text-center rounded-md px-2 text-xs leading-4 font-medium disabled:cursor-not-allowed";
 
   const variantStyle = cn(
     variant === "primary" &&
-      "bg-deepBlue text-white py-2.5 hover:opacity-80 disabled:opacity-80"
+      "bg-deepBlue text-white py-2.5 hover:opacity-80 disabled:opacity-80 shadow-button",
+    variant === "outlined" &&
+      "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 shadow-outlined-button"
   );
 
   const isDisabled = loading || disabled;
@@ -56,6 +60,7 @@ const Button = ({
       >
         {Icon && <Icon />}
         {children}
+        {RightIcon && <RightIcon />}
       </Link>
     );
   }
@@ -68,6 +73,7 @@ const Button = ({
     >
       {Icon && <Icon />}
       {children}
+      {RightIcon && <RightIcon />}
       {loading && <Loader />}
     </button>
   );

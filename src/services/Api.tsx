@@ -1,0 +1,69 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
+import { isServer } from "@/utils/isServer";
+import axios from "axios";
+import { toast } from "react-toastify";
+
+export const instance = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
+});
+
+instance.interceptors.request.use(
+  async function (config) {
+    if (isServer()) {
+      const cookies = await import("next/headers");
+      const headers = await cookies.headers();
+      config.headers.Cookie = headers.get("Cookie");
+    } else {
+      const token = localStorage.getItem("accessToken");
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    }
+
+    return config;
+  },
+  function (error) {
+    return Promise.reject(error);
+  }
+);
+
+instance.interceptors.response.use(
+  function (response) {
+    if (response.status === 401) {
+      // Token expired or unauthorized, log out the user
+      localStorage.removeItem("accessToken");
+      location.replace("/sign-in");
+    }
+    if (response.status === 500) {
+      toast.error("Something unexpected happened");
+    }
+    return response.data;
+  },
+  function (error) {
+    error.appError = createAppErrorMessage(error);
+    return Promise.reject(error);
+  }
+);
+
+// Auth functions
+
+export async function registerUser(payload: {
+  email: string;
+  password: string;
+  confirm_password: string;
+  campaign?: string;
+}): Promise<any> {
+  return await instance.post("auth/register", payload);
+}
+
+export async function login(payload: {
+  email: string;
+  password: string;
+}): Promise<any> {
+  return await instance.post("auth/login", payload);
+}
+
+export async function googleLogin() {
+  return await instance.get("auth/google");
+}

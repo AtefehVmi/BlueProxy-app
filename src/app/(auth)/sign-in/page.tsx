@@ -1,0 +1,169 @@
+"use client";
+
+import InputText from "@/components/InputText";
+import EmailIcon from "public/auth/mail-icon.svg";
+import LockIcon from "public/auth/lock-icon.svg";
+import EyeIcon from "public/auth/eye-off.svg";
+import Button from "@/components/Button";
+import { useState } from "react";
+import Link from "next/link";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { SubmitHandler, useForm } from "react-hook-form";
+import useFetch from "@/hooks/useFetch";
+import { googleLogin, login } from "@/services/Api";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
+import LoginWithGoogle from "@/components/LoginWithGoogle";
+
+const loginSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().nonempty("Password is Required!"),
+});
+
+type LoginFormData = z.infer<typeof loginSchema>;
+
+const SignInPage = () => {
+  const [checked, setChecked] = useState(false);
+  const {
+    watch,
+    handleSubmit,
+    register,
+    trigger,
+    setValue,
+    formState: { errors },
+    reset,
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const { fetch: loginFetch } = useFetch(login, false, { toastOnError: true });
+  const router = useRouter();
+  const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
+    try {
+      const payload = {
+        email: data.email,
+        password: data.password,
+      };
+
+      const res = await loginFetch(payload);
+      localStorage.setItem("accessToken", res.accessToken);
+
+      toast.success("Logged in successfully!");
+      router.replace("/");
+      reset();
+    } catch (error) {
+      console.log("failed", error);
+    }
+  };
+
+  const onGoogleLogin = async () => {
+    try {
+      const res = await googleLogin();
+      toast.success("you're being redirected...");
+
+      setTimeout(() => {
+        return router.push(res.data.url);
+      }, 1500);
+    } catch (error) {
+      console.log("failed", error);
+    }
+  };
+
+  const values = watch();
+  return (
+    <div>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="bg-white/75  backdrop-blur-20 shadow-auth-shadow p-3.5 rounded-[10px] border"
+      >
+        <div className="flex flex-col gap-4">
+          <div>
+            <h1 className="text-base text-center leading-5 font-semibold">
+              Welcome Back
+            </h1>
+            <p className="text-xs leading-4 text-center font-medium mt-2 text-textLightGrey">
+              Good to see you again
+            </p>
+          </div>
+
+          <LoginWithGoogle
+            title="Sign in with Google"
+            onSubmit={onGoogleLogin}
+          />
+        </div>
+
+        <div className="mt-8">
+          <div className="flex items-center gap-3">
+            <span className="bg-textLightGrey h-px w-full"></span>
+            <p className="text-textLightGrey font-medium text-xxs">OR</p>
+            <span className="bg-textLightGrey h-px w-full"></span>
+          </div>
+        </div>
+
+        <InputText
+          error={!!errors.email?.message}
+          description={errors.email?.message}
+          allocateSpaceForDescription
+          value={values.email}
+          {...register("email")}
+          onChange={({ target: { value } }) => {
+            setValue("email", value);
+            trigger("email");
+          }}
+          startAdornment={<EmailIcon />}
+          label="Email"
+          placeholder="magiq@mireon.net"
+          className="mt-5"
+        />
+
+        <InputText
+          error={!!errors.password?.message}
+          description={errors.password?.message}
+          allocateSpaceForDescription
+          value={values.password}
+          labelAdorment="Forgot password?"
+          type="password"
+          {...register("password")}
+          onChange={({ target: { value } }) => {
+            setValue("password", value);
+            trigger("password");
+          }}
+          startAdornment={<LockIcon />}
+          endAdornment={<EyeIcon />}
+          label="Password"
+          placeholder="Enter your password"
+          className="mt-5"
+        />
+
+        <div className="flex items-center mt-5 gap-2.5">
+          {/* TODO: Customize checkbox to match design */}
+          <input
+            id="remember"
+            type="checkbox"
+            checked={checked}
+            onChange={() => setChecked((checked) => !checked)}
+          />
+          <label
+            htmlFor="remember"
+            className="text-xs leading-4 font-medium cursor-pointer"
+          >
+            Remember me
+          </label>
+        </div>
+
+        <Button className="w-full mt-5" type="submit">
+          Sign In
+        </Button>
+      </form>
+
+      <div className="text-center font-medium text-xs leading-4 text-textLightGrey mt-3.5">
+        Don&apos;t have an account?{" "}
+        <Link href={"/sign-up"} className="text-lightBlue">
+          Sign Up
+        </Link>
+      </div>
+    </div>
+  );
+};
+export default SignInPage;
