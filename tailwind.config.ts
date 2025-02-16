@@ -24,6 +24,7 @@ export default {
         borderGrey2: "#EDEDED",
         lightBlue: "#1290FF",
         borderGrey3: "#F2F2F2",
+        darkBlue: "#283552",
       },
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",

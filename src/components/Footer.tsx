@@ -1,4 +1,6 @@
+import cn from "@/utils/cn";
 import Link from "next/link";
+import React from "react";
 
 const FOOTER_ITEMS = [
   { name: "Support", href: "" },
@@ -6,9 +8,13 @@ const FOOTER_ITEMS = [
   { name: "API Status", href: "" },
 ];
 
-const Footer = () => {
+interface FooterProps {
+  className?: string;
+}
+
+const Footer: React.FC<FooterProps> = ({ className }) => {
   return (
-    <ul className="flex items-center gap-5">
+    <ul className={cn(className, "flex items-center gap-5")}>
       {FOOTER_ITEMS.map((item) => (
         <li
           key={item.name}

@@ -40,13 +40,13 @@ const Button = ({
   ...props
 }: PropsType) => {
   const baseStyle =
-    "flex items-center justify-center gap-2.5 text-center rounded-md px-2 text-xs leading-4 font-medium disabled:cursor-not-allowed";
+    "flex items-center justify-center gap-2.5 text-center px-2 text-xs leading-4 font-medium disabled:cursor-not-allowed";
 
   const variantStyle = cn(
     variant === "primary" &&
-      "bg-deepBlue text-white py-2.5 hover:opacity-80 disabled:opacity-80 shadow-button",
+      "bg-deepBlue text-white py-2.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button",
     variant === "outlined" &&
-      "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 shadow-outlined-button"
+      "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button"
   );
 
   const isDisabled = loading || disabled;
