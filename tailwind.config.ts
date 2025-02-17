@@ -27,6 +27,9 @@ export default {
         borderGrey2: "#EDEDED",
         borderGrey3: "#F2F2F2",
         borderGrey4: "#E9E9E9",
+        borderGreen: "#97F6C2",
+        lightGreen: "#1AF47C33",
+        Green: "#20ED7C",
       },
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",
@@ -37,6 +40,7 @@ export default {
       },
       fontSize: {
         xxs: ["10px", "12px"],
+        "22": ["22px", "27px"],
       },
       boxShadow: {
         "checkbox-inset": "0px 4px 6.6px -3px rgba(144, 144, 144, 0.25) inset",
@@ -47,6 +51,7 @@ export default {
         "input-normal": "0px 11px 9px -12px #C5C5C540",
         "outlined-button":
           "0px 6px 5px -5px #B5B5B53B, 0px 1px 0px 0px #DEDEDE",
+        "statistics-shadow": "0px 11px 9px -12px #C5C5C540",
         button:
           "0px 4px 4.4px 0px #191F2F inset, 0px 8px 13px -6px #10141E4A, 0px 1px 0px 0px #05070A",
       },
@@ -56,6 +61,7 @@ export default {
       borderRadius: {
         "10": "10px",
       },
+      margin: { 60: "60px" },
     },
   },
 
