@@ -15,6 +15,7 @@ import useFetch from "@/hooks/useFetch";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
+import TextXs from "@/components/Typography/TextXs";
 
 const registerSchema = z
   .object({
@@ -96,9 +97,9 @@ const SignUpPage = () => {
             <h1 className="text-base text-center leading-5 font-semibold">
               Welcome
             </h1>
-            <p className="text-xs text-center font-medium mt-2 text-textLightGrey">
+            <TextXs className="text-center mt-2 text-textLightGrey">
               Start using proxies
-            </p>
+            </TextXs>
           </div>
           <LoginWithGoogle
             title="Sign up with Google"
@@ -187,12 +188,12 @@ const SignUpPage = () => {
         </Button>
       </form>
 
-      <div className="text-center font-medium text-xs text-textLightGrey mt-3.5">
+      <TextXs className="text-center text-textLightGrey mt-3.5">
         Already have an account?{" "}
         <Link href={"/sign-in"} className="text-lightBlue">
           Sign In
         </Link>
-      </div>
+      </TextXs>
     </div>
   );
 };

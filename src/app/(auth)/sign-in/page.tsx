@@ -15,6 +15,7 @@ import { googleLogin, login } from "@/services/Api";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
+import TextXs from "@/components/Typography/TextXs";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -82,9 +83,9 @@ const SignInPage = () => {
             <h1 className="text-base text-center leading-5 font-semibold">
               Welcome Back
             </h1>
-            <p className="text-xs text-center font-medium mt-2 text-textLightGrey">
+            <TextXs className="text-center font-medium mt-2 text-textLightGrey">
               Good to see you again
-            </p>
+            </TextXs>
           </div>
 
           <LoginWithGoogle
@@ -146,7 +147,7 @@ const SignInPage = () => {
           />
           <label
             htmlFor="remember"
-            className="text-xs font-medium cursor-pointer"
+            className="font-medium text-xs cursor-pointer"
           >
             Remember me
           </label>
@@ -157,12 +158,12 @@ const SignInPage = () => {
         </Button>
       </form>
 
-      <div className="text-center font-medium text-xs text-textLightGrey mt-3.5">
+      <TextXs className="text-center text-textLightGrey mt-3.5">
         Don&apos;t have an account?{" "}
         <Link href={"/sign-up"} className="text-lightBlue">
           Sign Up
         </Link>
-      </div>
+      </TextXs>
     </div>
   );
 };
