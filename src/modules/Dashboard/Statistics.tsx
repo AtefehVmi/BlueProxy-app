@@ -3,10 +3,16 @@ import ConsumedGBIcon from "public/icons/consumedGB-icon.svg";
 import LeftGBIcon from "public/icons/leftGB-icon.svg";
 import ResponseTimeIcon from "public/icons/resTime-icon.svg";
 import BalanceIcon from "public/icons/balance-icon.svg";
+import cn from "@/utils/cn";
+import React from "react";
 
-const Statistics = () => {
+interface StatisticsProps {
+  className?: string;
+}
+
+const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   return (
-    <div className="flex items-center gap-5">
+    <div className={cn("flex items-center gap-5", className)}>
       <StatisticsCard
         includeButton
         Icon={BalanceIcon}

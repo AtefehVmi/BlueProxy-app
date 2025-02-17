@@ -7,11 +7,11 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
 }) => {
   return (
     <div className="bg-[#F4F4F5] flex flex-col w-full h-screen text-black">
-      <div className="flex overflow-hidden">
+      <div className="flex overflow-hidden h-full">
         <DesktopSidebar />
-        <div className="bg-white mt-9 mb-6 mr-5 rounded-10 w-full">
-          <main className="grow overflow-y-auto max-h-screen">{children}</main>
-          <Footer className="flex justify-end mx-11" />
+        <div className="bg-white mt-9 mb-6 mr-5 rounded-10 w-full overflow-y-auto">
+          <main className="grow">{children}</main>
+          <Footer className="flex justify-end mx-11 mt-24 mb-3.5" />
         </div>
       </div>
     </div>

@@ -13,17 +13,11 @@ const Heading = () => {
   return (
     <div className="flex items-center gap-5">
       <div className="flex gap-2">
-        <Link
-          className="w-10 h-10 rounded-lg bg-grey2 flex items-center justify-center"
-          href={""}
-        >
+        <Link className="rounded-lg bg-grey2 hover:bg-gray-200 p-3" href={""}>
           <TelegramIcon />
         </Link>
 
-        <Link
-          className="w-10 h-10 rounded-lg bg-grey2 flex items-center justify-center"
-          href={""}
-        >
+        <Link className="rounded-lg bg-grey2 hover:bg-gray-200 p-3" href={""}>
           <DiscordIcon />
         </Link>
       </div>

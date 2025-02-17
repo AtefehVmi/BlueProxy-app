@@ -26,7 +26,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
     <div
       className={cn(
         className,
-        "rounded-lg border border-borderGrey p-3 bg-white shadow-statistics-shadow"
+        "rounded-lg border border-borderGrey p-3 bg-white shadow-card-shadow"
       )}
     >
       <div className="flex items-center gap-2.5">

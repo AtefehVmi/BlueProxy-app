@@ -1,5 +1,9 @@
 import DashboardHeading from "@/modules/Dashboard/DashboardHeading";
+import ProxyCard from "@/modules/Dashboard/ProxyCard";
 import Statistics from "@/modules/Dashboard/Statistics";
+import RotatingIcon from "public/icons/rotating-small.svg";
+import IspIcon from "public/icons/isp-small.svg";
+import DatacenterIcon from "public/icons/datacenter-small.svg";
 
 const Dashboard = () => {
   return (
@@ -8,7 +12,46 @@ const Dashboard = () => {
 
       <div className="grid grid-cols-9 mt-60">
         <div className="col-span-5">
-          <Statistics />
+          <Statistics className="w-full" />
+
+          <div className="mt-75">
+            <ProxyCard
+              bookmark
+              href=""
+              Icon={RotatingIcon}
+              title="Rotating Residential Proxies"
+              desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
+              usecases={[
+                "Dedicated Private Pool",
+                "API for Stats",
+                "Gather any Data",
+              ]}
+            />
+            <ProxyCard
+              className="mt-10"
+              href=""
+              Icon={IspIcon}
+              title="ISP Proxies"
+              desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
+              usecases={[
+                "Static residential IP addresses",
+                "Brand Protection",
+                "SERP Scraping",
+              ]}
+            />
+            <ProxyCard
+              className="mt-10"
+              href=""
+              Icon={DatacenterIcon}
+              title="Datacenter Proxies"
+              desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
+              usecases={[
+                "Fastest Datacenter IPs",
+                "High capability proxies",
+                "99.9% network uptime guarantee",
+              ]}
+            />
+          </div>
         </div>
       </div>
     </div>
