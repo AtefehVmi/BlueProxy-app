@@ -10,6 +10,7 @@ import InvoicesIcon from "public/sidebar/invoices-icon.svg";
 import { usePathname } from "next/navigation";
 import cn from "@/utils/cn";
 import Link from "next/link";
+import TextSm from "../Typography/TextSm";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", href: "/", icon: DashboardIcon },
@@ -47,7 +48,7 @@ const SidebarContent = () => {
                   href={item.href}
                 >
                   <item.icon />
-                  <p className="text-sm leading-4 font-medium">{item.name}</p>
+                  <TextSm>{item.name}</TextSm>
                 </Link>
               </li>
             );

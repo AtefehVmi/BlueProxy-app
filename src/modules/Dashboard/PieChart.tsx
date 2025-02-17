@@ -1,0 +1,100 @@
+"use client";
+
+import TextSm from "@/components/Typography/TextSm";
+import React from "react";
+import {
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  PieChart as RechartsPieChart,
+  Tooltip,
+} from "recharts";
+
+const COLORS = ["#1290FF", "#A1D3FF", "#FFB412"];
+
+interface DataProps {
+  name: string;
+  value: number;
+}
+
+interface PieChartProps {
+  data?: DataProps[];
+}
+
+const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
+  if (data.length <= 0)
+    return (
+      <div className="text-textLightGrey font-medium text-base text-center">
+        No data to show
+      </div>
+    );
+  else
+    return (
+      <div className="flex flex-row-reverse justify-between">
+        <div className="flex flex-col gap-8">
+          {data.map((item, index) => {
+            const total = data.reduce((sum, curr) => sum + curr.value, 0);
+            const percentage = ((item.value / total) * 100).toFixed(0);
+            const color = COLORS[index % COLORS.length];
+
+            return (
+              <div
+                key={item.name}
+                className="flex flex-col gap-1.5 items-start"
+              >
+                <p className="text-base font-medium leading-5">{item.name}</p>
+                <div className="flex gap-1 items-center">
+                  <span
+                    className="h-2.5 w-2.5 rounded-sm"
+                    style={{ backgroundColor: color }}
+                  ></span>
+                  <TextSm>${item.value}</TextSm>
+                  <span className="rounded-full h-0.5 w-0.5 bg-grey4"></span>
+                  <TextSm className="text-grey3">{percentage}%</TextSm>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <ResponsiveContainer height={224} width={224}>
+          <RechartsPieChart>
+            <Pie
+              data={data}
+              cx="50%"
+              cy="40%"
+              innerRadius={57}
+              outerRadius={90}
+              dataKey="value"
+              paddingAngle={0}
+            >
+              {data.map((entry, index) => (
+                <Cell
+                  key={`cell-${index}`}
+                  fill={COLORS[index % COLORS.length]}
+                />
+              ))}
+            </Pie>
+            <Tooltip
+              formatter={(_, name) => [name]}
+              itemStyle={{
+                color: "#000000",
+                fontSize: "12px",
+                fontWeight: "normal",
+              }}
+              contentStyle={{
+                backgroundColor: "#FFFFFFCC",
+                borderRadius: "3px",
+                border: "1px solid #A1D3FF8C",
+                paddingRight: "12px",
+                paddingLeft: "12px",
+                cursor: "pointer",
+              }}
+            />
+          </RechartsPieChart>
+        </ResponsiveContainer>
+      </div>
+    );
+};
+
+export default PieChart;

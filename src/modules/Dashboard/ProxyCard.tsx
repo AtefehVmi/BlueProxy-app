@@ -6,6 +6,7 @@ import cn from "@/utils/cn";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import TextSm from "@/components/Typography/TextSm";
 
 interface ProxyCardProps {
   title: string;
@@ -50,15 +51,13 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
         >
           {Icon && <Icon />}
         </span>
-        <p className="text-sm leading-4 font-medium">{title}</p>
+        <TextSm>{title}</TextSm>
       </div>
       <TextXs className="mt-3.5 text-textLightGrey">{desc}</TextXs>
       <div className="h-px w-3/4 mt-3.5 bg-[#C0C0C01A]"></div>
 
       <div className="mt-2.5">
-        <p className="text-sm leading-4 font-medium text-textLightGrey">
-          Use Cases
-        </p>
+        <TextSm className="text-textLightGrey">Use Cases</TextSm>
         <div className="flex justify-between">
           <div className="mt-2 flex gap-2">
             {usecases.map((item) => (

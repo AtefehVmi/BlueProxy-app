@@ -4,13 +4,14 @@ import Statistics from "@/modules/Dashboard/Statistics";
 import RotatingIcon from "public/icons/rotating-small.svg";
 import IspIcon from "public/icons/isp-small.svg";
 import DatacenterIcon from "public/icons/datacenter-small.svg";
+import ProxyDataUtilCard from "@/modules/Dashboard/ProxyDataUtilCard";
 
 const Dashboard = () => {
   return (
     <div className="mt-14 mx-12">
       <DashboardHeading />
 
-      <div className="flex mt-60">
+      <div className="flex mt-60 gap-12">
         <div className="flex flex-col w-full">
           <Statistics className="" />
 
@@ -54,7 +55,9 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="flex flex-col min-w-[636px]"></div>
+        <div className="flex flex-col min-w-[636px]">
+          <ProxyDataUtilCard />
+        </div>
       </div>
     </div>
   );

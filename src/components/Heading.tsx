@@ -8,6 +8,7 @@ import AddIcon from "public/icons/add-icon.svg";
 import Link from "next/link";
 import Button from "./Button";
 import TextXs from "./Typography/TextXs";
+import TextSm from "./Typography/TextSm";
 
 const Heading = () => {
   return (
@@ -27,7 +28,7 @@ const Heading = () => {
           <TextXs className="text-white">MQ</TextXs>
         </div>
         <div className="flex gap-2.5 items-center">
-          <p className="text-sm leading-4 font-medium">magiq@gmail.com</p>
+          <TextSm>magiq@gmail.com</TextSm>
           <ChevronSelectorIcon />
         </div>
       </div>
