@@ -10,9 +10,9 @@ const Dashboard = () => {
     <div className="mt-14 mx-12">
       <DashboardHeading />
 
-      <div className="grid grid-cols-9 mt-60">
-        <div className="col-span-5">
-          <Statistics className="w-full" />
+      <div className="flex mt-60">
+        <div className="flex flex-col w-full">
+          <Statistics className="" />
 
           <div className="mt-75">
             <ProxyCard
@@ -53,6 +53,8 @@ const Dashboard = () => {
             />
           </div>
         </div>
+
+        <div className="flex flex-col min-w-[636px]"></div>
       </div>
     </div>
   );

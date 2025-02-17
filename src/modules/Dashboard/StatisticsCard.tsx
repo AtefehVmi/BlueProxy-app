@@ -26,16 +26,16 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
     <div
       className={cn(
         className,
-        "rounded-lg border border-borderGrey p-3 bg-white shadow-card-shadow"
+        "rounded-lg border w-full whitespace-nowrap border-borderGrey p-3 bg-white shadow-card-shadow"
       )}
     >
-      <div className="flex items-center gap-2.5">
+      <div className="flex grow items-center gap-2.5">
         {Icon && <Icon />}
         <TextXs className="text-textLightGrey">{title}</TextXs>
       </div>
       <div
         className={cn(
-          "mt-1.5 flex items-center",
+          "mt-1.5 flex items-center justify-between",
           tag && "gap-3",
           includeButton && "gap-8"
         )}

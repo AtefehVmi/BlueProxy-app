@@ -44,7 +44,7 @@ const Button = ({
 
   const variantStyle = cn(
     variant === "primary" &&
-      "bg-deepBlue text-white py-2.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button",
+      "bg-deepBlue text-white py-1.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button",
     variant === "outlined" &&
       "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button",
     variant === "primaryBig" &&
