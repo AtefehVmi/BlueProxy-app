@@ -5,6 +5,7 @@ import RotatingIcon from "public/icons/rotating-small.svg";
 import IspIcon from "public/icons/isp-small.svg";
 import DatacenterIcon from "public/icons/datacenter-small.svg";
 import ProxyDataUtilCard from "@/modules/Dashboard/ProxyDataUtilCard";
+import DataUsageCard from "@/modules/Dashboard/DataUsageCard";
 
 const Dashboard = () => {
   return (
@@ -55,8 +56,9 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="flex flex-col min-w-[636px]">
+        <div className="flex flex-col gap-4 min-w-[636px]">
           <ProxyDataUtilCard />
+          <DataUsageCard />
         </div>
       </div>
     </div>

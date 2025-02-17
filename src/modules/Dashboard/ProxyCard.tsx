@@ -7,6 +7,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import TextSm from "@/components/Typography/TextSm";
+import Card from "@/components/Card";
 
 interface ProxyCardProps {
   title: string;
@@ -28,12 +29,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
   bookmark,
 }) => {
   return (
-    <div
-      className={cn(
-        "relative shadow-card-shadow rounded-10 border border-borderGrey py-3.5 px-3",
-        className
-      )}
-    >
+    <Card className={cn("relative rounded-10", className)}>
       {bookmark && (
         <Image
           src={BookmarkImage}
@@ -77,7 +73,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 };
 export default ProxyCard;

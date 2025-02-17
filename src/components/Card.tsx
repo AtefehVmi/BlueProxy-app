@@ -1,0 +1,22 @@
+import cn from "@/utils/cn";
+import { HTMLProps } from "react";
+
+export interface CardProps extends HTMLProps<HTMLDivElement> {
+  children?: React.ReactNode;
+}
+
+const Card: React.FC<CardProps> = (props) => {
+  const { children, className } = props;
+  return (
+    <div
+      className={cn(
+        "rounded-lg border border-borderGrey shadow-card-shadow p-4 bg-white",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+export default Card;

@@ -4,6 +4,7 @@ import AddIcon from "public/icons/add-icon.svg";
 import cn from "@/utils/cn";
 import React from "react";
 import Button from "@/components/Button";
+import Card from "@/components/Card";
 
 interface StatisticsCardProps {
   className?: string;
@@ -23,12 +24,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
   includeButton,
 }) => {
   return (
-    <div
-      className={cn(
-        className,
-        "rounded-lg border w-full whitespace-nowrap border-borderGrey p-3 bg-white shadow-card-shadow"
-      )}
-    >
+    <Card className={cn(className, "w-full whitespace-nowrap p-3")}>
       <div className="flex grow items-center gap-2.5">
         {Icon && <Icon />}
         <TextXs className="text-textLightGrey">{title}</TextXs>
@@ -54,7 +50,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
         )}
         {includeButton && <Button Icon={AddIcon}>Top up</Button>}
       </div>
-    </div>
+    </Card>
   );
 };
 export default StatisticsCard;
