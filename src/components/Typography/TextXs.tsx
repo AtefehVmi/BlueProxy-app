@@ -1,17 +1,23 @@
+import React, { ReactNode, HTMLAttributes } from "react";
 import cn from "@/utils/cn";
-import React, { ReactNode } from "react";
+
+type TextXsProps = {
+  children: ReactNode;
+  className?: string;
+  responsive?: boolean;
+} & HTMLAttributes<HTMLParagraphElement>;
 
 const TextXs = ({
   children,
   className,
   responsive = false,
-}: {
-  children: ReactNode;
-  className?: string;
-  responsive?: boolean;
-}) => {
+  ...props
+}: TextXsProps) => {
+  const baseStyle = "text-xs font-medium";
+  const responsiveStyle = responsive ? "sm:text-sm md:text-base" : "";
+
   return (
-    <p className={cn("text-xs font-medium", responsive && "", className)}>
+    <p className={cn(baseStyle, responsiveStyle, className)} {...props}>
       {children}
     </p>
   );
