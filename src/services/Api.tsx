@@ -77,3 +77,10 @@ export async function googleLogin() {
 export async function getUser(): Promise<User> {
   return await instance.get("auth/user");
 }
+
+export function logout() {
+  localStorage.removeItem("accessToken");
+  document.cookie =
+    "accessToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
+  window.location.href = "/";
+}

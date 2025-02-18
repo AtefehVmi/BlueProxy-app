@@ -7,6 +7,7 @@ import LogoutIcon from "public/icons/logout-icon.svg";
 import { useEffect, useRef, useState } from "react";
 import cn from "@/utils/cn";
 import TextXs from "./Typography/TextXs";
+import { logout } from "@/services/Api";
 
 const HeadingDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -51,7 +52,10 @@ const HeadingDropdown = () => {
           )}
         >
           <button
-            onClick={() => setActiveButton(1)}
+            onClick={() => {
+              setActiveButton(1);
+              logout();
+            }}
             className={cn(
               "flex items-center gap-1.5 px-1.5 py-1 w-full rounded hover:bg-grey2",
               activeButton === 1
