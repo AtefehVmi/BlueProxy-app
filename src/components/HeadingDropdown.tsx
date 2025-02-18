@@ -4,15 +4,39 @@ import ChevronSelectorIcon from "public/icons/chevron-selector-vertical.svg";
 import SettingsIcon from "public/icons/settings-icon.svg";
 import ChevronDownIcon from "public/icons/chevron-down-icon.svg";
 import LogoutIcon from "public/icons/logout-icon.svg";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import cn from "@/utils/cn";
 import TextXs from "./Typography/TextXs";
 
 const HeadingDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeButton, setActiveButton] = useState<number | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
   return (
-    <div className="relative" onClick={() => setIsOpen(!isOpen)}>
+    <div
+      ref={dropdownRef}
+      className="relative"
+      onClick={() => setIsOpen(!isOpen)}
+    >
       {!isOpen ? (
         <ChevronSelectorIcon className="cursor-pointer" />
       ) : (
