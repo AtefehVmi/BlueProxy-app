@@ -1,0 +1,79 @@
+"use client";
+
+import ChevronSelectorIcon from "public/icons/chevron-selector-vertical.svg";
+import SettingsIcon from "public/icons/settings-icon.svg";
+import ChevronDownIcon from "public/icons/chevron-down-icon.svg";
+import LogoutIcon from "public/icons/logout-icon.svg";
+import { useState } from "react";
+import cn from "@/utils/cn";
+import TextXs from "./Typography/TextXs";
+
+const HeadingDropdown = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeButton, setActiveButton] = useState<number | null>(null);
+  return (
+    <div className="relative" onClick={() => setIsOpen(!isOpen)}>
+      {!isOpen ? (
+        <ChevronSelectorIcon className="cursor-pointer" />
+      ) : (
+        <ChevronDownIcon className="cursor-pointer" />
+      )}
+
+      {isOpen && (
+        <div
+          className={cn(
+            "absolute top-6 right-0 py-1.5 px-1 rounded-md w-[8.44rem]",
+            "bg-white border border-borderGrey shadow-card-shadow"
+          )}
+        >
+          <button
+            onClick={() => setActiveButton(1)}
+            className={cn(
+              "flex items-center gap-1.5 px-1.5 py-1 w-full rounded hover:bg-grey2",
+              activeButton === 1
+                ? "border border-borderGrey5 shadow-menu-dropdown"
+                : ""
+            )}
+          >
+            <LogoutIcon
+              className={cn(
+                activeButton === 1 ? "text-lightBlue" : "text-textLightGrey"
+              )}
+            />
+            <TextXs
+              className={cn(
+                activeButton === 1 ? "text-black" : "text-textLightGrey"
+              )}
+            >
+              Logout
+            </TextXs>
+          </button>
+
+          <button
+            onClick={() => setActiveButton(2)}
+            className={cn(
+              "flex items-center gap-1.5 px-1.5 py-1 w-full mt-1.5 rounded hover:bg-grey2",
+              activeButton === 2
+                ? "border border-borderGrey5 shadow-menu-dropdown"
+                : ""
+            )}
+          >
+            <SettingsIcon
+              className={cn(
+                activeButton === 2 ? "text-lightBlue" : "text-textLightGrey"
+              )}
+            />
+            <TextXs
+              className={cn(
+                activeButton === 2 ? "text-black" : "text-textLightGrey"
+              )}
+            >
+              Settings
+            </TextXs>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+export default HeadingDropdown;

@@ -3,7 +3,6 @@
 import React from "react";
 import DiscordIcon from "public/icons/discord-icon.svg";
 import TelegramIcon from "public/icons/telegram-icon.svg";
-import ChevronSelectorIcon from "public/icons/chevron-selector-vertical.svg";
 import BalanceIcon from "public/icons/balance-icon.svg";
 import Lines from "public/icons/lines.svg";
 import AddIcon from "public/icons/add-icon.svg";
@@ -16,13 +15,14 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { getUser } from "@/services/Api";
 import Loader from "./Loader";
 import Image from "next/image";
+import HeadingDropdown from "./HeadingDropdown";
 
 const Heading = () => {
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
     queryFn: () => getUser(),
   });
-  console.log(data?.user);
+
   return (
     <div className="flex items-center gap-5">
       <div className="flex gap-2">
@@ -64,7 +64,7 @@ const Heading = () => {
 
         <div className="flex gap-2.5 items-center">
           <TextSm>{isLoading ? <Loader /> : data?.user.email}</TextSm>
-          <ChevronSelectorIcon />
+          <HeadingDropdown />
         </div>
       </div>
 
