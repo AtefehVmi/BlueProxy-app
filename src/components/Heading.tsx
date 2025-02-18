@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import DiscordIcon from "public/icons/discord-icon.svg";
 import TelegramIcon from "public/icons/telegram-icon.svg";
@@ -9,26 +11,59 @@ import Link from "next/link";
 import Button from "./Button";
 import TextXs from "./Typography/TextXs";
 import TextSm from "./Typography/TextSm";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getUser } from "@/services/Api";
+import Loader from "./Loader";
+import Image from "next/image";
 
 const Heading = () => {
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.USER,
+    queryFn: () => getUser(),
+  });
+  console.log(data?.user);
   return (
     <div className="flex items-center gap-5">
       <div className="flex gap-2">
-        <Link className="rounded-lg bg-grey2 hover:bg-gray-200 p-3" href={""}>
+        <Link
+          className="rounded-lg bg-grey2 hover:bg-gray-200 p-3"
+          href={"https://t.me/beyondproxys"}
+        >
           <TelegramIcon />
         </Link>
 
-        <Link className="rounded-lg bg-grey2 hover:bg-gray-200 p-3" href={""}>
+        <Link
+          className="rounded-lg bg-grey2 hover:bg-gray-200 p-3"
+          href={"https://discord.gg/beyondproxy"}
+        >
           <DiscordIcon />
         </Link>
       </div>
 
       <div className="flex gap-2.5">
-        <div className="bg-darkBlue w-10 h-10 rounded-full flex items-center justify-center">
-          <TextXs className="text-white">MQ</TextXs>
-        </div>
+        {isLoading ? (
+          <div className="bg-darkBlue w-10 h-10 rounded-full flex items-center justify-center">
+            <Loader className="w-4 h-4 text-white" />
+          </div>
+        ) : data?.user.profile_pic ? (
+          <Image
+            src={data.user.profile_pic}
+            alt="Profile Picture"
+            className="w-10 h-10 rounded-full object-cover"
+          />
+        ) : (
+          <div className="bg-darkBlue w-10 h-10 rounded-full flex items-center justify-center">
+            <TextXs className="text-white">{`${data?.user.first_name
+              .charAt(0)
+              .toUpperCase()}${data?.user.last_name
+              .charAt(0)
+              .toUpperCase()}`}</TextXs>
+          </div>
+        )}
+
         <div className="flex gap-2.5 items-center">
-          <TextSm>magiq@gmail.com</TextSm>
+          <TextSm>{isLoading ? <Loader /> : data?.user.email}</TextSm>
           <ChevronSelectorIcon />
         </div>
       </div>
@@ -39,7 +74,7 @@ const Heading = () => {
           <TextXs className="text-textLightGrey">Balance</TextXs>
         </div>
         <Lines />
-        <TextXs>$320</TextXs>
+        <TextXs>${isLoading ? <Loader /> : data?.user.balance}</TextXs>
       </div>
 
       <Button Icon={AddIcon}>Top up</Button>

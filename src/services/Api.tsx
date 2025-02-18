@@ -3,7 +3,9 @@ import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { isServer } from "@/utils/isServer";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { User } from "./models";
 
+// Create Axios instance
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
 });
@@ -66,4 +68,8 @@ export async function login(payload: {
 
 export async function googleLogin() {
   return await instance.get("auth/google");
+}
+
+export async function getUser(): Promise<User> {
+  return await instance.get("auth/user");
 }

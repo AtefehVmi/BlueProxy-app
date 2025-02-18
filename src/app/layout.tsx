@@ -3,6 +3,7 @@ import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
 import { Suspense } from "react";
+import { ReactQueryClientProvider } from "@/providers";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -31,7 +32,9 @@ export default function RootLayout({
           }}
           className={"toast-container"}
         />
-        <Suspense>{children}</Suspense>
+        <Suspense>
+          <ReactQueryClientProvider>{children}</ReactQueryClientProvider>
+        </Suspense>
       </body>
     </html>
   );

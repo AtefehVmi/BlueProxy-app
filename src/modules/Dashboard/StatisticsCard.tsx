@@ -9,8 +9,9 @@ import Card from "@/components/Card";
 interface StatisticsCardProps {
   className?: string;
   title: string;
+  balance?: React.ReactNode | number;
   Icon?: React.ElementType;
-  desc: string;
+  desc?: string;
   tag?: string;
   includeButton?: boolean;
 }
@@ -22,6 +23,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
   tag,
   Icon,
   includeButton,
+  balance,
 }) => {
   return (
     <Card className={cn(className, "w-full whitespace-nowrap p-3")}>
@@ -36,7 +38,10 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
           includeButton && "gap-8"
         )}
       >
-        <p className="text-22 font-medium">{desc}</p>
+        {desc && <p className="text-22 font-medium">{desc}</p>}
+        {balance || balance === 0 ? (
+          <p className="text-22 font-medium">${balance}</p>
+        ) : null}
         {tag && (
           <div
             className={cn(

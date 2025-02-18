@@ -1,3 +1,5 @@
+"use client";
+
 import StatisticsCard from "./StatisticsCard";
 import ConsumedGBIcon from "public/icons/consumedGB-icon.svg";
 import LeftGBIcon from "public/icons/leftGB-icon.svg";
@@ -5,19 +7,28 @@ import ResponseTimeIcon from "public/icons/resTime-icon.svg";
 import BalanceIcon from "public/icons/balance-icon.svg";
 import cn from "@/utils/cn";
 import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getUser } from "@/services/Api";
+import Loader from "@/components/Loader";
 
 interface StatisticsProps {
   className?: string;
 }
 
 const Statistics: React.FC<StatisticsProps> = ({ className }) => {
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.USER,
+    queryFn: () => getUser(),
+  });
+
   return (
     <div className={cn("flex items-center gap-5", className)}>
       <StatisticsCard
         includeButton
         Icon={BalanceIcon}
         title="Balance"
-        desc="$32,450"
+        balance={isLoading ? <Loader /> : data?.user.balance ?? 0}
       />
       <StatisticsCard
         title="Total GB consumed"
