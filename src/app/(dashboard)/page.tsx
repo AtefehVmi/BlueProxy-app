@@ -12,8 +12,8 @@ const Dashboard = () => {
     <div className="mt-14 mx-12">
       <DashboardHeading />
 
-      <div className="flex mt-60 gap-12">
-        <div className="flex flex-col w-full">
+      <div className="grid grid-cols-9 mt-60 gap-12">
+        <div className="flex flex-col col-span-5">
           <Statistics className="" />
 
           <div className="mt-75">
@@ -56,7 +56,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 min-w-[636px]">
+        <div className="flex flex-col col-span-4 gap-4">
           <ProxyDataUtilCard />
           <DataUsageCard />
         </div>
