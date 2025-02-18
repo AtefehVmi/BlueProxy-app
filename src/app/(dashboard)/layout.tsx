@@ -11,7 +11,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
         <DesktopSidebar />
         <div className="bg-white mt-9 mb-6 mr-5 rounded-10 w-full overflow-y-auto">
           <main className="grow">{children}</main>
-          <Footer className="flex justify-end mx-11 mt-24 mb-3.5" />
+          <Footer className="flex justify-end mx-11 mt-16 mb-3.5" />
         </div>
       </div>
     </div>
