@@ -43,6 +43,10 @@ instance.interceptors.response.use(
     return response.data;
   },
   function (error) {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("accessToken");
+      location.replace("/sign-in");
+    }
     error.appError = createAppErrorMessage(error);
     return Promise.reject(error);
   }
