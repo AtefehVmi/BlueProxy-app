@@ -2,7 +2,7 @@ import TextXs from "@/components/Typography/TextXs";
 import ArrowUpIcon from "public/icons/arrow-narrow-up-right.svg";
 import AddIcon from "public/icons/add-icon.svg";
 import cn from "@/utils/cn";
-import React from "react";
+import React, { FC, SVGProps } from "react";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 
@@ -10,7 +10,7 @@ interface StatisticsCardProps {
   className?: string;
   title: string;
   balance?: React.ReactNode | number;
-  Icon?: React.ElementType;
+  Icon?: FC<SVGProps<SVGElement>>;
   desc?: string;
   tag?: string;
   includeButton?: boolean;
@@ -28,7 +28,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
   return (
     <Card className={cn(className, "w-full whitespace-nowrap p-3")}>
       <div className="flex grow items-center gap-2.5">
-        {Icon && <Icon />}
+        {Icon && <Icon className="text-textLightGrey" />}
         <TextXs className="text-textLightGrey">{title}</TextXs>
       </div>
       <div

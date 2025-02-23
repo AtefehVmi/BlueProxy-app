@@ -36,7 +36,8 @@ const SidebarContent = () => {
       <div className="mt-10 flex flex-col gap-9">
         <ul className="flex flex-col gap-5">
           {SIDEBAR_ITEMS.map((item) => {
-            const isActive = pathname.includes(item.href);
+            const isActive =
+              pathname === item.href || pathname.startsWith(item.href + "/");
 
             return (
               <li key={item.name}>
