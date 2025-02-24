@@ -52,7 +52,7 @@ const InputText = (props: InputTextProps) => {
 
   const classes = {
     root: cn(
-      "w-[312px] flex flex-col gap-1.5",
+      "w-[316px] flex flex-col gap-1.5",
       fullWidth && "w-full",
       focus ? "text-black" : "text-grey",
       className
@@ -69,7 +69,7 @@ const InputText = (props: InputTextProps) => {
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex justify-center items-center py-3.5 rounded-[4px] border border-solid border-borderGrey",
+      "relative flex justify-center items-center py-4 rounded-md border border-solid border-borderGrey",
       focus
         ? "border-lightBlue shadow-input-focus"
         : "border-borderGrey shadow-input-normal"

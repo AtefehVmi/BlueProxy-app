@@ -131,7 +131,7 @@ const data: TableData[] = [
   },
 ];
 
-const Packages = ({ className }: { className: string }) => {
+const Packages = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
