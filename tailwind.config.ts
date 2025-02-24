@@ -21,6 +21,8 @@ export default {
         grey2: "#F5F5F5",
         grey3: "#848484",
         grey4: "#D9D9D9",
+        grey5: "#FAFAFA",
+        grey6: "#505050",
         deepBlue: "#10141E",
         lightBlue: "#1290FF",
         darkBlue: "#283552",
@@ -37,6 +39,7 @@ export default {
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",
         "auth-bg": "url('/auth/auth-image.jpg')",
+        secondary: "linear-gradient(180deg, #EDEDED 0%, #EBEBEB 100%)",
       },
       maxWidth: {
         layout: "347px",

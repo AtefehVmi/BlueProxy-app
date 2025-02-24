@@ -7,7 +7,7 @@ import cn from "@/utils/cn";
 type Url = string | UrlObject;
 
 type CustomProps = {
-  variant?: "primary" | "outlined" | "primaryBig";
+  variant?: "primary" | "outlined" | "primaryBig" | "secondary";
   className?: string;
   loading?: boolean;
   disabled?: boolean;
@@ -48,7 +48,9 @@ const Button = ({
     variant === "outlined" &&
       "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button",
     variant === "primaryBig" &&
-      "bg-deepBlue text-white py-2.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button px-5"
+      "bg-deepBlue text-white py-2.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button px-5",
+    variant === "secondary" &&
+      "px-6 py-2 rounded-md shadow-outlined-button bg-secondary text-sm font-medium text-grey6 hover:opacity-80"
   );
 
   const isDisabled = loading || disabled;
