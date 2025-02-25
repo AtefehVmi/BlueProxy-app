@@ -89,3 +89,10 @@ export function logout() {
 export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {
   return await instance.get("proxy/premium-resi/prices");
 }
+
+export async function createPremiumResiOrder(payload: {
+  bandwidth: string;
+  coupon: string;
+}) {
+  return await instance.post("proxy/premium-resi/create-order", payload);
+}

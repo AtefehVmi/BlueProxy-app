@@ -1,12 +1,17 @@
+"use client";
+
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
 import { PackageData } from "@/constants/types";
+import useFetch from "@/hooks/useFetch";
+import { createPremiumResiOrder } from "@/services/Api";
 import cn from "@/utils/cn";
 import Image from "next/image";
 import BGImage from "public/order-summary-bg.png";
-import React from "react";
+import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 interface OrderSummaryProps {
   selectedPackage: PackageData | null;
@@ -17,6 +22,32 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   className,
   selectedPackage,
 }) => {
+  const { fetch: OrderFetch } = useFetch(createPremiumResiOrder, false, {
+    toastOnError: true,
+  });
+  const [coupon, setCoupon] = useState("");
+
+  const onSubmit = async () => {
+    if (!selectedPackage) {
+      toast.error("No package selected.");
+      return;
+    }
+
+    try {
+      const payload = {
+        bandwidth: selectedPackage.traffic,
+        coupon: coupon,
+      };
+
+      const res = await OrderFetch(payload);
+      console.log(res);
+      toast.success("Order created successfully!");
+    } catch (error) {
+      console.log("Order creation failed:", error);
+      toast.error("Order creation failed.");
+    }
+  };
+
   const priceAfterDiscount = selectedPackage
     ? selectedPackage.totalPrice -
       (selectedPackage.volumeDiscount * selectedPackage.totalPrice) / 100
@@ -26,7 +57,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     <Card className={cn("rounded-10 pt-4 pb-7", className)}>
       <h4 className="text-lg leading-5 font-medium">Order Summary</h4>
       <div className="mt-5 flex gap-3 items-center">
-        <InputText placeholder="Discount code" />
+        <InputText
+          placeholder="Discount code"
+          value={coupon}
+          onChange={(e) => setCoupon(e.target.value)}
+        />
         <Button variant="secondary">Apply Code</Button>
       </div>
       <div className="mt-5 relative z-0">
@@ -74,7 +109,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 </div>
               </div>
 
-              <Button className="mt-3 w-full" variant="primaryBig">
+              <Button
+                onClick={onSubmit}
+                className="mt-3 w-full"
+                variant="primaryBig"
+              >
                 Complete Order
               </Button>
             </React.Fragment>
