@@ -63,7 +63,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-1 lg:gap-3.5">
             <Link href={href}>
               <Button variant="primaryBig" className="whitespace-nowrap">
                 View Pricing

@@ -74,6 +74,7 @@ export default {
         "10": "10px",
       },
       margin: { 60: "60px", 75: "75px" },
+      screens: { 1900: "1900px", 1420: "1420px" },
     },
   },
 

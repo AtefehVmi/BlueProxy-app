@@ -23,7 +23,12 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   });
 
   return (
-    <div className={cn("flex items-center gap-5", className)}>
+    <div
+      className={cn(
+        "flex flex-wrap 1900:flex-nowrap items-center gap-3 1420:gap-5",
+        className
+      )}
+    >
       <StatisticsCard
         includeButton
         Icon={BalanceIcon}

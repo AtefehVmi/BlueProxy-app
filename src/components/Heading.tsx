@@ -24,7 +24,7 @@ const Heading = () => {
   });
 
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex flex-wrap items-center gap-5">
       <div className="flex gap-2">
         <Link
           className="rounded-lg bg-grey2 hover:bg-gray-200 p-3"
@@ -77,7 +77,9 @@ const Heading = () => {
         <TextXs>${isLoading ? <Loader /> : data?.user.balance}</TextXs>
       </div>
 
-      <Button Icon={AddIcon}>Top up</Button>
+      <Button className="whitespace-nowrap" Icon={AddIcon}>
+        Top up
+      </Button>
     </div>
   );
 };

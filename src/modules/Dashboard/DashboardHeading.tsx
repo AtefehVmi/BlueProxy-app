@@ -23,9 +23,9 @@ const DashboardHeading = () => {
   );
 
   return (
-    <div className="flex items-start justify-between">
-      <div>
-        <div className="flex gap-2 items-center">
+    <div className="flex flex-col 1420:flex-row items-start justify-between">
+      <div className="mb-5 1420:mb-0">
+        <div className="flex flex-wrap gap-2 items-center whitespace-nowrap">
           <h1>
             Welcome back, {isLoading ? <Loader /> : data?.user.first_name}
           </h1>

@@ -14,13 +14,15 @@ const DataUsageCard = () => {
 
   return (
     <Card className="h-[23.94rem] w-full">
-      <div className="flex justify-between items-start">
+      <div className="flex justify-between gap-2 items-start">
         <div className="flex gap-2.5 items-center">
           <DataUtilIcon />
-          <TextXs className="text-textLightGrey">Data Usage</TextXs>
+          <TextXs className="text-textLightGrey whitespace-nowrap">
+            Data Usage
+          </TextXs>
         </div>
 
-        <div className="bg-grey2 p-1 rounded-lg flex gap-3">
+        <div className="bg-grey2 p-1 rounded-lg flex gap-3 overflow-auto">
           {filterData.map((filter) => (
             <TextXs
               onClick={() => setActiveFilter(filter)}

@@ -26,10 +26,12 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
   balance,
 }) => {
   return (
-    <Card className={cn(className, "w-full whitespace-nowrap p-3")}>
+    <Card className={cn(className, "1900:w-full p-3")}>
       <div className="flex grow items-center gap-2.5">
         {Icon && <Icon className="text-textLightGrey" />}
-        <TextXs className="text-textLightGrey">{title}</TextXs>
+        <TextXs className="text-textLightGrey whitespace-nowrap">
+          {title}
+        </TextXs>
       </div>
       <div
         className={cn(
@@ -38,7 +40,9 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
           includeButton && "gap-8"
         )}
       >
-        {desc && <p className="text-22 font-medium">{desc}</p>}
+        {desc && (
+          <p className="text-22 font-medium whitespace-nowrap">{desc}</p>
+        )}
         {balance || balance === 0 ? (
           <p className="text-22 font-medium">${balance}</p>
         ) : null}
@@ -53,7 +57,11 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
             <TextXs className="text-Green">{tag}</TextXs>
           </div>
         )}
-        {includeButton && <Button Icon={AddIcon}>Top up</Button>}
+        {includeButton && (
+          <Button className="whitespace-nowrap" Icon={AddIcon}>
+            Top up
+          </Button>
+        )}
       </div>
     </Card>
   );
