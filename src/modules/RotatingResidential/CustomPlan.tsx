@@ -1,16 +1,46 @@
+"use client";
+
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import cn from "@/utils/cn";
-import React from "react";
+import React, { useState } from "react";
 
 interface CustomPlanProps {
   className?: string;
+  pricePerGB: number;
+  onSelectCustomPlan: (data: {
+    traffic: number;
+    volumeDiscount: number;
+    pricePerGB: number;
+    totalPrice: number;
+  }) => void;
 }
 
-const CustomPlan: React.FC<CustomPlanProps> = ({ className }) => {
+const CustomPlan: React.FC<CustomPlanProps> = ({
+  className,
+  pricePerGB,
+  onSelectCustomPlan,
+}) => {
+  const [gbAmount, setGbAmount] = useState("");
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [totalPrice, setTotalPrice] = useState<number | null>(null);
+
+  const handleCalculate = () => {
+    const gb = parseFloat(gbAmount);
+    if (!isNaN(gb) && gb > 0) {
+      const calculatedTotal = gb * pricePerGB;
+      setTotalPrice(calculatedTotal);
+      onSelectCustomPlan({
+        traffic: gb,
+        volumeDiscount: 0,
+        pricePerGB: pricePerGB,
+        totalPrice: calculatedTotal,
+      });
+    }
+  };
   return (
     <Card className={cn(className)}>
       <div className="flex justify-between items-center">
@@ -24,8 +54,12 @@ const CustomPlan: React.FC<CustomPlanProps> = ({ className }) => {
           placeholder="Enter GB Amount"
           endAdornment="GB"
           className="w-full"
+          value={gbAmount}
+          onChange={(e) => setGbAmount(e.target.value)}
         />
-        <Button className="px-8">Calculate</Button>
+        <Button onClick={handleCalculate} className="px-8">
+          Calculate
+        </Button>
       </div>
     </Card>
   );

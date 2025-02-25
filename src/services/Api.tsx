@@ -3,7 +3,7 @@ import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { isServer } from "@/utils/isServer";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { User } from "./models";
+import { PremiumResiPrice, User } from "./models";
 
 // Create Axios instance
 export const instance = axios.create({
@@ -83,4 +83,9 @@ export function logout() {
   document.cookie =
     "accessToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
   window.location.href = "/";
+}
+
+// Proxies
+export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {
+  return await instance.get("proxy/premium-resi/prices");
 }

@@ -24,3 +24,5 @@ type UserObject = {
 export type User = {
   user: UserObject;
 };
+
+export type PremiumResiPrice = { plan: string; price: string };
