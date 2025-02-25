@@ -5,18 +5,14 @@ import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
+import { PackageData } from "@/constants/types";
 import cn from "@/utils/cn";
 import React, { useState } from "react";
 
 interface CustomPlanProps {
   className?: string;
   pricePerGB: number;
-  onSelectCustomPlan: (data: {
-    traffic: number;
-    volumeDiscount: number;
-    pricePerGB: number;
-    totalPrice: number;
-  }) => void;
+  onSelectCustomPlan: (data: PackageData) => void;
 }
 
 const CustomPlan: React.FC<CustomPlanProps> = ({
@@ -38,6 +34,7 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
         volumeDiscount: 0,
         pricePerGB: pricePerGB,
         totalPrice: calculatedTotal,
+        action: "Custom Plan",
       });
     }
   };

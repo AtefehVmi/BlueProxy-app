@@ -5,20 +5,27 @@ import CustomPlan from "./CustomPlan";
 import Packages from "./Packages";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getPremiumResiPricing } from "@/services/Api";
-import { useState } from "react";
+import React from "react";
+import { PackageData } from "@/constants/types";
 
-const PackageSelection = () => {
+interface PackageSelectionProps {
+  selectedPackage: PackageData | null;
+  onSelectPackage: (packageData: PackageData | null) => void;
+}
+
+const PackageSelection: React.FC<PackageSelectionProps> = ({
+  selectedPackage,
+  onSelectPackage,
+}) => {
   const { data } = useQuery({
     queryKey: QUERY_KEYS.PREMIUM_RESI,
     queryFn: () => getPremiumResiPricing(),
   });
 
-  const [selectedPackage, setSelectedPackage] = useState(null);
-
   const pricePerGB = data?.length ? parseFloat(data[0].price) : 2.5;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleSelectPackage = (packageData: any | null) => {
-    setSelectedPackage(packageData);
+
+  const handleSelectPackage = (packageData: PackageData | null) => {
+    onSelectPackage(packageData);
   };
   console.log(selectedPackage);
   return (

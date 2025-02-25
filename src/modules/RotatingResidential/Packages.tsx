@@ -3,18 +3,11 @@ import Card from "@/components/Card";
 import Table from "@/components/Table";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
+import { PackageData } from "@/constants/types";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
 
-type TableData = {
-  traffic: number;
-  volumeDiscount: number;
-  pricePerGB: number;
-  totalPrice: number;
-  action: string;
-};
-
-const columnHelper = createColumnHelper<TableData>();
+const columnHelper = createColumnHelper<PackageData>();
 
 const Packages = ({
   className,
@@ -22,10 +15,10 @@ const Packages = ({
   selectedPackage,
 }: {
   className?: string;
-  onSelectPackage: (data: TableData | null) => void;
-  selectedPackage: TableData | null;
+  onSelectPackage: (data: PackageData | null) => void;
+  selectedPackage: PackageData | null;
 }) => {
-  const data: TableData[] = [
+  const data: PackageData[] = [
     {
       traffic: 1,
       volumeDiscount: 10,
