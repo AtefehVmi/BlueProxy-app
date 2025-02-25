@@ -85,7 +85,7 @@ export function logout() {
   window.location.href = "/";
 }
 
-// Proxies
+// Premium Residential
 export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {
   return await instance.get("proxy/premium-resi/prices");
 }
