@@ -100,7 +100,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center">
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
-                  <p className="text-[10px] leading-3 font-medium text-grey3 text-right">
+                  <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
                     ${selectedPackage.totalPrice}
                   </p>
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
