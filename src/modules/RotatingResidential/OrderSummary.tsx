@@ -54,7 +54,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     : 0;
 
   return (
-    <Card className={cn("rounded-10 pt-4 pb-7", className)}>
+    <Card className={cn("rounded-10 pt-4 pb-7 max-w-fit", className)}>
       <h4 className="text-lg leading-5 font-medium">Order Summary</h4>
       <div className="mt-5 flex gap-3 items-center">
         <InputText
@@ -62,10 +62,16 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           value={coupon}
           onChange={(e) => setCoupon(e.target.value)}
         />
-        <Button variant="secondary">Apply Code</Button>
+        <Button variant="secondary" className="whitespace-nowrap">
+          Apply Code
+        </Button>
       </div>
       <div className="mt-5 relative z-0">
-        <Image src={BGImage} alt="" className="absolute -z-10 top-0 left-0" />
+        <Image
+          src={BGImage}
+          alt=""
+          className="absolute -z-10 top-0 left-0 min-h-[274px]"
+        />
         <div className="z-20 px-6 py-4 min-h-[250px]">
           {selectedPackage ? (
             <React.Fragment>

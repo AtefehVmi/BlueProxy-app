@@ -66,7 +66,9 @@ const Packages = ({
   const columns = [
     columnHelper.accessor("traffic", {
       header: () => (
-        <TextXs className="text-grey3 font-semibold">Traffic</TextXs>
+        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+          Traffic
+        </TextXs>
       ),
       cell: (info) => (
         <TextSm className="font-medium">{`${info.getValue()} GB`}</TextSm>
@@ -74,7 +76,9 @@ const Packages = ({
     }),
     columnHelper.accessor("volumeDiscount", {
       header: () => (
-        <TextXs className="text-grey3 font-semibold">Volume Discount</TextXs>
+        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+          Volume Discount
+        </TextXs>
       ),
       cell: (info) => (
         <div className="h-4 w-40 flex items-center gap-2">
@@ -92,7 +96,9 @@ const Packages = ({
     }),
     columnHelper.accessor("pricePerGB", {
       header: () => (
-        <TextXs className="text-grey3 font-semibold">Price Per GB</TextXs>
+        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+          Price Per GB
+        </TextXs>
       ),
       cell: (info) => (
         <TextSm className="font-medium">{`$${info
@@ -102,7 +108,9 @@ const Packages = ({
     }),
     columnHelper.accessor("totalPrice", {
       header: () => (
-        <TextXs className="text-grey3 font-semibold">Total Price</TextXs>
+        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+          Total Price
+        </TextXs>
       ),
       cell: (info) => (
         <TextSm className="font-medium">{`$${info

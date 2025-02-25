@@ -11,7 +11,7 @@ const Order = () => {
   );
 
   return (
-    <div className="grid grid-cols-[calc(100%_-_488px)_488px] mt-10 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-[calc(100%_-_488px)_488px] mt-10 gap-6">
       <PackageSelection
         selectedPackage={selectedPackage}
         onSelectPackage={setSelectedPackage}

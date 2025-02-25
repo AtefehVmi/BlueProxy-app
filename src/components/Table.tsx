@@ -22,7 +22,7 @@ const Table = <T extends object>({ data, columns }: TableProps<T>) => {
   });
 
   return (
-    <div className="mt-5">
+    <div className="mt-5  overflow-auto">
       <table className="w-full text-left">
         <thead className="bg-grey5">
           {table.getHeaderGroups().map((headerGroup) => (

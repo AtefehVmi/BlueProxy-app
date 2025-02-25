@@ -46,7 +46,7 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
           Get instant pricing for any traffic volume
         </TextXs>
       </div>
-      <div className="flex gap-3 mt-5 w-full">
+      <div className="flex flex-col md:flex-row gap-3 mt-5 w-full">
         <InputText
           placeholder="Enter GB Amount"
           endAdornment="GB"

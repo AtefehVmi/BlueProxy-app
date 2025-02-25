@@ -7,7 +7,7 @@ import FeaturesCard from "./FeaturesCard";
 
 const Features = () => {
   return (
-    <div className="flex gap-6">
+    <div className="flex flex-wrap gap-6">
       <FeaturesCard
         Icon={FeaturesIcon}
         title="Features"

@@ -25,7 +25,7 @@ const TabGroup = ({
   return (
     <div
       className={cn(
-        "flex p-1 rounded-lg gap-3 overflow-auto w-full sm:w-fit bg-grey2",
+        "flex p-1 rounded-lg gap-3 overflow-auto w-fit bg-grey2 whitespace-nowrap",
         className
       )}
     >
