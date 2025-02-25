@@ -8,13 +8,7 @@ import BGImage from "public/order-summary-bg.png";
 
 const OrderSummary = ({ className }: { className?: string }) => {
   return (
-    <Card
-      className={cn(
-        "border border-borderGrey shadow-card-shadow bg-white",
-        "rounded-10 pt-4 pb-7",
-        className
-      )}
-    >
+    <Card className={cn("rounded-10 pt-4 pb-7", className)}>
       <h4 className="text-lg leading-5 font-medium">Order Summary</h4>
       <div className="mt-5 flex gap-3 items-center">
         <InputText placeholder="Discount code" />

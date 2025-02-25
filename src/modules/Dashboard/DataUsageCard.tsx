@@ -17,7 +17,7 @@ const DataUsageCard = () => {
       <div className="flex justify-between items-start">
         <div className="flex gap-2.5 items-center">
           <DataUtilIcon />
-          <TextXs className="text-textLightGrey">Proxy Data Utilization</TextXs>
+          <TextXs className="text-textLightGrey">Data Usage</TextXs>
         </div>
 
         <div className="bg-grey2 p-1 rounded-lg flex gap-3">
@@ -25,7 +25,7 @@ const DataUsageCard = () => {
             <TextXs
               onClick={() => setActiveFilter(filter)}
               className={cn(
-                "px-3.5 py-1.5 rounded-md",
+                "px-3.5 py-1.5 rounded-md cursor-pointer",
                 activeFilter === filter
                   ? "bg-white text-black shadow-filter"
                   : "bg-transparent text-textLightGrey"

@@ -1,6 +1,7 @@
 "use client";
 
 import Button from "@/components/Button";
+import Card from "@/components/Card";
 import Table from "@/components/Table";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
@@ -133,18 +134,12 @@ const data: TableData[] = [
 
 const Packages = ({ className }: { className?: string }) => {
   return (
-    <div
-      className={cn(
-        "border border-borderGrey shadow-card-shadow bg-white",
-        "rounded-10 pt-4 pb-6",
-        className
-      )}
-    >
+    <Card className={cn("rounded-10 pt-4 pb-6 px-0", className)}>
       <h4 className="text-lg px-4 leading-5 font-medium">
         Choose your package
       </h4>
       <Table columns={columns} data={data} />
-    </div>
+    </Card>
   );
 };
 

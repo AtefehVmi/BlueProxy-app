@@ -82,7 +82,7 @@ const InputText = (props: InputTextProps) => {
     ),
     startAdornment: "absolute left-3",
     endAdornment: cn(
-      "absolute right-2"
+      "absolute right-2 text-black font-medium text-sm"
       // error && "text-others-o10",
       // success && "text-others-o9"
     ),
