@@ -30,7 +30,7 @@ const locationOptions = [
 const PurchaseCard: React.FC<PurchaseCardProps> = ({ className }) => {
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<string>("");
-  const [quantity, setQuantity] = useState<number | null>(null);
+  const [quantity, setQuantity] = useState<number>(0);
   const [couponCode, setCouponCode] = useState<string>("");
 
   return (
