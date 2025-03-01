@@ -98,19 +98,19 @@ const InputText = (props: InputTextProps) => {
         : "border-borderGrey shadow-input-normal"
     ),
     input: cn(
-      "px-2.5 w-full h-full absolute font-medium text-base leading-4 rounded-sm bg-transparent focus:outline-none text-black",
+      "px-2.5 w-full h-full absolute font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-black",
       startAdornment && "pl-10",
       startAdornmentSecondary && "pl-24",
       startAdornmentClassName,
       endAdornment && "pr-3"
     ),
     startAdornment: cn(
-      "absolute left-3 text-base font-medium text-textLightGrey",
+      "absolute left-3 text-sm font-medium text-textLightGrey",
       startAdornmentClassName
     ),
     startAdornmentSecondary:
-      "absolute left-3 text-base font-medium text-textLightGrey",
-    endAdornment: cn("absolute right-2 text-black font-medium text-base"),
+      "absolute left-3 text-sm font-medium text-textLightGrey",
+    endAdornment: cn("absolute right-1 text-black font-medium text-sm"),
   };
 
   // Dynamically calculate the left position of nextToStartAdornment

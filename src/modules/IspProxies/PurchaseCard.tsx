@@ -53,7 +53,6 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({ className }) => {
           onChange={(e) => setQuantity(Number(e.target.value))}
           startAdornmentSecondary
           label="Select Quantity"
-          paddingY="py-6"
           className="mt-4 w-full"
           startAdornment="Quantity"
           nextToStartAdronment={true}
@@ -72,12 +71,15 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({ className }) => {
           onChange={(e) => setCouponCode(e.target.value)}
           label="Apply Coupon"
           className="mt-4 w-full"
-          paddingY="py-6"
           labelTextNextToLabel="(Optional)"
           startAdornmentSecondary="Code"
           nextToStartAdronment={true}
           value={couponCode}
-          endAdornment={<Button variant="secondary">Check</Button>}
+          endAdornment={
+            <Button className="py-1" variant="secondary">
+              Check
+            </Button>
+          }
         />
       </div>
 

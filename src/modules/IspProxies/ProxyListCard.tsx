@@ -1,0 +1,87 @@
+"use client";
+
+import Button from "@/components/Button";
+import Card from "@/components/Card";
+import TextSm from "@/components/Typography/TextSm";
+import TextXs from "@/components/Typography/TextXs";
+import CopyIcon from "public/icons/proxy-list-icon.svg";
+import { useState } from "react";
+import FadeEffect from "public/Fade.png";
+import Image from "next/image";
+import Autocomplete from "@/components/Autocomplete";
+
+const proxyListOptions = ["beyondproxy.io:1111:password-cc-uk-country-uk"];
+
+const protocolOptions = [{ label: "HTTPS", value: "https" }];
+
+const ProxyListCard = () => {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedProtocol, setSelectedProtocol] = useState<string>("");
+
+  //   const copyToClipboard = (text: string) => {
+  //     navigator.clipboard.writeText(text);
+  //   };
+
+  return (
+    <Card className="p-0 max-w-[547px] w-full relative">
+      {/* Header */}
+      <div className="p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden">
+        <div className="flex items-center gap-5">
+          <TextXs>Proxy List</TextXs>
+          <TextXs className="py-1 px-2 border border-borderGrey4 rounded text-lightBlue">
+            434
+          </TextXs>
+        </div>
+        <p className="rounded-lg bg-grey2 hover:bg-gray-200 px-2.5 py-2 cursor-pointer">
+          <CopyIcon />
+        </p>
+      </div>
+
+      {/* Scrollable Proxy List with Sticky Fade Effect */}
+      <div className="p-3 flex flex-col gap-2.5 overflow-auto max-h-[350px] h-full relative">
+        {proxyListOptions.map((item, index) => (
+          <div
+            key={index}
+            className="flex items-center cursor-pointer relative"
+            onMouseEnter={() => setHoveredIndex(index)}
+            onMouseLeave={() => setHoveredIndex(null)}
+          >
+            <TextSm className="text-grey8 hover:text-black">{item}</TextSm>
+
+            {hoveredIndex === index && (
+              <Button
+                className="text-lightBlue absolute right-[29%]"
+                variant="outlined"
+              >
+                Copy
+              </Button>
+            )}
+          </div>
+        ))}
+
+        <div className="sticky -bottom-3 left-0 w-full">
+          <Image src={FadeEffect} alt="Fade Effect" className="w-full -ml-3" />
+        </div>
+      </div>
+
+      <div className="p-3 flex items-end justify-end w-full gap-3 z-10">
+        <Autocomplete
+          className="w-1/6"
+          placeholder="HTTPS"
+          options={protocolOptions}
+          value={selectedProtocol}
+          onChange={(value) => setSelectedProtocol(value?.value || "")}
+        />
+        <Autocomplete
+          placeholder="Format"
+          className="w-1/6"
+          options={protocolOptions}
+          value={selectedProtocol}
+          onChange={(value) => setSelectedProtocol(value?.value || "")}
+        />
+      </div>
+    </Card>
+  );
+};
+
+export default ProxyListCard;

@@ -134,7 +134,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           )}
         >
           {startAdornment && (
-            <span className="absolute left-3 text-textLightGrey text-base font-medium">
+            <span className="absolute left-3 text-textLightGrey text-sm font-medium">
               {startAdornment}
             </span>
           )}
@@ -149,7 +149,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             autoComplete="off"
             aria-label="Assignee"
             className={cn(
-              "w-full rounded-[4px] font-medium text-base focus:outline-none px-2 py-3",
+              "w-full rounded-[4px] font-medium text-sm focus:outline-none px-2 py-2",
               !borderLess &&
                 "border border-solid border-borderColor dark:border-dark-500",
               borderLess && "border-none focus:ring-0",

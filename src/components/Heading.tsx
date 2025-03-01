@@ -77,7 +77,7 @@ const Heading = () => {
         <TextXs>${isLoading ? <Loader /> : data?.user.balance}</TextXs>
       </div>
 
-      <Button className="whitespace-nowrap" Icon={AddIcon}>
+      <Button variant="primaryBig" className="whitespace-nowrap" Icon={AddIcon}>
         Top up
       </Button>
     </div>
