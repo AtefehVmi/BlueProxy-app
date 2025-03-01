@@ -16,6 +16,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
 import TextXs from "@/components/Typography/TextXs";
+import TextSm from "@/components/Typography/TextSm";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -97,7 +98,7 @@ const SignInPage = () => {
         <div className="mt-8">
           <div className="flex items-center gap-3">
             <span className="bg-textLightGrey h-px w-full"></span>
-            <p className="text-textLightGrey font-medium text-xxs">OR</p>
+            <TextSm className="text-textLightGrey">OR</TextSm>
             <span className="bg-textLightGrey h-px w-full"></span>
           </div>
         </div>
@@ -147,7 +148,7 @@ const SignInPage = () => {
           />
           <label
             htmlFor="remember"
-            className="font-medium text-xs cursor-pointer"
+            className="font-medium text-sm cursor-pointer"
           >
             Remember me
           </label>

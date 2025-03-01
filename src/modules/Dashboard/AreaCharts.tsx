@@ -70,7 +70,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({ data = [] }) => {
                     <div className="text-black text-sm font-semibold">
                       {payload[0].value}MB
                     </div>
-                    <div className="text-gray-400 text-xs">{label}</div>
+                    <div className="text-gray-400 text-sm">{label}</div>
                   </div>
                 );
               }

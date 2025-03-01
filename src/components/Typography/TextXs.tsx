@@ -13,7 +13,7 @@ const TextXs = ({
   responsive = false,
   ...props
 }: TextXsProps) => {
-  const baseStyle = "text-xs font-medium";
+  const baseStyle = "text-base font-medium";
   const responsiveStyle = responsive ? "sm:text-sm md:text-base" : "";
 
   return (

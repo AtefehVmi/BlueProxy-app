@@ -16,6 +16,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
 import TextXs from "@/components/Typography/TextXs";
+import TextSm from "@/components/Typography/TextSm";
 
 const registerSchema = z
   .object({
@@ -110,7 +111,7 @@ const SignUpPage = () => {
         <div className="mt-8">
           <div className="flex items-center gap-3">
             <span className="bg-textLightGrey h-px w-full"></span>
-            <p className="text-textLightGrey font-medium text-xxs">OR</p>
+            <TextSm className="text-textLightGrey">OR</TextSm>
             <span className="bg-textLightGrey h-px w-full"></span>
           </div>
         </div>
@@ -177,7 +178,7 @@ const SignUpPage = () => {
           />
           <label
             htmlFor="remember"
-            className="text-xs font-medium cursor-pointer"
+            className="text-sm font-medium cursor-pointer"
           >
             Remember me
           </label>

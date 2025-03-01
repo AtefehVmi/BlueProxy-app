@@ -3,6 +3,7 @@
 import React, { Ref, useState } from "react";
 import { Field, Input, Description, Label } from "@headlessui/react";
 import cn from "@/utils/cn";
+import TextSm from "./Typography/TextSm";
 
 type CustomProps = {
   ref?: Ref<HTMLInputElement>;
@@ -75,7 +76,7 @@ const InputText = (props: InputTextProps) => {
         : "border-borderGrey shadow-input-normal"
     ),
     input: cn(
-      "px-2.5 w-full h-full absolute font-medium text-xs leading-4 rounded-sm  bg-transparent focus:outline-none text-black",
+      "px-2.5 w-full h-full absolute font-medium text-sm leading-4 rounded-sm  bg-transparent focus:outline-none text-black",
       // disabled && "text-neutral-700",
       startAdornment && "pl-10",
       endAdornment && "pr-3"
@@ -94,9 +95,9 @@ const InputText = (props: InputTextProps) => {
         <div className="flex justify-between items-center">
           <Label className={classes.label}>{label}</Label>
           {labelAdorment && (
-            <span className="text-xxs font-medium text-lightBlue cursor-pointer">
+            <TextSm className="text-lightBlue cursor-pointer">
               {labelAdorment}
-            </span>
+            </TextSm>
           )}
         </div>
       )}

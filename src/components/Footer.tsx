@@ -18,7 +18,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
       {FOOTER_ITEMS.map((item) => (
         <li
           key={item.name}
-          className="text-xs font-medium text-textLightGrey cursor-pointer"
+          className="text-sm font-medium text-textLightGrey cursor-pointer"
         >
           <Link href={item.href}>{item.name}</Link>
         </li>
