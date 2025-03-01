@@ -1,21 +1,25 @@
 "use client";
 
-import React, { Ref, useState } from "react";
+import React, { Ref, useState, useEffect, useRef } from "react";
 import { Field, Input, Description, Label } from "@headlessui/react";
 import cn from "@/utils/cn";
-import TextSm from "./Typography/TextSm";
+import Lines from "public/icons/lines-inputs.svg";
 
 type CustomProps = {
   ref?: Ref<HTMLInputElement>;
   error?: boolean;
-  // success?: boolean;
   fullWidth?: boolean;
   startAdornment?: React.ReactNode;
+  startAdornmentSecondary?: React.ReactNode;
+  nextToStartAdronment?: boolean;
   endAdornment?: React.ReactNode;
   label?: string;
+  labelTextNextToLabel?: string; // New prop for the text next to the label
   description?: string | React.ReactNode;
   allocateSpaceForDescription?: boolean;
   labelAdorment?: string;
+  startAdornmentClassName?: string;
+  paddingY?: "py-4" | "py-5" | "py-6"; // New prop for customizing vertical padding
 };
 
 export type InputTextProps = CustomProps &
@@ -27,19 +31,28 @@ const InputText = (props: InputTextProps) => {
     disabled,
     fullWidth,
     error,
-    // success,
     label,
+    labelTextNextToLabel,
     description,
+    nextToStartAdronment,
     startAdornment,
+    startAdornmentSecondary,
     endAdornment,
     labelAdorment,
     allocateSpaceForDescription = false,
     onFocus,
     onBlur,
+    startAdornmentClassName,
+    paddingY = "py-4", // Default to py-4
     ...rest
   } = props;
 
   const [focus, setFocus] = useState(false);
+  const startAdornmentRef = useRef<HTMLSpanElement | null>(null);
+  const startAdornmentSecondaryRef = useRef<HTMLSpanElement | null>(null);
+  const [startAdornmentWidth, setStartAdornmentWidth] = useState(0);
+  const [startAdornmentSecondaryWidth, setStartAdornmentSecondaryWidth] =
+    useState(0);
 
   const handleFocusChange = (event: React.FocusEvent<HTMLInputElement>) => {
     setFocus(true);
@@ -51,6 +64,18 @@ const InputText = (props: InputTextProps) => {
     onBlur?.(event);
   };
 
+  // Calculate widths of adornments when they are rendered
+  useEffect(() => {
+    if (startAdornmentRef.current) {
+      setStartAdornmentWidth(startAdornmentRef.current.offsetWidth);
+    }
+    if (startAdornmentSecondaryRef.current) {
+      setStartAdornmentSecondaryWidth(
+        startAdornmentSecondaryRef.current.offsetWidth
+      );
+    }
+  }, [startAdornment, startAdornmentSecondary]);
+
   const classes = {
     root: cn(
       "w-[316px] flex flex-col gap-1.5",
@@ -58,53 +83,79 @@ const InputText = (props: InputTextProps) => {
       focus ? "text-black" : "text-grey",
       className
     ),
-    label: cn(
-      "text-sm font-medium text-black"
-      // error && "text-others-o10",
-      // success && "text-others-o9"
-    ),
+    label: cn("text-base font-medium text-black"),
     description: cn(
       "text-sm font-normal",
       error && "text-red",
-      // success && "text-others-o9",
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex justify-center items-center py-4 rounded-md border border-solid border-borderGrey",
+      "relative flex justify-center items-center",
+      paddingY, // Apply dynamic paddingY value here
+      "rounded-md border border-solid border-borderGrey",
       focus
         ? "border-lightBlue shadow-input-focus"
         : "border-borderGrey shadow-input-normal"
     ),
     input: cn(
-      "px-2.5 w-full h-full absolute font-medium text-sm leading-4 rounded-sm  bg-transparent focus:outline-none text-black",
-      // disabled && "text-neutral-700",
+      "px-2.5 w-full h-full absolute font-medium text-base leading-4 rounded-sm bg-transparent focus:outline-none text-black",
       startAdornment && "pl-10",
+      startAdornmentSecondary && "pl-24",
+      startAdornmentClassName,
       endAdornment && "pr-3"
     ),
-    startAdornment: "absolute left-3",
-    endAdornment: cn(
-      "absolute right-2 text-black font-medium text-sm"
-      // error && "text-others-o10",
-      // success && "text-others-o9"
+    startAdornment: cn(
+      "absolute left-3 text-base font-medium text-textLightGrey",
+      startAdornmentClassName
     ),
+    startAdornmentSecondary:
+      "absolute left-3 text-base font-medium text-textLightGrey",
+    endAdornment: cn("absolute right-2 text-black font-medium text-base"),
   };
+
+  // Dynamically calculate the left position of nextToStartAdornment
+  const paddingAdjustment = 20;
+
+  const nextToStartAdornmentLeft =
+    startAdornmentWidth + startAdornmentSecondaryWidth + paddingAdjustment;
 
   return (
     <Field className={classes.root}>
       {label && (
         <div className="flex justify-between items-center">
-          <Label className={classes.label}>{label}</Label>
+          <div>
+            <Label className={classes.label}>{label}</Label>
+            {labelTextNextToLabel && (
+              <span className="ml-2 text-sm text-textLightGrey fomt">
+                {labelTextNextToLabel}
+              </span>
+            )}
+          </div>
           {labelAdorment && (
-            <TextSm className="text-lightBlue cursor-pointer">
+            <span className="text-lightBlue cursor-pointer">
               {labelAdorment}
-            </TextSm>
+            </span>
           )}
         </div>
       )}
       <div className={classes.inputWrapper}>
-        <span className={classes.startAdornment}>
+        <span ref={startAdornmentRef} className={classes.startAdornment}>
           {startAdornment && startAdornment}
         </span>
+        <span
+          ref={startAdornmentSecondaryRef}
+          className={classes.startAdornmentSecondary}
+        >
+          {startAdornmentSecondary && startAdornmentSecondary}
+        </span>
+        {nextToStartAdronment && (
+          <div
+            className="absolute"
+            style={{ left: `${nextToStartAdornmentLeft}px` }}
+          >
+            <Lines className="h-4 w-auto" />
+          </div>
+        )}
         <Input
           type="text"
           className={classes.input}
