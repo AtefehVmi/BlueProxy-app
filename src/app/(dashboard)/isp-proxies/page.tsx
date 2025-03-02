@@ -1,10 +1,10 @@
+import DashboardHeading from "@/modules/Dashboard/MainHeading";
 import ProxyControlPanel from "@/modules/Proxies/ProxyControlPanel";
-import ProxyHeading from "@/modules/Proxies/ProxyHeading";
 
 const DatacenterProxies = () => {
   return (
     <div>
-      <ProxyHeading title="Datacenter Proxies" />
+      <DashboardHeading showRemainGb title="ISP Proxies" />
       <ProxyControlPanel />
     </div>
   );
