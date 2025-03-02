@@ -112,6 +112,21 @@ export async function createIspOrder(payload: {
   return await instance.post("proxy/isp/create-order", payload);
 }
 
+// Datacenter Proxy
+export async function getDatacenterPricing(): Promise<IspPrices> {
+  return await instance.get("proxy/datacenter/prices");
+}
+
+export async function createDatacenterOrder(payload: {
+  click: boolean;
+  plan_name: string;
+  location_id: string;
+  qty: number;
+  coupon: string;
+}) {
+  return await instance.post("proxy/datacenter/create-order", payload);
+}
+
 // Proxy Locations
 export async function getCountries(): Promise<Locations> {
   return await instance.get("proxy/countries", {

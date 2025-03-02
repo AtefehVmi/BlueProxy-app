@@ -2,10 +2,10 @@
 
 import { QUERY_KEYS } from "@/constants/keys";
 import HistoryTable from "@/modules/IspProxies/HistoryTable";
-import IspHeading from "@/modules/IspProxies/IspHeading";
+import ProxyHeading from "@/modules/IspProxies/ProxyHeading";
 import ProxyListCard from "@/modules/IspProxies/ProxyListCard";
 import PurchaseCard from "@/modules/IspProxies/PurchaseCard";
-import { getIspPricing } from "@/services/Api";
+import { createIspOrder, getIspPricing } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
 
 const IspProxies = () => {
@@ -17,9 +17,9 @@ const IspProxies = () => {
 
   return (
     <div>
-      <IspHeading />
+      <ProxyHeading title="ISP Proxies" />
       <div className="flex mt-6 gap-6">
-        <PurchaseCard pricing={pricing} />
+        <PurchaseCard createProxyOrder={createIspOrder} pricing={pricing} />
         <ProxyListCard />
       </div>
       <HistoryTable className="mt-5" />

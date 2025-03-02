@@ -13,12 +13,12 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getCountries } from "@/services/Api";
 import useFetch from "@/hooks/useFetch";
-import { createIspOrder } from "@/services/Api";
 import { toast } from "react-toastify";
 
 interface PurchaseCardProps {
   className?: string;
   pricing: any;
+  createProxyOrder: (data: any) => Promise<any>;
 }
 
 const durationOptions = [
@@ -28,10 +28,18 @@ const durationOptions = [
   { label: "90 Days", value: 90 },
 ];
 
-const PurchaseCard: React.FC<PurchaseCardProps> = ({ className, pricing }) => {
-  const { fetch: createOrderFetch, loading } = useFetch(createIspOrder, false, {
-    toastOnError: true,
-  });
+const PurchaseCard: React.FC<PurchaseCardProps> = ({
+  className,
+  pricing,
+  createProxyOrder,
+}) => {
+  const { fetch: createOrderFetch, loading } = useFetch(
+    createProxyOrder,
+    false,
+    {
+      toastOnError: true,
+    }
+  );
 
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<string>("");
