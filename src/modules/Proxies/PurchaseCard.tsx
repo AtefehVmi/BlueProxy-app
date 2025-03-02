@@ -19,19 +19,14 @@ interface PurchaseCardProps {
   className?: string;
   pricing: any;
   createProxyOrder: (data: any) => Promise<any>;
+  min: number;
 }
-
-const durationOptions = [
-  { label: "1 Day", value: 1 },
-  { label: "30 Days", value: 30 },
-  { label: "60 Days", value: 60 },
-  { label: "90 Days", value: 90 },
-];
 
 const PurchaseCard: React.FC<PurchaseCardProps> = ({
   className,
   pricing,
   createProxyOrder,
+  min,
 }) => {
   const { fetch: createOrderFetch, loading } = useFetch(
     createProxyOrder,
@@ -43,7 +38,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
 
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<string>("");
-  const [quantity, setQuantity] = useState<number>(0);
+  const [quantity, setQuantity] = useState<number>(min);
   const [couponCode, setCouponCode] = useState<string>("");
 
   const [price, setPrice] = useState<number>(0);
@@ -60,6 +55,9 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
       value: location.name,
     })) || [];
 
+  const durationOptions =
+    pricing?.map((plan: any) => ({ label: plan.plan, value: plan.plan })) || [];
+
   const [submitData, setSubmitData] = useState<any>({
     click: false,
     plan_name: "",
@@ -70,9 +68,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
   useEffect(() => {
     if (selectedDuration !== null) {
       const selectedPricing = pricing?.find(
-        (plan: any) =>
-          plan.plan ===
-          durationOptions.find((opt) => opt.value === selectedDuration)?.label
+        (plan: any) => plan.plan === selectedDuration
       );
       if (selectedPricing) {
         setPackagePrice(Number(selectedPricing.price));
