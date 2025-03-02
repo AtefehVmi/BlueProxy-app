@@ -27,6 +27,16 @@ export type User = {
 
 export type PremiumResiPrice = { plan: string; price: string };
 
+type IspPrice = {
+  plan: string;
+  product_id: number;
+  plan_id: number;
+  min_qty: number;
+  price: string;
+};
+
+export type IspPrices = IspPrice[];
+
 type Location = {
   code: string | null;
   created_at: string;

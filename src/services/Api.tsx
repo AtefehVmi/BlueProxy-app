@@ -3,7 +3,7 @@ import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { isServer } from "@/utils/isServer";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { Locations, PremiumResiPrice, User } from "./models";
+import { IspPrices, Locations, PremiumResiPrice, User } from "./models";
 
 // Create Axios instance
 export const instance = axios.create({
@@ -98,12 +98,18 @@ export async function createPremiumResiOrder(payload: {
 }
 
 // ISP Proxy
-export async function getIspPricing() {
+export async function getIspPricing(): Promise<IspPrices> {
   return await instance.get("proxy/isp/prices");
 }
 
-export async function createIspOrder() {
-  return await instance.post("proxy/isp/create-order");
+export async function createIspOrder(payload: {
+  click: boolean;
+  plan_name: string;
+  location_id: string;
+  qty: number;
+  coupon: string;
+}) {
+  return await instance.post("proxy/isp/create-order", payload);
 }
 
 // Proxy Locations
