@@ -70,7 +70,7 @@ const Table = <T extends object>({ data, columns }: TableProps<T>) => {
             <tr>
               <td
                 colSpan={table.getAllColumns().length}
-                className="py-4 px-4 text-center text-grey3"
+                className="py-4 px-4 text-center text-grey3 font-medium"
               >
                 No data to show
               </td>

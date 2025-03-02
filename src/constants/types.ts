@@ -16,3 +16,11 @@ export type HistoryData = {
   autoRenew: boolean;
   order: string;
 };
+
+export type InvoicesData = {
+  id: number;
+  amount: string;
+  type: string;
+  status: string;
+  date: string;
+};
