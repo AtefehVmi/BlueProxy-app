@@ -8,6 +8,9 @@ import React, { useState } from "react";
 import Autocomplete from "@/components/Autocomplete";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getCountries } from "@/services/Api";
 
 interface PurchaseCardProps {
   className?: string;
@@ -20,18 +23,21 @@ const durationOptions = [
   { label: "90 Days", value: 90 },
 ];
 
-const locationOptions = [
-  { label: "USA", value: "usa" },
-  { label: "UK", value: "uk" },
-  { label: "Germany", value: "germany" },
-  { label: "Italy", value: "italy" },
-];
-
 const PurchaseCard: React.FC<PurchaseCardProps> = ({ className }) => {
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<string>("");
   const [quantity, setQuantity] = useState<number>(0);
   const [couponCode, setCouponCode] = useState<string>("");
+
+  const { data: locations } = useQuery({
+    queryKey: QUERY_KEYS.LOCATIONS,
+    queryFn: () => getCountries(),
+  });
+  const locationOptions =
+    locations?.map((location) => ({
+      label: location.name,
+      value: location.name,
+    })) || [];
 
   return (
     <Card className={cn("p-0 w-fit", className)}>

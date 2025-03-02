@@ -26,3 +26,15 @@ export type User = {
 };
 
 export type PremiumResiPrice = { plan: string; price: string };
+
+type Location = {
+  code: string | null;
+  created_at: string;
+  id: number;
+  iproyal_id: number;
+  name: string;
+  proxy_type_id: number;
+  updated_at: string;
+};
+
+export type Locations = Location[];
