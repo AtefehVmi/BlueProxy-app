@@ -3,4 +3,5 @@ export const QUERY_KEYS = {
   LOCATIONS: ["locations"],
   PREMIUM_RESI: ["premium-resi"],
   ISP_PROXY: ["isp-proxy"],
+  DATACENTER_PROXY: ["datacenter-proxy"],
 };
