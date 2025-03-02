@@ -5,3 +5,14 @@ export type PackageData = {
   totalPrice: number;
   action: string;
 };
+
+export type HistoryData = {
+  duration: string;
+  location: string;
+  remaining: string;
+  quantity: number;
+  status: string;
+  date: string;
+  autoRenew: boolean;
+  order: string;
+};

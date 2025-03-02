@@ -27,6 +27,7 @@ export default {
         grey8: "#7F7F7F",
         deepBlue: "#10141E",
         lightBlue: "#1290FF",
+        blueBorder: "#57B0FF",
         darkBlue: "#283552",
         darkBlue2: "#192133",
         borderGrey: "#E2E2E2",
@@ -37,6 +38,8 @@ export default {
         borderGreen: "#97F6C2",
         lightGreen: "#1AF47C33",
         Green: "#20ED7C",
+        Green2: "#0EC560",
+        red: "#F80053",
       },
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",
@@ -64,9 +67,10 @@ export default {
           "0px 8px 3.4px -6px #8A8A8A80, 0px 1px 0px 0px #0D121B, 0xp 1px 0px 0px #283552",
         "menu-dropdown": "0px 1px 5.6px -3px #81818140",
         filter: "0px 7px 1.5px -6px #D6D6D62B",
-
+        "status-shadow": "0px 2px 2px -2px #DDDDDD52",
         button:
           "0px 4px 4.4px 0px #191F2F inset, 0px 8px 13px -6px #10141E4A, 0px 1px 0px 0px #05070A",
+        "toggleBox-shadow": "0px 4px 9px 0px #57B0FF40",
       },
       backdropBlur: {
         "20": "20px",
