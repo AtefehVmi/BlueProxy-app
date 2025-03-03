@@ -6,16 +6,16 @@ import cn from "@/utils/cn";
 import SearchIcon from "public/icons/search-md.svg";
 
 const tabs = [
-  { id: 1, header: "Residential" },
-  { id: 2, header: "ISP" },
-  { id: 3, header: "Balance Top Up" },
+  { id: "residentail", header: "Residential" },
+  { id: "isp", header: "ISP" },
+  { id: "balance_top_up", header: "Balance Top Up" },
 ];
 
 interface InvoicesTableHeadingProps {
   className?: string;
   setSearchTerm: (value: string) => void;
-  activeCategory: number;
-  setActiveCategory: (category: number) => void;
+  activeCategory: string;
+  setActiveCategory: (category: string) => void;
 }
 
 const InvoicesTableHeading: React.FC<InvoicesTableHeadingProps> = ({
@@ -24,7 +24,6 @@ const InvoicesTableHeading: React.FC<InvoicesTableHeadingProps> = ({
   activeCategory,
   setActiveCategory,
 }) => {
-  // Ensure that activeTab is always a valid tab or fallback to the first tab
   const activeTab = tabs.find((tab) => tab.id === activeCategory) || tabs[0];
 
   return (

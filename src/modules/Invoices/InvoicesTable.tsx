@@ -27,7 +27,8 @@ const InvoicesTable = ({ className }: { className?: string }) => {
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
     queryFn: () => getInvoicesData(false, limit, offset),
   });
-  const [invoicesDetail, setInvoicesDetail] = useState<number>(1);
+
+  const [invoicesDetail, setInvoicesDetail] = useState("residential");
 
   const invoicesArray: InvoicesData[] = Object.values(invoices || {}).flat();
   console.log(invoicesArray);

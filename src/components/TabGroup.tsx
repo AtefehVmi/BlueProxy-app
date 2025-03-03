@@ -4,7 +4,7 @@ import cn from "@/utils/cn";
 import React, { FC, SVGProps } from "react";
 
 interface Tab {
-  id: number;
+  id: string;
   header: string | React.ReactNode;
   icon?: FC<SVGProps<SVGElement>>;
 }

@@ -1,13 +1,9 @@
-"use client";
-
-import DashboardHeading from "@/modules/Dashboard/MainHeading";
-import InvoicesTable from "@/modules/Invoices/InvoicesTable";
+import InvoicesFunctionalTable from "@/modules/Invoices/InvoicesFunctionalTable";
 
 const Invoices = () => {
   return (
     <div>
-      <DashboardHeading title="Invoices" showLastLogin />
-      <InvoicesTable className="mt-16" />
+      <InvoicesFunctionalTable />
     </div>
   );
 };
