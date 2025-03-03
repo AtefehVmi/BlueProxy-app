@@ -23,10 +23,11 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
-  const { data: invoices } = useQuery({
+  const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
     queryFn: () => getInvoicesData(false, limit, offset),
   });
+  const [invoicesDetail, setInvoicesDetail] = useState<number>(1);
 
   const invoicesArray: InvoicesData[] = Object.values(invoices || {}).flat();
   console.log(invoicesArray);
@@ -132,10 +133,12 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   return (
     <Card className={cn("rounded-10 pt-2 pb-6 px-0", className)}>
       <InvoicesTableHeading
+        activeCategory={invoicesDetail}
+        setActiveCategory={setInvoicesDetail}
         setSearchTerm={setSearchTerm}
         className="px-1.5 pb-2 border-b border-borderGrey"
       />
-      <Table columns={columns} data={filteredData} />
+      <Table isLoading={isLoading} columns={columns} data={filteredData} />
       <Pagination
         limit={limit}
         offset={offset}

@@ -12,9 +12,14 @@ interface TableProps<T extends object> {
   data: T[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: ColumnDef<T, any>[];
+  isLoading: boolean;
 }
 
-const Table = <T extends object>({ data, columns }: TableProps<T>) => {
+const Table = <T extends object>({
+  data,
+  columns,
+  isLoading,
+}: TableProps<T>) => {
   const table = useReactTable({
     data,
     columns,
@@ -41,7 +46,16 @@ const Table = <T extends object>({ data, columns }: TableProps<T>) => {
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.length > 0 ? (
+          {isLoading ? (
+            <tr>
+              <td
+                colSpan={table.getAllColumns().length}
+                className="py-4 px-4 text-center text-grey3 font-medium"
+              >
+                <span>Loading...</span>
+              </td>
+            </tr>
+          ) : table.getRowModel().rows.length > 0 ? (
             table.getRowModel().rows.map((row, index) => (
               <React.Fragment key={row.id}>
                 <tr>
