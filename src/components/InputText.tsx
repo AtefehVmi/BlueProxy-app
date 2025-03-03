@@ -14,12 +14,13 @@ type CustomProps = {
   nextToStartAdronment?: boolean;
   endAdornment?: React.ReactNode;
   label?: string;
-  labelTextNextToLabel?: string; // New prop for the text next to the label
+  labelTextNextToLabel?: string;
   description?: string | React.ReactNode;
   allocateSpaceForDescription?: boolean;
   labelAdorment?: string;
   startAdornmentClassName?: string;
-  paddingY?: "py-4" | "py-5" | "py-6"; // New prop for customizing vertical padding
+  paddingY?: "py-4" | "py-5" | "py-6";
+  searchBar?: boolean;
 };
 
 export type InputTextProps = CustomProps &
@@ -44,6 +45,7 @@ const InputText = (props: InputTextProps) => {
     onBlur,
     startAdornmentClassName,
     paddingY = "py-4", // Default to py-4
+    searchBar = false,
     ...rest
   } = props;
 
@@ -90,8 +92,10 @@ const InputText = (props: InputTextProps) => {
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex justify-center items-center",
-      paddingY, // Apply dynamic paddingY value here
+      "relative flex items-center",
+      searchBar
+        ? "border-none border-0 shadow-none bg-transparent p-0"
+        : paddingY,
       "rounded-md border border-solid border-borderGrey",
       focus
         ? "border-lightBlue shadow-input-focus"
@@ -103,6 +107,11 @@ const InputText = (props: InputTextProps) => {
       startAdornmentSecondary && "pl-24",
       startAdornmentClassName,
       endAdornment && "pr-3"
+    ),
+    searchInput: cn(
+      "w-full h-full pl-10 pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-black",
+      disabled && "cursor-not-allowed opacity-50",
+      "border-none shadow-none"
     ),
     startAdornment: cn(
       "absolute left-3 text-sm font-medium text-textLightGrey",
@@ -156,14 +165,25 @@ const InputText = (props: InputTextProps) => {
             <Lines className="h-4 w-auto" />
           </div>
         )}
-        <Input
-          type="text"
-          className={classes.input}
-          disabled={disabled}
-          onFocus={handleFocusChange}
-          onBlur={handleBlurChange}
-          {...rest}
-        />
+        {searchBar ? (
+          <Input
+            className={classes.searchInput}
+            type="text"
+            disabled={disabled}
+            onFocus={handleFocusChange}
+            onBlur={handleBlurChange}
+            {...rest}
+          />
+        ) : (
+          <Input
+            type="text"
+            className={classes.input}
+            disabled={disabled}
+            onFocus={handleFocusChange}
+            onBlur={handleBlurChange}
+            {...rest}
+          />
+        )}
         <span className={classes.endAdornment}>
           {endAdornment && endAdornment}
         </span>

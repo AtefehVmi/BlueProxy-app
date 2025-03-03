@@ -3,7 +3,13 @@ import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { isServer } from "@/utils/isServer";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { IspPrices, Locations, PremiumResiPrice, User } from "./models";
+import {
+  Invoices,
+  IspPrices,
+  Locations,
+  PremiumResiPrice,
+  User,
+} from "./models";
 
 // Create Axios instance
 export const instance = axios.create({
@@ -134,4 +140,9 @@ export async function getCountries(): Promise<Locations> {
       type_id: 4,
     },
   });
+}
+
+// Invoices
+export async function getInvoicesData(): Promise<Invoices> {
+  return await instance.get("invoices");
 }

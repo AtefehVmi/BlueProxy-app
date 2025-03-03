@@ -27,6 +27,7 @@ export type User = {
 
 export type PremiumResiPrice = { plan: string; price: string };
 
+// ISP prices type
 type IspPrice = {
   plan: string;
   product_id: number;
@@ -37,6 +38,7 @@ type IspPrice = {
 
 export type IspPrices = IspPrice[];
 
+// Locations type
 type Location = {
   code: string | null;
   created_at: string;
@@ -48,3 +50,20 @@ type Location = {
 };
 
 export type Locations = Location[];
+
+// Invoices type
+interface InvoicesProps {
+  payment_id: string;
+  gbs: string;
+  amount: number;
+  status: string;
+  created_at: string;
+  days?: string;
+  qty?: string;
+}
+export interface Invoices {
+  residential: InvoicesProps[];
+  datacenter: InvoicesProps[];
+  isp: InvoicesProps[];
+  sneaker: InvoicesProps[];
+}
