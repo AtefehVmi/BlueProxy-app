@@ -52,10 +52,10 @@ const InvoicesTable = ({ className }: { className?: string }) => {
         <TextSm className="font-medium">${info.getValue()}</TextSm>
       ),
     }),
-    columnHelper.accessor("type", {
+    columnHelper.accessor("days", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Type
+          Plan
         </TextXs>
       ),
       cell: (info) => (
@@ -74,7 +74,7 @@ const InvoicesTable = ({ className }: { className?: string }) => {
           <div
             className={cn(
               "flex items-center w-fit gap-1 border rounded-2xl px-3 py-1 shadow-status-shadow",
-              value === "Completed"
+              value === "Completed" || "Confirmed"
                 ? "border-lightGreen bg-borderGreen text-Green2"
                 : value === "Expired" || "Failed"
                 ? "text-red border-red bg-red/20"
@@ -84,7 +84,7 @@ const InvoicesTable = ({ className }: { className?: string }) => {
             <span
               className={cn(
                 "rounded-full h-2 w-2",
-                value === "Completed"
+                value === "Completed" || "Confirmed"
                   ? "bg-Green2"
                   : value === "Expired" || "Failed"
                   ? "bg-red"
@@ -96,15 +96,31 @@ const InvoicesTable = ({ className }: { className?: string }) => {
         );
       },
     }),
-    columnHelper.accessor("date", {
+    columnHelper.accessor("created_at", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Date
         </TextXs>
       ),
-      cell: (info) => (
-        <TextSm className="font-medium">{info.getValue()}</TextSm>
-      ),
+      cell: (info) => {
+        const formatDate = (timestamp: string): string => {
+          const date = new Date(timestamp);
+          return date
+            .toLocaleString("en-GB", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            })
+            .replace(",", "");
+        };
+
+        return (
+          <TextSm className="font-medium">{formatDate(info.getValue())}</TextSm>
+        );
+      },
     }),
   ];
 
