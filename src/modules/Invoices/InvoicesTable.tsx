@@ -8,160 +8,28 @@ import { InvoicesData } from "@/constants/types";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
 import InvoicesTableHeading from "./InvoicesTableHeading";
+import { useSearchParams } from "next/navigation";
+import Pagination from "@/components/Pagination/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
-import { useSearchParams } from "next/navigation";
-import Pagination from "@/components/Pagination/Pagination";
 
 const columnHelper = createColumnHelper<InvoicesData>();
 
 const InvoicesTable = ({ className }: { className?: string }) => {
-  const { data: invoices } = useQuery({
-    queryKey: QUERY_KEYS.INVOICES,
-    queryFn: () => getInvoicesData(),
-  });
   const params = useSearchParams();
-
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
-  console.log(invoices);
 
-  const data: InvoicesData[] = [
-    {
-      id: 109248,
-      amount: "20.41",
-      type: "Balance Top Up",
-      status: "Completed",
-      date: "12/21/23",
-    },
-    {
-      id: 882214,
-      amount: "100.21",
-      type: "Proxy Refill",
-      status: "Failed",
-      date: "12/21/23",
-    },
-    {
-      id: 921451,
-      amount: "502.12",
-      type: "Proxy Refill",
-      status: "Expired",
-      date: "12/21/23",
-    },
-    {
-      id: 745632,
-      amount: "250.00",
-      type: "Balance Top Up",
-      status: "Completed",
-      date: "01/05/24",
-    },
-    {
-      id: 335478,
-      amount: "75.89",
-      type: "Proxy Refill",
-      status: "Failed",
-      date: "01/12/24",
-    },
-    {
-      id: 663214,
-      amount: "310.45",
-      type: "Proxy Refill",
-      status: "Expired",
-      date: "01/18/24",
-    },
-    {
-      id: 482915,
-      amount: "50.25",
-      type: "Balance Top Up",
-      status: "Completed",
-      date: "01/25/24",
-    },
-    {
-      id: 917362,
-      amount: "499.99",
-      type: "Proxy Refill",
-      status: "Failed",
-      date: "02/01/24",
-    },
-    {
-      id: 541287,
-      amount: "130.00",
-      type: "Balance Top Up",
-      status: "Expired",
-      date: "02/05/24",
-    },
-    {
-      id: 312846,
-      amount: "80.50",
-      type: "Proxy Refill",
-      status: "Completed",
-      date: "02/10/24",
-    },
-    {
-      id: 654231,
-      amount: "420.75",
-      type: "Proxy Refill",
-      status: "Failed",
-      date: "02/12/24",
-    },
-    {
-      id: 785493,
-      amount: "99.99",
-      type: "Balance Top Up",
-      status: "Expired",
-      date: "02/15/24",
-    },
-    {
-      id: 894215,
-      amount: "1,200.00",
-      type: "Proxy Refill",
-      status: "Completed",
-      date: "02/20/24",
-    },
-    {
-      id: 983654,
-      amount: "250.00",
-      type: "Proxy Refill",
-      status: "Failed",
-      date: "02/25/24",
-    },
-    {
-      id: 112365,
-      amount: "35.99",
-      type: "Balance Top Up",
-      status: "Expired",
-      date: "03/01/24",
-    },
-    {
-      id: 773215,
-      amount: "600.00",
-      type: "Proxy Refill",
-      status: "Completed",
-      date: "03/05/24",
-    },
-    {
-      id: 221478,
-      amount: "150.75",
-      type: "Balance Top Up",
-      status: "Failed",
-      date: "03/10/24",
-    },
-    {
-      id: 993415,
-      amount: "85.50",
-      type: "Proxy Refill",
-      status: "Expired",
-      date: "03/15/24",
-    },
-    {
-      id: 564892,
-      amount: "320.00",
-      type: "Balance Top Up",
-      status: "Completed",
-      date: "03/20/24",
-    },
-  ];
+  const { data: invoices } = useQuery({
+    queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
+    queryFn: () => getInvoicesData(false, limit, offset),
+  });
+
+  const invoicesArray: InvoicesData[] = Object.values(invoices || {}).flat();
+  console.log(invoicesArray);
+
+  const paginatedData = invoicesArray.slice(offset, offset + limit);
 
   const columns = [
     columnHelper.accessor("id", {
@@ -243,8 +111,12 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   return (
     <Card className={cn("rounded-10 pt-2 pb-6 px-0", className)}>
       <InvoicesTableHeading className="px-1.5 pb-2 border-b border-borderGrey" />
-      <Table columns={columns} data={data} />
-      <Pagination limit={limit} offset={offset} totalCount={data.length} />
+      <Table columns={columns} data={paginatedData} />
+      <Pagination
+        limit={limit}
+        offset={offset}
+        totalCount={invoicesArray.length}
+      />
     </Card>
   );
 };

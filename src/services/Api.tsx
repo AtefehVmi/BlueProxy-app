@@ -143,6 +143,12 @@ export async function getCountries(): Promise<Locations> {
 }
 
 // Invoices
-export async function getInvoicesData(): Promise<Invoices> {
-  return await instance.get("invoices");
+export async function getInvoicesData(
+  active: boolean = true,
+  count: string | number = 10,
+  current: string | number = 0
+): Promise<Invoices> {
+  return await instance.get("invoices", {
+    params: { active, count: count ?? 10, current: current ?? 0 },
+  });
 }
