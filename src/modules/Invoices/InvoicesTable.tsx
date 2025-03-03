@@ -13,10 +13,12 @@ import Pagination from "@/components/Pagination/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
+import { useState } from "react";
 
 const columnHelper = createColumnHelper<InvoicesData>();
 
 const InvoicesTable = ({ className }: { className?: string }) => {
+  const [searchTerm, setSearchTerm] = useState("");
   const params = useSearchParams();
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
@@ -30,6 +32,9 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   console.log(invoicesArray);
 
   const paginatedData = invoicesArray.slice(offset, offset + limit);
+  const filteredData = paginatedData.filter((invoice) =>
+    invoice.id.toString().includes(searchTerm)
+  );
 
   const columns = [
     columnHelper.accessor("id", {
@@ -126,12 +131,15 @@ const InvoicesTable = ({ className }: { className?: string }) => {
 
   return (
     <Card className={cn("rounded-10 pt-2 pb-6 px-0", className)}>
-      <InvoicesTableHeading className="px-1.5 pb-2 border-b border-borderGrey" />
-      <Table columns={columns} data={paginatedData} />
+      <InvoicesTableHeading
+        setSearchTerm={setSearchTerm}
+        className="px-1.5 pb-2 border-b border-borderGrey"
+      />
+      <Table columns={columns} data={filteredData} />
       <Pagination
         limit={limit}
         offset={offset}
-        totalCount={invoicesArray.length}
+        totalCount={filteredData.length}
       />
     </Card>
   );

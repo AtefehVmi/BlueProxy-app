@@ -14,10 +14,12 @@ const tabs = [
 
 interface InvoicesTableHeadingProps {
   className?: string;
+  setSearchTerm: (value: string) => void;
 }
 
 const InvoicesTableHeading: React.FC<InvoicesTableHeadingProps> = ({
   className,
+  setSearchTerm,
 }) => {
   const [activeTab, setActiveTab] = useState(tabs[0]);
 
@@ -28,6 +30,7 @@ const InvoicesTableHeading: React.FC<InvoicesTableHeadingProps> = ({
         searchBar={true}
         placeholder="Search"
         startAdornment={<SearchIcon />}
+        onChange={(e) => setSearchTerm(e.target.value)}
       />
     </div>
   );
