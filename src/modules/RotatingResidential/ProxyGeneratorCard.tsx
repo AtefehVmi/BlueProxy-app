@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Autocomplete from "@/components/Autocomplete";
@@ -6,7 +7,7 @@ import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getResidentialCountries } from "@/services/Api";
+import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -14,25 +15,28 @@ const portOptions = [
   { label: "HTTPS", value: "https" },
   { label: "SOCKS5", value: "socks5" },
 ];
-const rotationOptions = [{ label: "Random", value: "random" }];
+const rotationOptions = [
+  { label: "Rotating", value: "rotating" },
+  { label: "Sticky", value: "sticky" },
+];
 const formatOptions = [
-  { label: "ip:port:username:password", value: "ip:port:username:password" },
+  { label: "ip:port:username:password", value: "1" },
   {
     label: "hostname:port@username:password",
-    value: "hostname:port@username:password",
+    value: "2",
   },
   {
     label: "username:password:hostname:port",
-    value: "username:password:hostname:port",
+    value: "3",
   },
   {
     label: "username:password@hostname:port",
-    value: "username:password@hostname:port",
+    value: "4",
   },
 ];
 
 const ProxyGeneratorCard = () => {
-  const [selectedCountry, setSelectedCountry] = useState<string>("Germany");
+  const [selectedCountry, setSelectedCountry] = useState<string>("ae");
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<string>("");
 
@@ -46,17 +50,25 @@ const ProxyGeneratorCard = () => {
     formatOptions[0].value
   );
   const [quantity, setQuantity] = useState<number>(1);
+  const [submitData, setSubmitData] = useState<any>({
+    country: "any",
+    type: "rotating",
+    port: "https",
+    format: 1,
+    qty: 1,
+    ttl_time: 0,
+  });
 
+  // fetch countries
   const { data: countries } = useQuery({
     queryKey: QUERY_KEYS.RESIDENTIAL_COUNTRIES,
     queryFn: () => getResidentialCountries(),
   });
 
-  // Update the state options when a country is selected
   const countryOptions =
     countries?.map((country) => ({
       label: country.name,
-      value: country.name,
+      value: country.code,
     })) || [];
 
   // Handle country change and reset dependent states
@@ -68,7 +80,7 @@ const ProxyGeneratorCard = () => {
 
   // Filter states by selected country
   const selectedCountryData = countries?.find(
-    (country) => country.name === selectedCountry
+    (country) => country.code === selectedCountry
   );
   const stateOptions =
     selectedCountryData?.states.map((state) => ({
@@ -96,6 +108,49 @@ const ProxyGeneratorCard = () => {
   const handleCityChange = (cityName: string) => {
     setSelectedCity(cityName);
   };
+
+  // useQuery for fetching generated proxies
+  const {
+    data: generatorData,
+    refetch,
+    isFetching,
+  } = useQuery({
+    queryKey: [QUERY_KEYS.RESIDENTIAL_GENERATOR, submitData],
+    queryFn: () => {
+      return residentialGenerator(
+        selectedCountry,
+        selectedRotation,
+        selectedPort,
+        Number(selectedFormat),
+        quantity,
+        submitData.ttl_time
+      );
+    },
+    enabled: false,
+  });
+  console.log(generatorData);
+
+  const handleGenerateProxies = () => {
+    const data = {
+      country: selectedCountry || "ae",
+      state: selectedState || undefined,
+      city: selectedCity || undefined,
+      port: selectedPort,
+      rotation: selectedRotation,
+      format: Number(selectedFormat),
+      qty: quantity,
+      type: "rotating",
+    };
+
+    setSubmitData(data);
+    refetch();
+  };
+
+  //   const formattedProxies = generatorData?.data
+  //     ? Array.isArray(generatorData.data)
+  //       ? generatorData.data.join("\n") // Format as new line separated text
+  //       : generatorData.data
+  //     : "No proxies generated.";
 
   return (
     <Card className="p-3 w-fit">
@@ -184,8 +239,13 @@ const ProxyGeneratorCard = () => {
         />
       </div>
 
-      <Button variant="primaryBig" className="mt-4 w-full">
-        Generate Proxy
+      <Button
+        variant="primaryBig"
+        className="mt-4 w-full"
+        onClick={handleGenerateProxies}
+        disabled={isFetching}
+      >
+        {isFetching ? "Generating..." : "Generate Proxy"}
       </Button>
     </Card>
   );

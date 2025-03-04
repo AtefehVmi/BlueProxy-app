@@ -6,4 +6,5 @@ export const QUERY_KEYS = {
   DATACENTER_PROXY: ["datacenter-proxy"],
   INVOICES: ["invoices"],
   RESIDENTIAL_COUNTRIES: ["countries"],
+  RESIDENTIAL_GENERATOR: ["residential-generator"],
 };

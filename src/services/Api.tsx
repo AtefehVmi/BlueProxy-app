@@ -151,6 +151,7 @@ export async function getResidentialCountries(): Promise<Country[]> {
     },
   });
 }
+
 // Invoices
 export async function getInvoicesData(
   active: boolean = true,
@@ -159,5 +160,26 @@ export async function getInvoicesData(
 ): Promise<Invoices> {
   return await instance.get("invoices", {
     params: { active, count: count ?? 10, current: current ?? 0 },
+  });
+}
+
+// Residential Generator
+export async function residentialGenerator(
+  country: string = "ae",
+  type: string = "rotating",
+  port: string = "https",
+  format: number = 1,
+  qty: number = 1,
+  ttl_time: number = 0
+) {
+  return await instance.get("proxy/premium-resi/generator", {
+    params: {
+      country,
+      type,
+      port,
+      format,
+      qty,
+      ttl_time,
+    },
   });
 }
