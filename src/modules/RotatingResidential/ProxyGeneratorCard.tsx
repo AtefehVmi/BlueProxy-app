@@ -17,6 +17,18 @@ const portOptions = [
 const rotationOptions = [{ label: "Random", value: "random" }];
 const formatOptions = [
   { label: "ip:port:username:password", value: "ip:port:username:password" },
+  {
+    label: "hostname:port@username:password",
+    value: "hostname:port@username:password",
+  },
+  {
+    label: "username:password:hostname:port",
+    value: "username:password:hostname:port",
+  },
+  {
+    label: "username:password@hostname:port",
+    value: "username:password@hostname:port",
+  },
 ];
 
 const ProxyGeneratorCard = () => {
