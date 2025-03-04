@@ -221,7 +221,7 @@ const ProxyGeneratorCard = () => {
           value={selectedFormat}
           options={formatOptions}
           onChange={({ value }) => setSelectedFormat(value)}
-          className="w-72"
+          className="max-w-[269px]"
         />
       </div>
 
