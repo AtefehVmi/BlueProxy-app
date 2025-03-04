@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Card from "@/components/Card";
@@ -19,23 +20,22 @@ const columnHelper = createColumnHelper<InvoicesData>();
 
 const InvoicesTable = ({ className }: { className?: string }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [invoicesDetail, setInvoicesDetail] = useState("residential");
+
   const params = useSearchParams();
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
   const { data: invoices, isLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
+    queryKey: [...QUERY_KEYS.INVOICES, limit, offset, invoicesDetail],
     queryFn: () => getInvoicesData(false, limit, offset),
+    select: (data: any) => data?.[invoicesDetail] || [],
   });
 
-  const [invoicesDetail, setInvoicesDetail] = useState("residential");
-
-  const invoicesArray: InvoicesData[] = Object.values(invoices || {}).flat();
-  console.log(invoicesArray);
-
-  const paginatedData = invoicesArray.slice(offset, offset + limit);
-  const filteredData = paginatedData.filter((invoice) =>
-    invoice.id.toString().includes(searchTerm)
+  const paginatedData = (invoices ?? []).slice(offset, offset + limit);
+  const filteredData = paginatedData.filter(
+    (invoice: { id: { toString: () => string | string[] } }) =>
+      invoice.id.toString().includes(searchTerm)
   );
 
   const columns = [
