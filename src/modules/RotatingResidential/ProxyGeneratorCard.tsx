@@ -225,6 +225,16 @@ const ProxyGeneratorCard = () => {
         />
       </div>
 
+      <div className="mt-4 flex items-center">
+        <input type="checkbox" id="checkbox" className="mr-1" />
+        <label
+          htmlFor="checkbox"
+          className="cursor-pointer text-sm font-medium"
+        >
+          I want to select a specific location.
+        </label>
+      </div>
+
       <div className="flex mt-4 gap-4">
         <Autocomplete
           nextToStartAdronment={true}
