@@ -67,3 +67,19 @@ export interface Invoices {
   isp: InvoicesProps[];
   sneaker: InvoicesProps[];
 }
+
+export interface CityOption {
+  code: string;
+  name: string;
+}
+
+export interface State {
+  name: string;
+  cities: CityOption[];
+}
+
+export interface Country {
+  code: string;
+  name: string;
+  states: State[];
+}

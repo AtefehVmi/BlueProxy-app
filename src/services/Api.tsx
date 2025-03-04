@@ -4,6 +4,7 @@ import { isServer } from "@/utils/isServer";
 import axios from "axios";
 import { toast } from "react-toastify";
 import {
+  Country,
   Invoices,
   IspPrices,
   Locations,
@@ -142,6 +143,14 @@ export async function getCountries(): Promise<Locations> {
   });
 }
 
+// premium resi Locations
+export async function getResidentialCountries(): Promise<Country[]> {
+  return await instance.get("proxy/premium-resi/countries", {
+    params: {
+      type_id: 1,
+    },
+  });
+}
 // Invoices
 export async function getInvoicesData(
   active: boolean = true,
