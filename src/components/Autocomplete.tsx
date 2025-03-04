@@ -24,6 +24,7 @@ type CustomProps<A, B> = {
   fullWidth?: boolean;
   startAdornment?: React.ReactNode;
   nextToStartAdronment?: boolean;
+  nextToStartAdronmentLeft?: string | number;
   endAdornment?: React.ReactNode;
   // variant: "outline";
   // colorVariant: "primary" | "secondary";
@@ -34,6 +35,7 @@ type CustomProps<A, B> = {
   value: A;
   onChange: ({ value, option }: { value: A; option?: Option<A, B> }) => void;
   borderLess?: boolean;
+  left?: string;
 };
 
 export type AutocompleteProps<A, B> = CustomProps<A, B> &
@@ -52,6 +54,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     loading,
     startAdornment: startAdornmentProp,
     nextToStartAdronment = false,
+    nextToStartAdronmentLeft,
     endAdornment: endAdornmentProp,
     // variant,
     // colorVariant,
@@ -64,6 +67,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     onFocus,
     onBlur,
     borderLess = false,
+    left,
     ...rest
   } = props;
 
@@ -139,7 +143,12 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             </span>
           )}
           {nextToStartAdronment && (
-            <div className="absolute left-[85px]">
+            <div
+              className="absolute"
+              style={{
+                left: nextToStartAdronmentLeft || "85px", // Apply dynamic left value
+              }}
+            >
               <Lines className="h-4 w-auto" />
             </div>
           )}
@@ -155,6 +164,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
               borderLess && "border-none focus:ring-0",
               focus && "",
               startAdornment && "pl-24",
+              nextToStartAdronment && left ? left : "pl-24",
               !searchable && "cursor-default caret-transparent"
             )}
             // @ts-expect-error ddd
