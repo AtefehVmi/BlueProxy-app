@@ -9,7 +9,8 @@ import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 const portOptions = [
   { label: "HTTPS", value: "https" },
@@ -109,11 +110,23 @@ const ProxyGeneratorCard = () => {
     setSelectedCity(cityName);
   };
 
+  const resetFields = () => {
+    setSelectedCountry("ae");
+    setSelectedState("");
+    setSelectedCity("");
+    setSelectedPort(portOptions[0].value);
+    setSelectedRotation(rotationOptions[0].value);
+    setSelectedFormat(formatOptions[0].value);
+    setQuantity(1);
+  };
+
   // useQuery for fetching generated proxies
   const {
     data: generatorData,
     refetch,
     isFetching,
+    isSuccess,
+    isError,
   } = useQuery({
     queryKey: [QUERY_KEYS.RESIDENTIAL_GENERATOR, submitData],
     queryFn: () => {
@@ -126,9 +139,19 @@ const ProxyGeneratorCard = () => {
         submitData.ttl_time
       );
     },
+
     enabled: false,
   });
   console.log(generatorData);
+
+  useEffect(() => {
+    if (isSuccess) {
+      toast.success("generated successfully");
+      resetFields();
+    } else if (isError) {
+      toast.error("generation failed");
+    }
+  }, [isSuccess, isError]);
 
   const handleGenerateProxies = () => {
     const data = {
