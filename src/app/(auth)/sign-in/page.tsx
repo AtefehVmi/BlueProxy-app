@@ -154,7 +154,7 @@ const SignInPage = () => {
           </label>
         </div>
 
-        <Button className="w-full mt-5" type="submit">
+        <Button variant="primaryBig" className="w-full mt-5" type="submit">
           Sign In
         </Button>
       </form>
