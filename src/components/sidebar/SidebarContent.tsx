@@ -18,6 +18,7 @@ const SIDEBAR_ITEMS = [
     name: "Rotating Residential",
     href: "/rotating-residential/purchase",
     icon: RotatingIcon,
+    matchSegment: "rotating-residential",
   },
   { name: "ISP Proxies", href: "/isp-proxies", icon: IspIcon },
   {
@@ -29,6 +30,7 @@ const SIDEBAR_ITEMS = [
 
 const SidebarContent = () => {
   const pathname = usePathname();
+  const firstSegment = pathname.split("/")[1];
 
   return (
     <div className="px-6 pt-11">
@@ -37,7 +39,9 @@ const SidebarContent = () => {
         <ul className="flex flex-col gap-5">
           {SIDEBAR_ITEMS.map((item) => {
             const isActive =
-              pathname === item.href || pathname.startsWith(item.href + "/");
+              item.matchSegment === firstSegment || // Match custom segment
+              pathname === item.href ||
+              pathname.startsWith(item.href + "/");
 
             return (
               <li key={item.name}>
