@@ -65,9 +65,13 @@ const Pagination: React.FC<PaginationProps> = ({
         className="flex gap-6 items-center justify-center px-3"
         style={{ borderRadius: "3px" }}
       >
-        <span className="flex items-center text-sm mx-2">
-          Page {currentPage} of {totalPages || "?"}
-        </span>
+        {totalPages ? (
+          <span className="flex items-center text-sm mx-2">
+            Page {currentPage} of {totalPages || "?"}
+          </span>
+        ) : (
+          ""
+        )}
 
         {/* Pagination Button Logic */}
         <div className="flex gap-2.5 items-center">
