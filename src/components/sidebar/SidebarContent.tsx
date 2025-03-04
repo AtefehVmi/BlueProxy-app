@@ -16,7 +16,7 @@ const SIDEBAR_ITEMS = [
   { name: "Dashboard", href: "/", icon: DashboardIcon },
   {
     name: "Rotating Residential",
-    href: "/rotating-residential",
+    href: "/rotating-residential/purchase",
     icon: RotatingIcon,
   },
   { name: "ISP Proxies", href: "/isp-proxies", icon: IspIcon },

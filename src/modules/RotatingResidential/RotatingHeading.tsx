@@ -3,18 +3,36 @@
 import Heading from "@/components/Heading";
 import TabGroup from "@/components/TabGroup";
 import TextXs from "@/components/Typography/TextXs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PurchaseIcon from "public/icons/purchase-icon.svg";
 import ProxiesIcon from "public/icons/leftGB-icon.svg";
+import { usePathname } from "next/navigation";
 
 const tabs = [
-  { id: 1, header: "Purchase", icon: PurchaseIcon },
-  { id: 2, header: "Proxies", icon: ProxiesIcon },
+  {
+    id: "purchase",
+    header: "Purchase",
+    icon: PurchaseIcon,
+    url: "/rotating-residential/purchase",
+  },
+  {
+    id: "proxies",
+    header: "Proxies",
+    icon: ProxiesIcon,
+    url: "/rotating-residential/proxies",
+  },
 ];
 
 const RotatingHeading = () => {
   const [activeTab, setActiveTab] = useState(tabs[0]);
+  const pathname = usePathname();
 
+  useEffect(() => {
+    const activeTab = tabs.find((tab) => pathname.includes(tab.url));
+    if (activeTab) {
+      setActiveTab(activeTab);
+    }
+  }, [pathname]);
   return (
     <div className="flex flex-col 1420:flex-row items-start justify-between">
       <div className="mb-5 1420:mb-0">
