@@ -5,20 +5,32 @@ import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import CopyIcon from "public/icons/proxy-list-icon.svg";
-import { useState } from "react";
+import React, { useState } from "react";
 import FadeEffect from "public/Fade.png";
 import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
-const ProxyListCard = ({ proxies }: { proxies?: string[] }) => {
+interface ProxyListCardProps {
+  proxies?: string[];
+  AutoCompleteDisplay?: boolean;
+}
+
+const ProxyListCard: React.FC<ProxyListCardProps> = ({
+  proxies,
+  AutoCompleteDisplay = true,
+}) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
-  //   const copyToClipboard = (text: string) => {
-  //     navigator.clipboard.writeText(text);
-  //   };
+  const copyToClipboard = (text: string, index: number) => {
+    navigator.clipboard.writeText(text);
+    setCopiedIndex(index);
+
+    setTimeout(() => setCopiedIndex(null), 1000);
+  };
 
   return (
     <Card className="p-0 max-w-[547px] w-full relative">
@@ -48,10 +60,11 @@ const ProxyListCard = ({ proxies }: { proxies?: string[] }) => {
 
             {hoveredIndex === index && (
               <Button
-                className="text-lightBlue absolute right-[29%]"
+                onClick={() => copyToClipboard(item, index)}
+                className="text-lightBlue absolute right-0"
                 variant="outlined"
               >
-                Copy
+                {copiedIndex === index ? "Copied!" : "Copy"}
               </Button>
             )}
           </div>
@@ -62,22 +75,24 @@ const ProxyListCard = ({ proxies }: { proxies?: string[] }) => {
         </div>
       </div>
 
-      <div className="p-3 flex items-end justify-end w-full gap-3 z-10">
-        <Autocomplete
-          className="w-1/5"
-          startAdornment="HTTPS"
-          options={protocolOptions}
-          value={selectedProtocol}
-          onChange={(value) => setSelectedProtocol(value?.value || "")}
-        />
-        <Autocomplete
-          startAdornment="Format"
-          className="w-1/5"
-          options={protocolOptions}
-          value={selectedProtocol}
-          onChange={(value) => setSelectedProtocol(value?.value || "")}
-        />
-      </div>
+      {AutoCompleteDisplay && (
+        <div className="p-3 flex items-end justify-end w-full gap-3 z-10">
+          <Autocomplete
+            className="w-1/5"
+            startAdornment="HTTPS"
+            options={protocolOptions}
+            value={selectedProtocol}
+            onChange={(value) => setSelectedProtocol(value?.value || "")}
+          />
+          <Autocomplete
+            startAdornment="Format"
+            className="w-1/5"
+            options={protocolOptions}
+            value={selectedProtocol}
+            onChange={(value) => setSelectedProtocol(value?.value || "")}
+          />
+        </div>
+      )}
     </Card>
   );
 };

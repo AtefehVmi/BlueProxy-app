@@ -9,7 +9,7 @@ const ProxyControlPanel = () => {
   return (
     <div className="flex gap-4">
       <ProxyGeneratorCard setProxies={setProxies} />
-      <ProxyListCard proxies={proxies} />
+      <ProxyListCard proxies={proxies} AutoCompleteDisplay={false} />
     </div>
   );
 };
