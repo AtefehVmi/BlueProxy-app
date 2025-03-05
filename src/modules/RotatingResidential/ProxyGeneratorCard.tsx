@@ -37,7 +37,7 @@ const formatOptions = [
 ];
 
 interface ProxyGeneratorCardProps {
-  setProxies?: React.Dispatch<React.SetStateAction<string[]>>;
+  setProxies: (proxies: string[]) => void;
 }
 
 const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
@@ -153,12 +153,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   useEffect(() => {
     if (isSuccess) {
       toast.success("generated successfully");
-      if (setProxies && generatorData) {
-        setProxies((prevProxies: string[]) => [
-          ...(prevProxies || []),
-          ...generatorData,
-        ]);
-      }
+      setProxies(generatorData);
 
       resetFields();
     } else if (isError) {
