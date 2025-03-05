@@ -43,9 +43,10 @@ interface ProxyGeneratorCardProps {
 const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   setProxies,
 }) => {
-  const [selectedCountry, setSelectedCountry] = useState<string>("ae");
+  const [selectedCountry, setSelectedCountry] = useState<string>("any");
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<string>("");
+  const [isLoactionEnabled, setIsLocationEnabled] = useState<boolean>(false);
 
   const [selectedPort, setSelectedPort] = useState<string>(
     portOptions[0].value
@@ -163,7 +164,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
 
   const handleGenerateProxies = () => {
     const data = {
-      country: selectedCountry || "ae",
+      country: selectedCountry || "any",
       state: selectedState || undefined,
       city: selectedCity || undefined,
       port: selectedPort,
@@ -228,7 +229,13 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       </div>
 
       <div className="mt-4 flex items-center">
-        <input type="checkbox" id="checkbox" className="mr-1" />
+        <input
+          checked={isLoactionEnabled}
+          onChange={(e) => setIsLocationEnabled(e.target.checked)}
+          type="checkbox"
+          id="checkbox"
+          className="mr-1"
+        />
         <label
           htmlFor="checkbox"
           className="cursor-pointer text-sm font-medium"
@@ -243,11 +250,12 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           nextToStartAdronmentLeft={115}
           startAdornment="Select Country"
           left="pl-32"
-          options={countryOptions}
+          options={isLoactionEnabled ? countryOptions : []}
           value={selectedCountry}
           onChange={({ value }) => handleCountryChange(value)}
           label="Country"
           className="w-52"
+          disabled={!isLoactionEnabled}
         />
         <Autocomplete
           nextToStartAdronment={true}
@@ -256,9 +264,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           left="pl-28"
           label="State"
           value={selectedState}
-          options={stateOptions}
+          options={isLoactionEnabled ? stateOptions : []}
           onChange={({ value }) => handleStateChange(value)}
           className="w-52"
+          disabled={!isLoactionEnabled}
         />
       </div>
 
@@ -268,9 +277,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           startAdornment="Select City"
           label="City"
           value={selectedCity}
-          options={cityOptions}
+          options={isLoactionEnabled ? cityOptions : []}
           onChange={({ value }) => handleCityChange(value)}
           className="w-full"
+          disabled={!isLoactionEnabled}
         />
       </div>
 
