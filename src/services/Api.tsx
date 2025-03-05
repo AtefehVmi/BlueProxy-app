@@ -171,7 +171,7 @@ export async function residentialGenerator(
   format: number = 1,
   qty: number = 1,
   ttl_time: number = 0
-) {
+): Promise<string[]> {
   return await instance.get("proxy/premium-resi/generator", {
     params: {
       country,

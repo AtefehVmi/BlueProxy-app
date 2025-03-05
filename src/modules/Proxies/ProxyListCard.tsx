@@ -10,11 +10,9 @@ import FadeEffect from "public/Fade.png";
 import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
 
-const proxyListOptions = ["beyondproxy.io:1111:password-cc-uk-country-uk"];
-
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
-const ProxyListCard = () => {
+const ProxyListCard = ({ proxies }: { proxies?: string[] }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
 
@@ -39,7 +37,7 @@ const ProxyListCard = () => {
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}
       <div className="p-3 flex flex-col gap-2.5 overflow-auto max-h-[350px] h-full relative">
-        {proxyListOptions.map((item, index) => (
+        {proxies?.map((item, index) => (
           <div
             key={index}
             className="flex items-center cursor-pointer relative"
@@ -66,15 +64,15 @@ const ProxyListCard = () => {
 
       <div className="p-3 flex items-end justify-end w-full gap-3 z-10">
         <Autocomplete
-          className="w-1/6"
-          placeholder="HTTPS"
+          className="w-1/5"
+          startAdornment="HTTPS"
           options={protocolOptions}
           value={selectedProtocol}
           onChange={(value) => setSelectedProtocol(value?.value || "")}
         />
         <Autocomplete
-          placeholder="Format"
-          className="w-1/6"
+          startAdornment="Format"
+          className="w-1/5"
           options={protocolOptions}
           value={selectedProtocol}
           onChange={(value) => setSelectedProtocol(value?.value || "")}

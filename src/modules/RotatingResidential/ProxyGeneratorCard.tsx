@@ -9,7 +9,7 @@ import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 const portOptions = [
@@ -36,7 +36,13 @@ const formatOptions = [
   },
 ];
 
-const ProxyGeneratorCard = () => {
+interface ProxyGeneratorCardProps {
+  setProxies?: React.Dispatch<React.SetStateAction<string[]>>;
+}
+
+const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
+  setProxies,
+}) => {
   const [selectedCountry, setSelectedCountry] = useState<string>("ae");
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<string>("");
@@ -142,16 +148,23 @@ const ProxyGeneratorCard = () => {
 
     enabled: false,
   });
-  console.log(generatorData);
 
+  console.log(generatorData);
   useEffect(() => {
     if (isSuccess) {
       toast.success("generated successfully");
+      if (setProxies && generatorData) {
+        setProxies((prevProxies: string[]) => [
+          ...(prevProxies || []),
+          ...generatorData,
+        ]);
+      }
+
       resetFields();
     } else if (isError) {
       toast.error("generation failed");
     }
-  }, [isSuccess, isError]);
+  }, [isSuccess, isError, generatorData, setProxies]);
 
   const handleGenerateProxies = () => {
     const data = {
@@ -168,12 +181,6 @@ const ProxyGeneratorCard = () => {
     setSubmitData(data);
     refetch();
   };
-
-  //   const formattedProxies = generatorData?.data
-  //     ? Array.isArray(generatorData.data)
-  //       ? generatorData.data.join("\n") // Format as new line separated text
-  //       : generatorData.data
-  //     : "No proxies generated.";
 
   return (
     <Card className="p-3 w-fit">

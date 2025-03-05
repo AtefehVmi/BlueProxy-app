@@ -1,9 +1,9 @@
-import ProxyGeneratorCard from "@/modules/RotatingResidential/ProxyGeneratorCard";
+import ProxyControlPanel from "@/modules/RotatingResidential/ProxyControlPanel";
 
 const Proxies = () => {
   return (
-    <div>
-      <ProxyGeneratorCard />
+    <div className="flex">
+      <ProxyControlPanel />
     </div>
   );
 };
