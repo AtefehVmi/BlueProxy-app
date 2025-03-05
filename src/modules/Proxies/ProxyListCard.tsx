@@ -9,6 +9,7 @@ import React, { useState } from "react";
 import FadeEffect from "public/Fade.png";
 import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
+import TickIcon from "public/icons/tick-icon.svg";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
@@ -24,12 +25,21 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [copiedAll, setCopiedAll] = useState(false);
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
     setCopiedIndex(index);
 
     setTimeout(() => setCopiedIndex(null), 1000);
+  };
+
+  const copyAllToClipboard = () => {
+    if (proxies && proxies.length > 0) {
+      navigator.clipboard.writeText(proxies.join("\n"));
+      setCopiedAll(true);
+      setTimeout(() => setCopiedAll(false), 1000);
+    }
   };
 
   return (
@@ -39,11 +49,14 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
         <div className="flex items-center gap-5">
           <TextXs>Proxy List</TextXs>
           <TextXs className="py-1 px-2 border border-borderGrey4 rounded text-lightBlue">
-            {proxies && proxies?.length > 0 ? proxies?.length : 0}
+            {proxies?.length ?? 0}
           </TextXs>
         </div>
-        <p className="rounded-lg bg-grey2 hover:bg-gray-200 px-2.5 py-2 cursor-pointer">
-          <CopyIcon />
+        <p
+          onClick={copyAllToClipboard}
+          className="rounded-lg bg-grey2 hover:bg-gray-200 px-2.5 py-2 cursor-pointer"
+        >
+          {copiedAll ? <TickIcon className="w-4 h-4" /> : <CopyIcon />}
         </p>
       </div>
 
