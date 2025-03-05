@@ -11,6 +11,8 @@ import { usePathname } from "next/navigation";
 import cn from "@/utils/cn";
 import Link from "next/link";
 import TextSm from "../Typography/TextSm";
+import { logout } from "@/services/Api";
+import LogoutIcon from "public/icons/logout-sidebar-icon.svg";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", href: "/", icon: DashboardIcon },
@@ -33,66 +35,79 @@ const SidebarContent = () => {
   const firstSegment = pathname.split("/")[1];
 
   return (
-    <div className="px-6 pt-11">
-      <LogoIcon />
-      <div className="mt-10 flex flex-col gap-9">
-        <ul className="flex flex-col gap-5">
-          {SIDEBAR_ITEMS.map((item) => {
-            const isActive =
-              item.matchSegment === firstSegment || // Match custom segment
-              pathname === item.href ||
-              pathname.startsWith(item.href + "/");
+    <div className="px-6 pt-11 h-[calc(100%_-_30px)] flex flex-col justify-between">
+      <div>
+        <LogoIcon />
+        <div className="mt-10 flex flex-col gap-9">
+          <ul className="flex flex-col gap-5">
+            {SIDEBAR_ITEMS.map((item) => {
+              const isActive =
+                item.matchSegment === firstSegment || // Match custom segment
+                pathname === item.href ||
+                pathname.startsWith(item.href + "/");
 
-            return (
-              <li key={item.name}>
-                <Link
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-2.5 rounded cursor-pointer",
-                    isActive ? "text-white bg-activeBg" : "text-grey"
-                  )}
-                  href={item.href}
-                >
-                  <item.icon />
-                  <TextSm>{item.name}</TextSm>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+              return (
+                <li key={item.name}>
+                  <Link
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-2.5 rounded cursor-pointer",
+                      isActive ? "text-white bg-activeBg" : "text-grey"
+                    )}
+                    href={item.href}
+                  >
+                    <item.icon />
+                    <TextSm>{item.name}</TextSm>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-        <div className="h-px w-full bg-lightGrey"></div>
+          <div className="h-px w-full bg-lightGrey"></div>
 
-        <ul className="flex flex-col gap-5 text-sm leading-4 font-medium text-grey">
-          <li>
-            <Link
-              className={cn(
-                "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
-                pathname.includes("/profile")
-                  ? "text-white bg-activeBg"
-                  : "text-grey"
-              )}
-              href={"/profile"}
-            >
-              <ProfileIcon />
-              <p>Profile</p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              className={cn(
-                "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
-                pathname.includes("/invoices")
-                  ? "text-white bg-activeBg"
-                  : "text-grey"
-              )}
-              href={"/invoices"}
-            >
-              <InvoicesIcon />
-              <p>User Invoices</p>
-            </Link>
-          </li>
-        </ul>
+          <ul className="flex flex-col gap-5 text-sm leading-4 font-medium text-grey">
+            <li>
+              <Link
+                className={cn(
+                  "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
+                  pathname.includes("/profile")
+                    ? "text-white bg-activeBg"
+                    : "text-grey"
+                )}
+                href={"/profile"}
+              >
+                <ProfileIcon />
+                <p>Profile</p>
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={cn(
+                  "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
+                  pathname.includes("/invoices")
+                    ? "text-white bg-activeBg"
+                    : "text-grey"
+                )}
+                href={"/invoices"}
+              >
+                <InvoicesIcon />
+                <p>User Invoices</p>
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
+
+      <button
+        className={cn(
+          "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
+          "text-grey text-sm leading-4 font-medium"
+        )}
+        onClick={() => logout()}
+      >
+        <LogoutIcon />
+        Logout
+      </button>
     </div>
   );
 };
