@@ -27,7 +27,7 @@ const ProxyListCard = ({ proxies }: { proxies?: string[] }) => {
         <div className="flex items-center gap-5">
           <TextXs>Proxy List</TextXs>
           <TextXs className="py-1 px-2 border border-borderGrey4 rounded text-lightBlue">
-            434
+            {proxies?.length}
           </TextXs>
         </div>
         <p className="rounded-lg bg-grey2 hover:bg-gray-200 px-2.5 py-2 cursor-pointer">
