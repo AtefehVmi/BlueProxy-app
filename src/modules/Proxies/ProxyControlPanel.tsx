@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import {
@@ -13,16 +12,13 @@ import HistoryTable from "./HistoryTable";
 import ProxyListCard from "./ProxyListCard";
 import PurchaseCard from "./PurchaseCard";
 
-const ProxyControlPanel = () => {
-  const pathname = usePathname();
-
-  const isIspRoute = pathname.includes("isp-proxies");
+const ProxyControlPanel = ({ type }: { type: "isp" | "datacenter" }) => {
+  const isIspRoute = type === "isp";
 
   const { data: pricing } = useQuery({
     queryKey: isIspRoute ? QUERY_KEYS.ISP_PROXY : QUERY_KEYS.DATACENTER_PROXY,
     queryFn: isIspRoute ? getIspPricing : getDatacenterPricing,
   });
-  console.log(pricing);
 
   return (
     <div>
@@ -32,9 +28,9 @@ const ProxyControlPanel = () => {
           createProxyOrder={isIspRoute ? createIspOrder : createDatacenterOrder}
           pricing={pricing}
         />
-        <ProxyListCard />
+        <ProxyListCard type={type} />
       </div>
-      <HistoryTable className="mt-5" />
+      <HistoryTable className="mt-5" type={type} />
     </div>
   );
 };

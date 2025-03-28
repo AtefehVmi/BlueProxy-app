@@ -95,7 +95,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     root: cn("w-[32ch] flex flex-col gap-2", fullWidth && "w-full", className),
     label: cn(
       "font-medium text-base",
-      focus && "dark:text-white",
+      focus && "dark:text-black",
       error && "",
       success && ""
     ),
@@ -181,7 +181,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             {loading ? (
               <Loader />
             ) : (
-              <ArrowDownIcon className="transition-transform duration-300 text-grey group-data-[open]:text-white group-data-[open]:rotate-180" />
+              <ArrowDownIcon className="transition-transform duration-300 text-grey group-data-[open]:text-black group-data-[open]:rotate-180" />
             )}
           </ComboboxButton>
         </div>

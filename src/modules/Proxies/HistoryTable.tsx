@@ -1,86 +1,83 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import Table from "@/components/Table";
 import ToggleBox from "@/components/ToggleBox";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
-import { HistoryData } from "@/constants/types";
+import { HistoryData, InvoicesData } from "@/constants/types";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getInvoicesData } from "@/services/Api";
+import { useRouter, useSearchParams } from "next/navigation";
 
-const columnHelper = createColumnHelper<HistoryData>();
+const columnHelper = createColumnHelper<InvoicesData>();
 
-const HistoryTable = ({ className }: { className?: string }) => {
-  const [selectedRow, setSelectedRow] = useState<string | null>(null);
+const HistoryTable = ({
+  className,
+  type,
+}: {
+  className?: string;
+  type: "isp" | "datacenter";
+}) => {
+  const [selectedRow, setSelectedRow] = useState<InvoicesData>();
 
-  const data: HistoryData[] = [
-    // {
-    //   duration: "1 Day",
-    //   location: "United Kingdom",
-    //   remaining: "23 Hours",
-    //   quantity: 1,
-    //   status: "active",
-    //   date: "12-02-2025",
-    //   autoRenew: true,
-    //   order: "view",
-    // },
-    // {
-    //   duration: "1 Day",
-    //   location: "United Kingdom",
-    //   remaining: "",
-    //   quantity: 1,
-    //   status: "expired",
-    //   date: "12-02-2025",
-    //   autoRenew: false,
-    //   order: "view",
-    // },
-  ];
+  const params = useSearchParams();
+  const router = useRouter();
+
+  const limit = 50;
+  const offset = 0;
+
+  const { data: invoices, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.INVOICES, limit, offset, type],
+    queryFn: () => getInvoicesData(false, limit, offset),
+    select: (data: any) => {
+      return data?.[type] || [];
+    },
+  });
+
+  useEffect(() => {
+    if (!selectedRow) {
+      return;
+    }
+
+    const newParams = new URLSearchParams(params.toString());
+    newParams.set("id", selectedRow.payment_id);
+    newParams.set("order_id", selectedRow.proxy_id.toString());
+    router.replace(`?${newParams.toString()}`);
+  }, [selectedRow]);
 
   const columns = [
-    columnHelper.accessor("duration", {
+    columnHelper.accessor("id", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Duration
+          ID
         </TextXs>
       ),
       cell: (info) => (
         <TextSm className="font-medium">{info.getValue()}</TextSm>
       ),
     }),
-    columnHelper.accessor("location", {
+    columnHelper.accessor("amount", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Location
+          Amount
         </TextXs>
       ),
       cell: (info) => (
-        <TextSm className="font-medium text-grey8">{info.getValue()}</TextSm>
+        <TextSm className="font-medium">${info.getValue()}</TextSm>
       ),
     }),
-    columnHelper.accessor("remaining", {
+    columnHelper.accessor("days", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Remaining
-        </TextXs>
-      ),
-      cell: (info) => {
-        const value = info.getValue();
-        return (
-          <TextSm className={`font-medium ${!value ? "text-grey3" : ""}`}>
-            {value || "null"}
-          </TextSm>
-        );
-      },
-    }),
-    columnHelper.accessor("quantity", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Quantity
+          Plan
         </TextXs>
       ),
       cell: (info) => (
-        <TextSm className="font-medium text-grey8">{info.getValue()}</TextSm>
+        <TextSm className="font-medium">{info.getValue()}</TextSm>
       ),
     }),
     columnHelper.accessor("status", {
@@ -95,9 +92,9 @@ const HistoryTable = ({ className }: { className?: string }) => {
           <div
             className={cn(
               "flex items-center w-fit gap-1 border rounded-2xl px-3 py-1 shadow-status-shadow",
-              value === "active"
+              value === "Completed" || "Confirmed"
                 ? "border-lightGreen bg-borderGreen text-Green2"
-                : value === "expired"
+                : value === "Expired" || "Failed"
                 ? "text-red border-red bg-red/20"
                 : "text-grey3"
             )}
@@ -105,9 +102,9 @@ const HistoryTable = ({ className }: { className?: string }) => {
             <span
               className={cn(
                 "rounded-full h-2 w-2",
-                value === "active"
+                value === "Completed" || "Confirmed"
                   ? "bg-Green2"
-                  : value === "expired"
+                  : value === "Expired" || "Failed"
                   ? "bg-red"
                   : "bg-grey3"
               )}
@@ -117,44 +114,47 @@ const HistoryTable = ({ className }: { className?: string }) => {
         );
       },
     }),
-    columnHelper.accessor("date", {
+    columnHelper.accessor("created_at", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Date
         </TextXs>
       ),
-      cell: (info) => (
-        <TextSm className="font-medium">{info.getValue()}</TextSm>
-      ),
-    }),
-    columnHelper.accessor("autoRenew", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          AutoRenew
-        </TextXs>
-      ),
       cell: (info) => {
-        const value = info.getValue();
-        return <ToggleBox checked={value} />;
+        const formatDate = (timestamp: string): string => {
+          const date = new Date(timestamp);
+          return date
+            .toLocaleString("en-GB", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            })
+            .replace(",", "");
+        };
+
+        return (
+          <TextSm className="font-medium">{formatDate(info.getValue())}</TextSm>
+        );
       },
     }),
-    columnHelper.accessor("order", {
+    columnHelper.accessor("payment_id", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Order
         </TextXs>
       ),
       cell: (info) => {
-        const rowIndex = info.row.index;
-        const isSelected = selectedRow === rowIndex.toString();
+        const value = info.getValue();
+        const isSelected = selectedRow?.payment_id === value;
 
         return (
           <Button
             variant={isSelected ? "primary" : "secondary"}
             className="px-4 py-1"
-            onClick={() =>
-              setSelectedRow(isSelected ? null : rowIndex.toString())
-            }
+            onClick={() => setSelectedRow(info.row.original)}
           >
             {isSelected ? "Open" : "View"}
           </Button>
@@ -166,7 +166,7 @@ const HistoryTable = ({ className }: { className?: string }) => {
   return (
     <Card className={cn("rounded-10 pt-4 pb-6 px-0", className)}>
       <h4 className="text-lg px-4 leading-5 font-medium">History</h4>
-      <Table columns={columns} data={data} />
+      <Table columns={columns} data={invoices ?? []} isLoading={isLoading} />
     </Card>
   );
 };

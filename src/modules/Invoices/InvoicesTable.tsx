@@ -14,7 +14,7 @@ import Pagination from "@/components/Pagination/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const columnHelper = createColumnHelper<InvoicesData>();
 
@@ -29,7 +29,9 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset, invoicesDetail],
     queryFn: () => getInvoicesData(false, limit, offset),
-    select: (data: any) => data?.[invoicesDetail] || [],
+    select: (data: any) => {
+      return data?.[invoicesDetail] || [];
+    },
   });
 
   const paginatedData = (invoices ?? []).slice(offset, offset + limit);
@@ -140,6 +142,7 @@ const InvoicesTable = ({ className }: { className?: string }) => {
         className="px-1.5 pb-2 border-b border-borderGrey"
       />
       <Table isLoading={isLoading} columns={columns} data={filteredData} />
+      <div className="my-5"></div>
       <Pagination
         limit={limit}
         offset={offset}

@@ -20,7 +20,11 @@ export type HistoryData = {
 export type InvoicesData = {
   id: number;
   amount: string;
-  days: string;
+  payment_id: string;
+  proxy_id: number;
+  qty: number | null;
+  days?: string;
+  gbs?: number;
   status: string;
   created_at: string;
 };

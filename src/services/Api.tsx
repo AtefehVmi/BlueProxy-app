@@ -183,3 +183,13 @@ export async function residentialGenerator(
     },
   });
 }
+
+export async function getOrderData(
+  type: "isp" | "datacenter",
+  id: string,
+  order_id: number
+): Promise<any> {
+  return await instance.get(`proxy/${type}/generator`, {
+    params: { order_id, id },
+  });
+}

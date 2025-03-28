@@ -1,12 +1,12 @@
 import DashboardHeading from "@/modules/Dashboard/MainHeading";
 import ProxyControlPanel from "@/modules/Proxies/ProxyControlPanel";
 
-const DatacenterProxies = () => {
+const ISPProxies = () => {
   return (
     <div>
       <DashboardHeading showRemainGb title="ISP Proxies" />
-      <ProxyControlPanel />
+      <ProxyControlPanel type="isp" />
     </div>
   );
 };
-export default DatacenterProxies;
+export default ISPProxies;

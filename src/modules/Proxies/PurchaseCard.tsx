@@ -38,6 +38,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
 
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<string>("");
+  const [locationID, setLocationID] = useState<number | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
   const [couponCode, setCouponCode] = useState<string>("");
 
@@ -52,7 +53,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
   const locationOptions =
     locations?.map((location) => ({
       label: location.name,
-      value: location.name,
+      value: location.iproyal_id,
     })) || [];
 
   const durationOptions =
@@ -89,24 +90,25 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
   }, [quantity, packagePrice]);
 
   const onSubmit = async () => {
-    if (!selectedLocation) {
+    console.log(locationID);
+
+    if (!locationID) {
       toast.error("Please select a location.");
       return;
     }
-
-    // Update submitData with the latest information before submitting
-    setSubmitData((prevData: any) => ({
-      ...prevData,
+    const data = {
+      ...submitData,
       click: true,
-      location_id: selectedLocation,
+      location_id: locationID,
       qty: quantity,
       coupon: couponCode,
-    }));
+    };
+
+    setSubmitData(data);
 
     try {
-      const res = await createOrderFetch(submitData);
+      const res = await createOrderFetch(data);
       toast.success("Order created successfully!");
-      console.log(res);
     } catch (error) {
       console.error("Order creation failed:", error);
       toast.error("Order creation failed.");
@@ -156,12 +158,17 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
         />
 
         <Autocomplete
-          onChange={({ value }) => setSelectedLocation(value)}
+          onChange={({ option, value }) => {
+            console.log(value);
+
+            setSelectedLocation(option?.label!);
+            setLocationID(value);
+          }}
           options={locationOptions}
           label="Select Region"
           nextToStartAdronment={true}
           startAdornment="Country"
-          value={selectedLocation}
+          value={locationID}
           className="mt-4"
         />
 

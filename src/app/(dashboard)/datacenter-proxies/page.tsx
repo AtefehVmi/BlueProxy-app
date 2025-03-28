@@ -5,7 +5,7 @@ const DatacenterProxies = () => {
   return (
     <div>
       <DashboardHeading showRemainGb title="Datacenter Proxies" />
-      <ProxyControlPanel />
+      <ProxyControlPanel type="datacenter" />
     </div>
   );
 };

@@ -5,27 +5,36 @@ import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import CopyIcon from "public/icons/proxy-list-icon.svg";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import FadeEffect from "public/Fade.png";
 import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
 import TickIcon from "public/icons/tick-icon.svg";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import useFetch from "@/hooks/useFetch";
+import { getOrderData } from "@/services/Api";
+import { useSearchParams } from "next/navigation";
+import Loader from "@/components/Loader";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
 interface ProxyListCardProps {
-  proxies?: string[];
   AutoCompleteDisplay?: boolean;
+  type: "isp" | "datacenter";
 }
 
 const ProxyListCard: React.FC<ProxyListCardProps> = ({
-  proxies,
   AutoCompleteDisplay = true,
+  type,
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
+  const [proxies, setProxies] = useState<string[]>([]);
+
+  const searchParams = useSearchParams();
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -33,6 +42,33 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
     setTimeout(() => setCopiedIndex(null), 1000);
   };
+
+  const { data, loading, fetch } = useFetch(getOrderData, false);
+
+  useEffect(() => {
+    const id = searchParams.get("id");
+    const order_id = searchParams.get("order_id");
+
+    if (id && order_id) {
+      fetch(type, id, order_id).then((resp) => {
+        let totalProxies = new Array();
+        if (resp.data?.length > 0) {
+          resp.data.map((proxyDetails: any) => {
+            if (proxyDetails?.credentials) {
+              totalProxies.push(proxyDetails.credentials);
+            } else if (proxyDetails.proxies?.length > 0) {
+              proxyDetails.proxies.map((proxy: any) => {
+                totalProxies.push(
+                  `${proxy.ip_address}:${proxy.port}:${proxy.username}:${proxy.password}`
+                );
+              });
+            }
+            setProxies(totalProxies);
+          });
+        }
+      });
+    }
+  }, [searchParams]);
 
   const copyAllToClipboard = () => {
     if (proxies && proxies.length > 0) {
@@ -62,6 +98,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}
       <div className="p-3 flex flex-col gap-2.5 overflow-auto max-h-[350px] h-full relative">
+        {loading && <Loader />}
         {proxies?.map((item, index) => (
           <div
             key={index}
