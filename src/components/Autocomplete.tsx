@@ -48,7 +48,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
   const {
     className,
     fullWidth,
-    searchable = true,
+    searchable = false,
     error,
     success,
     loading,

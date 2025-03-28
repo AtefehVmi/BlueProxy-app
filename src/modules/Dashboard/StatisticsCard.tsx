@@ -27,7 +27,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
 }) => {
   return (
     <Card className={cn(className, "1900:w-full p-3")}>
-      <div className="flex grow items-center gap-2.5">
+      <div className="flex grow items-center gap-2">
         {Icon && <Icon className="text-textLightGrey" />}
         <TextXs className="text-textLightGrey whitespace-nowrap">
           {title}
@@ -44,7 +44,9 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
           <p className="text-22 font-medium whitespace-nowrap">{desc}</p>
         )}
         {balance || balance === 0 ? (
-          <p className="text-22 font-medium">${balance}</p>
+          <p className="text-22 font-medium flex gap-0.5 items-center min-w-[3ch]">
+            ${balance}
+          </p>
         ) : null}
         {tag && (
           <div

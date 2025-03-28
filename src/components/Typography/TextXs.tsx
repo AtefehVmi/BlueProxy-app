@@ -13,8 +13,8 @@ const TextXs = ({
   responsive = false,
   ...props
 }: TextXsProps) => {
-  const baseStyle = "text-base font-medium";
-  const responsiveStyle = responsive ? "sm:text-sm md:text-base" : "";
+  const baseStyle = "text-sm font-medium";
+  const responsiveStyle = responsive ? "sm:text-sm" : "";
 
   return (
     <p className={cn(baseStyle, responsiveStyle, className)} {...props}>

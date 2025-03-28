@@ -27,7 +27,7 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
   const handleSelectPackage = (packageData: PackageData | null) => {
     onSelectPackage(packageData);
   };
-  console.log(selectedPackage);
+
   return (
     <div>
       <Packages

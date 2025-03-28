@@ -151,6 +151,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   });
 
   console.log(generatorData);
+
   useEffect(() => {
     if (isSuccess) {
       toast.success("generated successfully");
@@ -246,6 +247,8 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
 
       <div className="flex mt-4 gap-4">
         <Autocomplete
+          searchable
+          fullWidth
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={115}
           startAdornment="Select Country"
@@ -254,10 +257,13 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           value={selectedCountry}
           onChange={({ value }) => handleCountryChange(value)}
           label="Country"
-          className="w-52"
           disabled={!isLoactionEnabled}
         />
+      </div>
+
+      <div className="flex gap-4 mt-4">
         <Autocomplete
+          searchable
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={95}
           startAdornment="Select State"
@@ -266,13 +272,11 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           value={selectedState}
           options={isLoactionEnabled ? stateOptions : []}
           onChange={({ value }) => handleStateChange(value)}
-          className="w-52"
+          className="w-full"
           disabled={!isLoactionEnabled}
         />
-      </div>
-
-      <div className="mt-4">
         <Autocomplete
+          searchable
           nextToStartAdronment={true}
           startAdornment="Select City"
           label="City"

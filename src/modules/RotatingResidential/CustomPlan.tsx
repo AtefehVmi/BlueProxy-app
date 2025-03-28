@@ -21,14 +21,12 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
   onSelectCustomPlan,
 }) => {
   const [gbAmount, setGbAmount] = useState("");
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [totalPrice, setTotalPrice] = useState<number | null>(null);
 
-  const handleCalculate = () => {
+  const handleCalculate = (e: React.SyntheticEvent) => {
+    e?.preventDefault();
     const gb = parseFloat(gbAmount);
     if (!isNaN(gb) && gb > 0) {
       const calculatedTotal = gb * pricePerGB;
-      setTotalPrice(calculatedTotal);
       onSelectCustomPlan({
         traffic: gb,
         volumeDiscount: 0,
@@ -38,6 +36,7 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
       });
     }
   };
+
   return (
     <Card className={cn(className)}>
       <div className="flex justify-between items-center">
@@ -46,18 +45,20 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
           Get instant pricing for any traffic volume
         </TextXs>
       </div>
-      <div className="flex flex-col md:flex-row gap-3 mt-5 w-full">
-        <InputText
-          placeholder="Enter GB Amount"
-          endAdornment="GB"
-          className="w-full"
-          value={gbAmount}
-          onChange={(e) => setGbAmount(e.target.value)}
-        />
-        <Button onClick={handleCalculate} className="px-8">
-          Calculate
-        </Button>
-      </div>
+      <form onSubmit={handleCalculate} autoComplete="off">
+        <div className="flex flex-col md:flex-row gap-3 mt-5 w-full">
+          <InputText
+            placeholder="Enter GB Amount"
+            endAdornment="GB"
+            className="w-full"
+            value={gbAmount}
+            onChange={(e) => setGbAmount(e.target.value)}
+          />
+          <Button onClick={handleCalculate} className="px-8">
+            Calculate
+          </Button>
+        </div>
+      </form>
     </Card>
   );
 };
