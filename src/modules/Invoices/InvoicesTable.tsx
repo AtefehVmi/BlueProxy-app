@@ -14,7 +14,7 @@ import Pagination from "@/components/Pagination/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const columnHelper = createColumnHelper<InvoicesData>();
 

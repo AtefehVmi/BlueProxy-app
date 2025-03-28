@@ -2,18 +2,17 @@ import { useEffect, useState } from "react";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import Table from "@/components/Table";
-import ToggleBox from "@/components/ToggleBox";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
-import { HistoryData, InvoicesData } from "@/constants/types";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Invoices, InvoicesProps } from "@/services/models";
 
-const columnHelper = createColumnHelper<InvoicesData>();
+const columnHelper = createColumnHelper<InvoicesProps>();
 
 const HistoryTable = ({
   className,
@@ -22,7 +21,7 @@ const HistoryTable = ({
   className?: string;
   type: "isp" | "datacenter";
 }) => {
-  const [selectedRow, setSelectedRow] = useState<InvoicesData>();
+  const [selectedRow, setSelectedRow] = useState<InvoicesProps>();
 
   const params = useSearchParams();
   const router = useRouter();
@@ -33,7 +32,7 @@ const HistoryTable = ({
   const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset, type],
     queryFn: () => getInvoicesData(false, limit, offset),
-    select: (data: any) => {
+    select: (data: Invoices) => {
       return data?.[type] || [];
     },
   });

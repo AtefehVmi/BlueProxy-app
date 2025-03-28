@@ -52,8 +52,10 @@ type Location = {
 export type Locations = Location[];
 
 // Invoices type
-interface InvoicesProps {
+export interface InvoicesProps {
+  id: number;
   payment_id: string;
+  proxy_id: number;
   gbs: string;
   amount: number;
   status: string;

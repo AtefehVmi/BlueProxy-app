@@ -10,8 +10,6 @@ import FadeEffect from "public/Fade.png";
 import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
 import TickIcon from "public/icons/tick-icon.svg";
-import { useQuery } from "@tanstack/react-query";
-import { QUERY_KEYS } from "@/constants/keys";
 import useFetch from "@/hooks/useFetch";
 import { getOrderData } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
@@ -21,18 +19,20 @@ const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
 interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
-  type: "isp" | "datacenter";
+  type: "isp" | "datacenter" | "residential";
+  initialProxies?: string[];
 }
 
 const ProxyListCard: React.FC<ProxyListCardProps> = ({
   AutoCompleteDisplay = true,
   type,
+  initialProxies = [],
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
-  const [proxies, setProxies] = useState<string[]>([]);
+  const [proxies, setProxies] = useState<string[]>(initialProxies);
 
   const searchParams = useSearchParams();
 
@@ -43,7 +43,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     setTimeout(() => setCopiedIndex(null), 1000);
   };
 
-  const { data, loading, fetch } = useFetch(getOrderData, false);
+  const { loading, fetch } = useFetch(getOrderData, false);
 
   useEffect(() => {
     const id = searchParams.get("id");
@@ -51,7 +51,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
     if (id && order_id) {
       fetch(type, id, order_id).then((resp) => {
-        let totalProxies = new Array();
+        const totalProxies = new Array<string>();
         if (resp.data?.length > 0) {
           resp.data.map((proxyDetails: any) => {
             if (proxyDetails?.credentials) {

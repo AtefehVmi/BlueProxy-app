@@ -37,7 +37,6 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
   );
 
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
-  const [selectedLocation, setSelectedLocation] = useState<string>("");
   const [locationID, setLocationID] = useState<number | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
   const [couponCode, setCouponCode] = useState<string>("");
@@ -107,7 +106,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
     setSubmitData(data);
 
     try {
-      const res = await createOrderFetch(data);
+      await createOrderFetch(data);
       toast.success("Order created successfully!");
     } catch (error) {
       console.error("Order creation failed:", error);
@@ -117,7 +116,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
 
   const onCancel = () => {
     setSelectedDuration(null);
-    setSelectedLocation("");
+    setLocationID(null);
     setQuantity(0);
     setCouponCode("");
     setPrice(0);
@@ -158,10 +157,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
         />
 
         <Autocomplete
-          onChange={({ option, value }) => {
-            console.log(value);
-
-            setSelectedLocation(option?.label!);
+          onChange={({ value }) => {
             setLocationID(value);
           }}
           options={locationOptions}

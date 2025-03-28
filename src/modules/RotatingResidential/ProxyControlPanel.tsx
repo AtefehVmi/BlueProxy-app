@@ -9,7 +9,11 @@ const ProxyControlPanel = () => {
   return (
     <>
       <ProxyGeneratorCard setProxies={setProxies} />
-      <ProxyListCard proxies={proxies} AutoCompleteDisplay={false} />
+      <ProxyListCard
+        type="residential"
+        initialProxies={proxies}
+        AutoCompleteDisplay={false}
+      />
     </>
   );
 };
