@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 type UserObject = {
   admin: number;
   balance: number;
@@ -27,7 +26,6 @@ export type User = {
 
 export type PremiumResiPrice = { plan: string; price: string };
 
-// ISP prices type
 type IspPrice = {
   plan: string;
   product_id: number;
@@ -38,7 +36,6 @@ type IspPrice = {
 
 export type IspPrices = IspPrice[];
 
-// Locations type
 type Location = {
   code: string | null;
   created_at: string;
@@ -51,7 +48,6 @@ type Location = {
 
 export type Locations = Location[];
 
-// Invoices type
 export interface InvoicesProps {
   id: number;
   payment_id: string;

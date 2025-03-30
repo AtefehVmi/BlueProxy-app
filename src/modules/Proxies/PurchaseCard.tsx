@@ -89,8 +89,6 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
   }, [quantity, packagePrice]);
 
   const onSubmit = async () => {
-    console.log(locationID);
-
     if (!locationID) {
       toast.error("Please select a location.");
       return;

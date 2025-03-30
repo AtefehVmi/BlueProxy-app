@@ -16,8 +16,11 @@ import { getUser } from "@/services/Api";
 import Loader from "./Loader";
 import Image from "next/image";
 import HeadingDropdown from "./HeadingDropdown";
+import useDisclosure from "@/hooks/useDisclosure";
+import TopUpModal from "@/modules/TopUpModal";
 
 const Heading = () => {
+  const { isOpen, onOpen, onClose } = useDisclosure();
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
     queryFn: () => getUser(),
@@ -77,9 +80,15 @@ const Heading = () => {
         <TextXs>${isLoading ? <Loader /> : data?.user.balance}</TextXs>
       </div>
 
-      <Button variant="primaryBig" className="whitespace-nowrap" Icon={AddIcon}>
+      <Button
+        variant="primaryBig"
+        className="whitespace-nowrap"
+        Icon={AddIcon}
+        onClick={onOpen}
+      >
         Top up
       </Button>
+      <TopUpModal isOpen={isOpen} handleClose={onClose} />
     </div>
   );
 };

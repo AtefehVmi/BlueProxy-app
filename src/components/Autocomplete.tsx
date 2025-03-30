@@ -164,7 +164,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
               borderLess && "border-none focus:ring-0",
               focus && "",
               startAdornment && "pl-24",
-              nextToStartAdronment && left ? left : "pl-24",
+              nextToStartAdronment && left ? left : "",
               !searchable && "cursor-default caret-transparent"
             )}
             // @ts-expect-error ddd

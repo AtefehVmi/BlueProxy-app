@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import TextXs from "@/components/Typography/TextXs";
 import cn from "@/utils/cn";
 import Link from "next/link";

@@ -1,3 +1,4 @@
+"use client";
 import TextXs from "@/components/Typography/TextXs";
 import ArrowUpIcon from "public/icons/arrow-narrow-up-right.svg";
 import AddIcon from "public/icons/add-icon.svg";
@@ -5,6 +6,8 @@ import cn from "@/utils/cn";
 import React, { FC, SVGProps } from "react";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
+import useDisclosure from "@/hooks/useDisclosure";
+import TopUpModal from "../TopUpModal";
 
 interface StatisticsCardProps {
   className?: string;
@@ -25,6 +28,8 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
   includeButton,
   balance,
 }) => {
+  const { isOpen, onOpen, onClose } = useDisclosure();
+
   return (
     <Card className={cn(className, "1900:w-full p-3")}>
       <div className="flex grow items-center gap-2">
@@ -60,11 +65,12 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
           </div>
         )}
         {includeButton && (
-          <Button className="whitespace-nowrap" Icon={AddIcon}>
+          <Button className="whitespace-nowrap" Icon={AddIcon} onClick={onOpen}>
             Top up
           </Button>
         )}
       </div>
+      <TopUpModal isOpen={isOpen} handleClose={onClose} />
     </Card>
   );
 };

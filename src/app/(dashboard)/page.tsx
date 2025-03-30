@@ -14,8 +14,7 @@ const Dashboard = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-9 mt-60 gap-4 1420:gap-12">
         <div className="flex flex-col col-span-5">
-          <Statistics className="" />
-
+          <Statistics />
           <div className="mt-10 1420:mt-75">
             <ProxyCard
               bookmark

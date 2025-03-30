@@ -10,7 +10,6 @@ import {
 
 interface TableProps<T extends object> {
   data: T[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: ColumnDef<T, any>[];
   isLoading?: boolean;
 }

@@ -1,16 +1,13 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 
-// Define config interface for optional configuration
 interface FetchConfig<T> {
   toastOnError?: boolean;
   toastOnSuccess?: boolean;
   transform?: (data: T) => T;
 }
 
-// Define the return type of the hook
 interface FetchResult<T> {
   fetch: (...args: any[]) => Promise<T>;
   data: T | null;

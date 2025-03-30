@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import style from "./pagination.module.css";
 
 import cn from "@/utils/cn";
-import Autocomplete from "@/components/Autocomplete"; // Import your Autocomplete component
+import Autocomplete from "@/components/Autocomplete";
 
 interface PaginationProps {
   limit: number;
@@ -50,7 +50,7 @@ const Pagination: React.FC<PaginationProps> = ({
   const handleSetLimit = ({ value }: { value: number }) => {
     const params = new URLSearchParams(searchParams);
     params.set("limit", value.toString());
-    params.set("offset", "0"); // Reset offset when limit changes
+    params.set("offset", "0");
     setCurrentLimit(value);
     setCurrentOffset(0);
     const url = `${pathname}?${params.toString()}`;
@@ -73,14 +73,13 @@ const Pagination: React.FC<PaginationProps> = ({
           ""
         )}
 
-        {/* Pagination Button Logic */}
         <div className="flex gap-2.5 items-center">
           <input
             type="number"
             className={cn(style.select, "px-3 py-2 rounded text-sm w-20")}
             value={currentPage}
             min={1}
-            max={totalPages} // Ensures input is within range
+            max={totalPages}
             onChange={(e) => {
               const newPage = Math.max(
                 Math.min(Number(e.target.value), totalPages),
@@ -92,7 +91,6 @@ const Pagination: React.FC<PaginationProps> = ({
         </div>
       </div>
 
-      {/* Limit Selector Using Autocomplete */}
       <div className="flex gap-2.5 items-center">
         <Autocomplete
           options={[10, 15, 20, 25, 30, 50, 100].map((size) => ({
@@ -102,7 +100,7 @@ const Pagination: React.FC<PaginationProps> = ({
           className="w-20"
           value={currentLimit}
           onChange={handleSetLimit}
-          searchable={false} // No need to search in this context
+          searchable={false}
         />
       </div>
     </div>

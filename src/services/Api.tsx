@@ -92,7 +92,14 @@ export function logout() {
   window.location.href = "/";
 }
 
-// Premium Residential
+export async function getTopUpLink(payload: {
+  amount: string | number;
+  payment_method: "cryptomus" | "stripe";
+}): Promise<any> {
+  // No, "balace" is NOT a typo...
+  return await instance.post("balance/add-balace", payload);
+}
+
 export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {
   return await instance.get("proxy/premium-resi/prices");
 }
@@ -104,7 +111,6 @@ export async function createPremiumResiOrder(payload: {
   return await instance.post("proxy/premium-resi/create-order", payload);
 }
 
-// ISP Proxy
 export async function getIspPricing(): Promise<IspPrices> {
   return await instance.get("proxy/isp/prices");
 }
@@ -119,7 +125,6 @@ export async function createIspOrder(payload: {
   return await instance.post("proxy/isp/create-order", payload);
 }
 
-// Datacenter Proxy
 export async function getDatacenterPricing(): Promise<IspPrices> {
   return await instance.get("proxy/datacenter/prices");
 }
@@ -134,7 +139,6 @@ export async function createDatacenterOrder(payload: {
   return await instance.post("proxy/datacenter/create-order", payload);
 }
 
-// Proxy Locations
 export async function getCountries(): Promise<Locations> {
   return await instance.get("proxy/countries", {
     params: {
@@ -143,7 +147,6 @@ export async function getCountries(): Promise<Locations> {
   });
 }
 
-// premium resi Locations
 export async function getResidentialCountries(): Promise<Country[]> {
   return await instance.get("proxy/premium-resi/countries", {
     params: {
@@ -152,7 +155,6 @@ export async function getResidentialCountries(): Promise<Country[]> {
   });
 }
 
-// Invoices
 export async function getInvoicesData(
   active: boolean = true,
   count: string | number = 10,
@@ -163,7 +165,6 @@ export async function getInvoicesData(
   });
 }
 
-// Residential Generator
 export async function residentialGenerator(
   country: string = "ae",
   type: string = "rotating",

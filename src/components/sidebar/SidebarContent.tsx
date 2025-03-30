@@ -5,7 +5,6 @@ import DashboardIcon from "public/sidebar/dashboard-icon.svg";
 import RotatingIcon from "public/sidebar/rotating-icon.svg";
 import IspIcon from "public/sidebar/isp-icon.svg";
 import DatacenterIcon from "public/sidebar/datacenter-icon.svg";
-import ProfileIcon from "public/sidebar/profile-icon.svg";
 import InvoicesIcon from "public/sidebar/invoices-icon.svg";
 import { usePathname } from "next/navigation";
 import cn from "@/utils/cn";
@@ -66,20 +65,6 @@ const SidebarContent = () => {
           <div className="h-px w-full bg-lightGrey"></div>
 
           <ul className="flex flex-col gap-5 text-sm leading-4 font-medium text-grey">
-            <li>
-              <Link
-                className={cn(
-                  "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
-                  pathname.includes("/profile")
-                    ? "text-white bg-activeBg"
-                    : "text-grey"
-                )}
-                href={"/profile"}
-              >
-                <ProfileIcon />
-                <p>Profile</p>
-              </Link>
-            </li>
             <li>
               <Link
                 className={cn(
