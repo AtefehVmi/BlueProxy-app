@@ -11,6 +11,7 @@ import {
   PremiumResiPrice,
   User,
 } from "./models";
+import { PackageData, ProductsData } from "@/constants/types";
 
 // Create Axios instance
 export const instance = axios.create({
@@ -83,6 +84,10 @@ export async function googleLogin() {
 
 export async function getUser(): Promise<User> {
   return await instance.get("auth/user");
+}
+
+export async function getProducts(): Promise<ProductsData> {
+  return await instance.get("dashboard");
 }
 
 export function logout() {

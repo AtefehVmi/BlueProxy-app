@@ -39,8 +39,11 @@ const SignInPage = () => {
     resolver: zodResolver(loginSchema),
   });
 
-  const { fetch: loginFetch } = useFetch(login, false, { toastOnError: true });
+  const { loading, fetch: loginFetch } = useFetch(login, false, {
+    toastOnError: true,
+  });
   const router = useRouter();
+
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
     try {
       const payload = {
@@ -154,7 +157,12 @@ const SignInPage = () => {
           </label>
         </div>
 
-        <Button variant="primaryBig" className="w-full mt-5" type="submit">
+        <Button
+          variant="primaryBig"
+          className="w-full mt-5"
+          type="submit"
+          loading={loading}
+        >
           Sign In
         </Button>
       </form>

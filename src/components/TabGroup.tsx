@@ -1,6 +1,8 @@
+"use client";
 import TextXs from "@/components/Typography/TextXs";
 import cn from "@/utils/cn";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { FC, SVGProps } from "react";
 
 interface Tab {
@@ -23,6 +25,15 @@ const TabGroup = ({
   onTabChange,
   activeTab,
 }: TabGroupProps) => {
+  const router = useRouter();
+
+  const handleChange = (tab: Tab) => {
+    if (tab.url) {
+      return router.push(tab.url);
+    }
+    onTabChange(tab);
+  };
+
   return (
     <div
       className={cn(
@@ -41,15 +52,13 @@ const TabGroup = ({
               "flex items-center gap-3",
               isActive ? "bg-white text-black" : "bg-transparent text-grey3"
             )}
-            onClick={() => !tab.url && onTabChange(tab)}
+            onClick={() => handleChange(tab)}
           >
             {tab.icon && (
               <tab.icon className={cn(isActive ? "text-lightBlue" : "")} />
             )}
             {tab.url ? (
-              <Link href={tab.url} className="text-inherit">
-                {tab.header}
-              </Link>
+              <p className="text-inherit">{tab.header}</p>
             ) : (
               tab.header
             )}

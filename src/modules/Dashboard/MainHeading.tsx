@@ -4,7 +4,7 @@ import Heading from "@/components/Heading";
 import Loader from "@/components/Loader";
 import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getUser } from "@/services/Api";
+import { getProducts, getUser } from "@/services/Api";
 import { formatLastLoginDate } from "@/utils/formatDate";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
@@ -23,6 +23,11 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
     queryFn: () => getUser(),
+  });
+
+  const { data: packages, isLoading: packagesLoading } = useQuery({
+    queryKey: QUERY_KEYS.PACKAGES,
+    queryFn: () => getProducts(),
   });
 
   const formattedLastLogin = isLoading ? (
@@ -49,7 +54,12 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
             <div className="flex items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1">
               <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
               <TextXs>
-                30.21 <span className="text-grey">/ 204 GB Remaining</span>
+                {packagesLoading ? (
+                  <Loader />
+                ) : (
+                  packages?.premium_residential?.available_gb
+                )}{" "}
+                GB Remaining
               </TextXs>
             </div>
           )}

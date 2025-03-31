@@ -1,5 +1,6 @@
 export const QUERY_KEYS = {
   USER: ["User"],
+  PACKAGES: ["packages"],
   LOCATIONS: ["locations"],
   PREMIUM_RESI: ["premium-resi"],
   ISP_PROXY: ["isp-proxy"],

@@ -6,6 +6,13 @@ export type PackageData = {
   action: string;
 };
 
+export type ProductsData = {
+  premium_residential: {
+    used_gb: number;
+    available_gb: number;
+  };
+};
+
 export type HistoryData = {
   duration: string;
   location: string;
