@@ -1,7 +1,6 @@
 "use client";
 import TextXs from "@/components/Typography/TextXs";
 import cn from "@/utils/cn";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { FC, SVGProps } from "react";
 
