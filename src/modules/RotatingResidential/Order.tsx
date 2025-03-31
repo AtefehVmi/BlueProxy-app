@@ -6,9 +6,13 @@ import PackageSelection from "./PackageSelection";
 import { PackageData } from "@/constants/types";
 
 const Order = () => {
-  const [selectedPackage, setSelectedPackage] = useState<PackageData | null>(
-    null
-  );
+  const [selectedPackage, setSelectedPackage] = useState<PackageData | null>({
+    traffic: 5,
+    volumeDiscount: 3,
+    pricePerGB: 2.85,
+    totalPrice: 12.5,
+    action: "Select",
+  });
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[calc(100%_-_488px)_488px] mt-10 gap-6">

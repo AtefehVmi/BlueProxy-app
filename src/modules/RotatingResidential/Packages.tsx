@@ -125,13 +125,15 @@ const Packages = ({
         const isSelected = selectedPackage?.traffic === rowData.traffic;
 
         return (
-          <Button
-            variant={isSelected ? "primaryBig" : "secondary"}
-            onClick={() => onSelectPackage(isSelected ? null : rowData)}
-            className="w-[104px]"
-          >
-            {isSelected ? "Selected" : "Select"}
-          </Button>
+          <div className="w-full flex justify-end pr-2">
+            <Button
+              variant={isSelected ? "primaryBig" : "secondary"}
+              onClick={() => onSelectPackage(isSelected ? null : rowData)}
+              className="w-[104px]"
+            >
+              {isSelected ? "Selected" : "Select"}
+            </Button>
+          </div>
         );
       },
     }),
