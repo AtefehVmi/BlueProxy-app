@@ -6,6 +6,7 @@ import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
+import useFetch from "@/hooks/useFetch";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
@@ -126,39 +127,13 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     setQuantity(1);
   };
 
-  // useQuery for fetching generated proxies
   const {
     data: generatorData,
-    refetch,
-    isFetching,
-    isSuccess,
-    isError,
-  } = useQuery({
-    queryKey: [QUERY_KEYS.RESIDENTIAL_GENERATOR, submitData],
-    queryFn: () => {
-      return residentialGenerator(
-        selectedCountry,
-        selectedRotation,
-        selectedPort,
-        Number(selectedFormat),
-        quantity,
-        submitData.ttl_time
-      );
-    },
-
-    enabled: false,
+    loading: isLoading,
+    fetch: refetch,
+  } = useFetch(residentialGenerator, false, {
+    toastOnError: true,
   });
-
-  useEffect(() => {
-    if (isSuccess) {
-      toast.success("generated successfully");
-      setProxies(generatorData);
-
-      resetFields();
-    } else if (isError) {
-      toast.error("generation failed");
-    }
-  }, [isSuccess, isError, generatorData, setProxies]);
 
   const handleGenerateProxies = () => {
     const data = {
@@ -172,8 +147,22 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       type: "rotating",
     };
 
+    refetch(
+      selectedCountry,
+      selectedRotation,
+      selectedPort,
+      Number(selectedFormat),
+      quantity,
+      submitData.ttl_time
+    )
+      .then((resp) => {
+        toast.success("Generated Successfully");
+        setProxies(resp);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
     setSubmitData(data);
-    refetch();
   };
 
   return (
@@ -289,9 +278,9 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         variant="primaryBig"
         className="mt-4 w-full"
         onClick={handleGenerateProxies}
-        disabled={isFetching}
+        disabled={isLoading}
       >
-        {isFetching ? "Generating..." : "Generate Proxy"}
+        {isLoading ? "Generating..." : "Generate Proxy"}
       </Button>
     </Card>
   );

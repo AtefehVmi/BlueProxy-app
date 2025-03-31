@@ -56,11 +56,7 @@ const TabGroup = ({
             {tab.icon && (
               <tab.icon className={cn(isActive ? "text-lightBlue" : "")} />
             )}
-            {tab.url ? (
-              <p className="text-inherit">{tab.header}</p>
-            ) : (
-              tab.header
-            )}
+            {tab.header}
           </TextXs>
         );
       })}

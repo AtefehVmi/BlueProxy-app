@@ -128,6 +128,7 @@ const Packages = ({
           <Button
             variant={isSelected ? "primaryBig" : "secondary"}
             onClick={() => onSelectPackage(isSelected ? null : rowData)}
+            className="w-[104px]"
           >
             {isSelected ? "Selected" : "Select"}
           </Button>
