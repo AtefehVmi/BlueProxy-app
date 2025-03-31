@@ -1,24 +1,25 @@
+"use client";
 import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import cn from "@/utils/cn";
 import ProxyIcon from "public/icons/proxy-icon-big.svg";
 import Lines from "public/icons/lines-inputs.svg";
-import Button from "@/components/Button";
 import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getInvoicesData } from "@/services/Api";
+import { Invoices } from "@/services/models";
 
-interface PurchaseHistoryProps {
-  gb: number;
-  date: string;
-  hour: string;
-  price: number;
-}
+const PurchaseHistoryCard = () => {
+  const { data: invoices } = useQuery({
+    queryKey: [...QUERY_KEYS.INVOICES, "residential"],
+    queryFn: () => getInvoicesData(false),
+    select: (data: Invoices) => {
+      return data?.["residential"] || [];
+    },
+  });
 
-const PurchaseHistoryCard = ({
-  purchaseItems,
-}: {
-  purchaseItems?: PurchaseHistoryProps[];
-}) => {
   return (
     <Card className="p-3 flex flex-col justify-between w-full">
       <div>
@@ -26,8 +27,8 @@ const PurchaseHistoryCard = ({
           Purchase History
         </TextXs>
         <div className="mt-4 flex flex-col gap-5 h-[350px] overflow-auto">
-          {purchaseItems ? (
-            purchaseItems.map((item, index) => (
+          {invoices ? (
+            invoices.map((item, index) => (
               <div
                 key={index}
                 className={cn("flex items-start justify-between")}
@@ -37,14 +38,17 @@ const PurchaseHistoryCard = ({
                     <ProxyIcon />
                   </p>
                   <div>
-                    <TextXs>{item.gb}GB</TextXs>
+                    <TextXs>{item?.gbs}GB</TextXs>
                     <TextSm className="flex gap-2 text-textLightGrey">
-                      <span>{item.date}</span> <Lines />{" "}
-                      <span>{item.hour}</span>
+                      <span>{new Date(item.created_at).toDateString()}</span>{" "}
+                      <Lines />{" "}
+                      <span>
+                        {new Date(item.created_at).toTimeString().slice(0, 5)}
+                      </span>
                     </TextSm>
                   </div>
                 </div>
-                <TextXs>${item.price}/GB</TextXs>
+                <TextXs>${item?.amount / (item?.gbs ?? 1)}/GB</TextXs>
               </div>
             ))
           ) : (
@@ -52,9 +56,6 @@ const PurchaseHistoryCard = ({
           )}
         </div>
       </div>
-      <Button variant="primaryBig" className="w-full">
-        Export Data
-      </Button>
     </Card>
   );
 };

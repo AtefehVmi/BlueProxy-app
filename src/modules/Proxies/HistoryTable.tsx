@@ -31,7 +31,7 @@ const HistoryTable = ({
 
   const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset, type],
-    queryFn: () => getInvoicesData(false, limit, offset),
+    queryFn: () => getInvoicesData(true, limit, offset),
     select: (data: Invoices) => {
       return data?.[type] || [];
     },
@@ -139,6 +139,32 @@ const HistoryTable = ({
         );
       },
     }),
+    columnHelper.accessor("expire_at", {
+      header: () => (
+        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+          Expire
+        </TextXs>
+      ),
+      cell: (info) => {
+        const formatDate = (timestamp: string): string => {
+          const date = new Date(timestamp);
+          return date
+            .toLocaleString("en-GB", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            })
+            .replace(",", "");
+        };
+
+        return (
+          <TextSm className="font-medium">{formatDate(info.getValue())}</TextSm>
+        );
+      },
+    }),
     columnHelper.accessor("payment_id", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
@@ -153,6 +179,7 @@ const HistoryTable = ({
           <Button
             variant={isSelected ? "primary" : "secondary"}
             className="px-4 py-1"
+            disabled={new Date(info.row.original.expire_at) < new Date()}
             onClick={() => setSelectedRow(info.row.original)}
           >
             {isSelected ? "Open" : "View"}

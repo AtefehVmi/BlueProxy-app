@@ -14,6 +14,7 @@ import useFetch from "@/hooks/useFetch";
 import { getOrderData } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
 import Loader from "@/components/Loader";
+import { toast } from "react-toastify";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
@@ -46,27 +47,39 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const { loading, fetch } = useFetch(getOrderData, false);
 
   useEffect(() => {
+    if (initialProxies && initialProxies.length !== 0) {
+      setProxies(initialProxies);
+    }
+  }, [initialProxies]);
+
+  useEffect(() => {
     const id = searchParams.get("id");
     const order_id = searchParams.get("order_id");
 
     if (id && order_id) {
-      fetch(type, id, order_id).then((resp) => {
-        const totalProxies = new Array<string>();
-        if (resp.data?.length > 0) {
-          resp.data.map((proxyDetails: any) => {
-            if (proxyDetails?.credentials) {
-              totalProxies.push(proxyDetails.credentials);
-            } else if (proxyDetails.proxies?.length > 0) {
-              proxyDetails.proxies.map((proxy: any) => {
-                totalProxies.push(
-                  `${proxy.ip_address}:${proxy.port}:${proxy.username}:${proxy.password}`
-                );
-              });
-            }
-            setProxies(totalProxies);
-          });
-        }
-      });
+      fetch(type, id, order_id)
+        .then((resp) => {
+          const totalProxies = new Array<string>();
+          if (resp.data?.length > 0) {
+            resp.data.map((proxyDetails: any) => {
+              if (proxyDetails?.credentials) {
+                totalProxies.push(proxyDetails.credentials);
+              } else if (proxyDetails.proxies?.length > 0) {
+                proxyDetails.proxies.map((proxy: any) => {
+                  totalProxies.push(
+                    `${proxy.ip_address}:${proxy.port}:${proxy.username}:${proxy.password}`
+                  );
+                });
+              }
+              setProxies(totalProxies);
+            });
+          }
+        })
+        .catch((err) => {
+          if (err.text) {
+            return toast.error(err.text);
+          }
+        });
     }
   }, [searchParams]);
 

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Autocomplete from "@/components/Autocomplete";
@@ -149,8 +148,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
 
     enabled: false,
   });
-
-  console.log(generatorData);
 
   useEffect(() => {
     if (isSuccess) {

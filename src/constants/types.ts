@@ -11,6 +11,14 @@ export type ProductsData = {
     used_gb: number;
     available_gb: number;
   };
+  isp: {
+    total_days: number;
+    expire_date: string;
+  };
+  datacenter: {
+    total_days: number;
+    expire_date: string;
+  };
 };
 
 export type HistoryData = {

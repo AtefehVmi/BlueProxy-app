@@ -13,6 +13,7 @@ interface DashboardHeadingProps {
   title?: string;
   showRemainGb?: boolean;
   showLastLogin?: boolean;
+  type?: "isp" | "datacenter";
 }
 
 const DashboardHeading: React.FC<DashboardHeadingProps> = ({

@@ -6,6 +6,7 @@ import ProxyGeneratorCard from "./ProxyGeneratorCard";
 
 const ProxyControlPanel = () => {
   const [proxies, setProxies] = useState<string[]>([]);
+
   return (
     <>
       <ProxyGeneratorCard setProxies={setProxies} />

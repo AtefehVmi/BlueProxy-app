@@ -4,7 +4,7 @@ import ProxyControlPanel from "@/modules/Proxies/ProxyControlPanel";
 const DatacenterProxies = () => {
   return (
     <div>
-      <DashboardHeading showRemainGb title="Datacenter Proxies" />
+      <DashboardHeading title="Datacenter Proxies" />
       <ProxyControlPanel type="datacenter" />
     </div>
   );

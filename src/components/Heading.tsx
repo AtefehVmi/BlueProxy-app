@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import DiscordIcon from "public/icons/discord-icon.svg";
 import TelegramIcon from "public/icons/telegram-icon.svg";
 import BalanceIcon from "public/icons/balance-icon.svg";
 import Lines from "public/icons/lines.svg";
@@ -34,13 +33,6 @@ const Heading = () => {
           href={"https://t.me/beyondproxys"}
         >
           <TelegramIcon />
-        </Link>
-
-        <Link
-          className="rounded-lg bg-grey2 hover:bg-gray-200 p-3"
-          href={"https://discord.gg/beyondproxy"}
-        >
-          <DiscordIcon />
         </Link>
       </div>
 

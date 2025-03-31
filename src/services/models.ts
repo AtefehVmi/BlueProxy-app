@@ -52,13 +52,15 @@ export interface InvoicesProps {
   id: number;
   payment_id: string;
   proxy_id: number;
-  gbs: string;
+  gbs: number;
   amount: number;
   status: string;
   created_at: string;
+  expire_at: string;
   days?: string;
   qty?: string;
 }
+
 export interface Invoices {
   residential: InvoicesProps[];
   datacenter: InvoicesProps[];

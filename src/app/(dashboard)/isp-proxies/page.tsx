@@ -4,7 +4,7 @@ import ProxyControlPanel from "@/modules/Proxies/ProxyControlPanel";
 const ISPProxies = () => {
   return (
     <div>
-      <DashboardHeading showRemainGb title="ISP Proxies" />
+      <DashboardHeading title="ISP Proxies" />
       <ProxyControlPanel type="isp" />
     </div>
   );
