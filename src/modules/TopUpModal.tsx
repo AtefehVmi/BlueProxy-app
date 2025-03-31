@@ -20,7 +20,7 @@ const paymentOptions = [
 
 const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
   const [amount, setAmount] = useState(5);
-  const [paymentMethod, setPaymentMethod] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("stripe");
 
   const { fetch, loading } = useFetch(getTopUpLink, false, {
     toastOnError: true,
@@ -39,7 +39,7 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
     if (amount <= 0) {
       return toast.error("Amount needs to be positive.");
     }
-    fetch({ amount: amount, paymentMethod }).then((resp) => {
+    fetch({ amount: amount, payment_method: paymentMethod }).then((resp) => {
       const url = resp.url || resp?.checkout?.url;
       window.location.href = url;
     });
