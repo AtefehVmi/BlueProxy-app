@@ -11,7 +11,7 @@ import {
   PremiumResiPrice,
   User,
 } from "./models";
-import { PackageData, ProductsData } from "@/constants/types";
+import { ProductsData } from "@/constants/types";
 
 // Create Axios instance
 export const instance = axios.create({
