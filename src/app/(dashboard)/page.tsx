@@ -6,6 +6,7 @@ import IspIcon from "public/icons/isp-small.svg";
 import DatacenterIcon from "public/icons/datacenter-small.svg";
 import ProxyDataUtilCard from "@/modules/Dashboard/ProxyDataUtilCard";
 import DataUsageCard from "@/modules/Dashboard/DataUsageCard";
+import { ROUTES } from "@/constants/routes";
 
 const Dashboard = () => {
   return (
@@ -18,7 +19,7 @@ const Dashboard = () => {
           <div className="mt-10 1420:mt-75">
             <ProxyCard
               bookmark
-              href=""
+              href={ROUTES.ROTATING_RESIDENTIAL}
               Icon={RotatingIcon}
               title="Rotating Residential Proxies"
               desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
@@ -30,7 +31,7 @@ const Dashboard = () => {
             />
             <ProxyCard
               className="mt-10"
-              href=""
+              href={ROUTES.ISP}
               Icon={IspIcon}
               title="ISP Proxies"
               desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
@@ -42,7 +43,7 @@ const Dashboard = () => {
             />
             <ProxyCard
               className="mt-10"
-              href=""
+              href={ROUTES.DATACENTER}
               Icon={DatacenterIcon}
               title="Datacenter Proxies"
               desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
