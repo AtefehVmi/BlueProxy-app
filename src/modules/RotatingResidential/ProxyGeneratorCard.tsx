@@ -9,7 +9,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import useFetch from "@/hooks/useFetch";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { toast } from "react-toastify";
 
 const portOptions = [
@@ -67,7 +67,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     ttl_time: 0,
   });
 
-  // fetch countries
   const { data: countries } = useQuery({
     queryKey: QUERY_KEYS.RESIDENTIAL_COUNTRIES,
     queryFn: () => getResidentialCountries(),
@@ -79,14 +78,12 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       value: country.code,
     })) || [];
 
-  // Handle country change and reset dependent states
   const handleCountryChange = (selectedCountryName: string) => {
     setSelectedCountry(selectedCountryName);
     setSelectedState("");
     setSelectedCity("");
   };
 
-  // Filter states by selected country
   const selectedCountryData = countries?.find(
     (country) => country.code === selectedCountry
   );
@@ -96,13 +93,11 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       value: state.name,
     })) || [];
 
-  // Handle state change and reset city selection
   const handleStateChange = (stateName: string) => {
     setSelectedState(stateName);
     setSelectedCity("");
   };
 
-  // Filter cities by selected state
   const selectedStateData = selectedCountryData?.states.find(
     (state) => state.name === selectedState
   );
@@ -112,28 +107,27 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       value: city.name,
     })) || [];
 
-  // Handle city change
   const handleCityChange = (cityName: string) => {
     setSelectedCity(cityName);
   };
 
-  const resetFields = () => {
-    setSelectedCountry("ae");
-    setSelectedState("");
-    setSelectedCity("");
-    setSelectedPort(portOptions[0].value);
-    setSelectedRotation(rotationOptions[0].value);
-    setSelectedFormat(formatOptions[0].value);
-    setQuantity(1);
-  };
+  // const resetFields = () => {
+  //   setSelectedCountry("ae");
+  //   setSelectedState("");
+  //   setSelectedCity("");
+  //   setSelectedPort(portOptions[0].value);
+  //   setSelectedRotation(rotationOptions[0].value);
+  //   setSelectedFormat(formatOptions[0].value);
+  //   setQuantity(1);
+  // };
 
-  const {
-    data: generatorData,
-    loading: isLoading,
-    fetch: refetch,
-  } = useFetch(residentialGenerator, false, {
-    toastOnError: true,
-  });
+  const { loading: isLoading, fetch: refetch } = useFetch(
+    residentialGenerator,
+    false,
+    {
+      toastOnError: true,
+    }
+  );
 
   const handleGenerateProxies = () => {
     const data = {
