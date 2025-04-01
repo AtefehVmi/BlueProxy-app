@@ -3,7 +3,6 @@
 import InputText from "@/components/InputText";
 import EmailIcon from "public/auth/mail-icon.svg";
 import LockIcon from "public/auth/lock-icon.svg";
-import EyeIcon from "public/auth/eye-off.svg";
 import Button from "@/components/Button";
 import { useState } from "react";
 import Link from "next/link";
