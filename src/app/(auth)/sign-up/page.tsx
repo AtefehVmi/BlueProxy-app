@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
 import TextXs from "@/components/Typography/TextXs";
 import TextSm from "@/components/Typography/TextSm";
+import PasswordInput from "@/components/PasswordInput";
 
 const registerSchema = z
   .object({
@@ -57,8 +58,6 @@ const SignUpPage = () => {
         email: data.email,
         password: data.password,
         confirm_password: data.confirm_password,
-        first_name: "Atefeh",
-        last_name: "valiM",
       };
 
       await registerFetch(payload);
@@ -132,8 +131,7 @@ const SignUpPage = () => {
           className="mt-5"
         />
 
-        <InputText
-          type="password"
+        <PasswordInput
           error={!!errors.password?.message}
           description={errors.password?.message}
           allocateSpaceForDescription
@@ -144,14 +142,12 @@ const SignUpPage = () => {
             trigger("password");
           }}
           startAdornment={<LockIcon />}
-          endAdornment={<EyeIcon />}
           label="Password"
           placeholder="Enter your password"
           className="mt-5"
         />
 
-        <InputText
-          type="password"
+        <PasswordInput
           error={!!errors.confirm_password?.message}
           description={errors.confirm_password?.message}
           allocateSpaceForDescription
@@ -162,7 +158,6 @@ const SignUpPage = () => {
             trigger("confirm_password");
           }}
           startAdornment={<LockIcon />}
-          endAdornment={<EyeIcon />}
           label="Confirm Password"
           placeholder="Confirm your password"
           className="mt-5"
