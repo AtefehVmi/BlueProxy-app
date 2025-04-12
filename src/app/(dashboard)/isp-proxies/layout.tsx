@@ -1,7 +1,7 @@
 import RotatingHeading from "@/modules/RotatingResidential/RotatingHeading";
 import React from "react";
 
-const RotatingLayout: React.FC<{ children?: React.ReactNode }> = async ({
+const IspLayout: React.FC<{ children?: React.ReactNode }> = async ({
   children,
 }) => {
   return (
@@ -17,4 +17,4 @@ const RotatingLayout: React.FC<{ children?: React.ReactNode }> = async ({
   );
 };
 
-export default RotatingLayout;
+export default IspLayout;

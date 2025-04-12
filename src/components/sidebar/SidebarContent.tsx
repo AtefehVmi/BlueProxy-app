@@ -21,11 +21,17 @@ const SIDEBAR_ITEMS = [
     icon: RotatingIcon,
     matchSegment: "rotating-residential",
   },
-  { name: "ISP Proxies", href: "/isp-proxies/purchase", icon: IspIcon },
+  {
+    name: "ISP Proxies",
+    href: "/isp-proxies/purchase",
+    icon: IspIcon,
+    matchSegment: "isp-proxies",
+  },
   {
     name: "Datacenter Proxies",
-    href: "/datacenter-proxies",
+    href: "/datacenter-proxies/purchase",
     icon: DatacenterIcon,
+    matchSegment: "datacenter-proxies",
   },
 ];
 
