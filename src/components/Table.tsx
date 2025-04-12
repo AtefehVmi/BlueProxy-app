@@ -26,7 +26,7 @@ const Table = <T extends object>({
   });
 
   return (
-    <div className="mt-5 overflow-auto">
+    <div className="mt-5 overflow-auto scrollbar-hide whitespace-nowrap">
       <table className="w-full text-left">
         <thead className="bg-grey5">
           {table.getHeaderGroups().map((headerGroup) => (

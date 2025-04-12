@@ -1,3 +1,4 @@
+import PurchaseControlPanel from "@/modules/Proxies/PurchaseControlPanel";
 import FeaturesCard from "@/modules/RotatingResidential/FeaturesCard";
 import FeaturesIcon from "public/icons/features.svg";
 import GlobeIcon from "public/icons/globe.svg";
@@ -29,6 +30,8 @@ const ISPProxies = () => {
           desc="Precise location control"
         />
       </div>
+
+      <PurchaseControlPanel type="isp" />
     </div>
   );
 };

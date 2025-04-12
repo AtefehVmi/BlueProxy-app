@@ -36,7 +36,6 @@ const RotatingHeading: React.FC<Props> = ({
     queryFn: () => getProducts(),
   });
 
-  // Memoize tabs array to prevent re-creation on every render
   const tabs = useMemo(
     () => [
       {
@@ -60,7 +59,7 @@ const RotatingHeading: React.FC<Props> = ({
     if (activeTab) {
       setActiveTab(activeTab);
     }
-  }, [pathname, tabs]); // tabs is now stable due to useMemo
+  }, [pathname, tabs]);
 
   return (
     <div className="flex flex-col 1420:flex-row items-start justify-between">

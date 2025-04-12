@@ -12,3 +12,12 @@ body {
   background: var(--background);
   font-family: var(--font-instrumentsans), sans-serif;
 }
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

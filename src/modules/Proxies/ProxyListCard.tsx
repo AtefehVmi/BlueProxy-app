@@ -15,6 +15,7 @@ import { getOrderData } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
+import cn from "@/utils/cn";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
@@ -22,12 +23,14 @@ interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
   type: "isp" | "datacenter" | "residential";
   initialProxies?: string[];
+  className: string;
 }
 
 const ProxyListCard: React.FC<ProxyListCardProps> = ({
   AutoCompleteDisplay = true,
   type,
   initialProxies = [],
+  className,
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
@@ -92,7 +95,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   };
 
   return (
-    <Card className="p-0 max-w-[547px] w-full relative">
+    <Card className={cn("p-0 max-w-[547px] w-full relative", className)}>
       {/* Header */}
       <div className="p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden">
         <div className="flex items-center gap-5">
