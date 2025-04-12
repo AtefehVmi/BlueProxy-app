@@ -23,7 +23,7 @@ interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
   type: "isp" | "datacenter" | "residential";
   initialProxies?: string[];
-  className: string;
+  className?: string;
 }
 
 const ProxyListCard: React.FC<ProxyListCardProps> = ({
