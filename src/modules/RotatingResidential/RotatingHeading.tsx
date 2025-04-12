@@ -16,12 +16,14 @@ type Props = {
   title: string;
   purchaseUrl: string;
   proxiesUrl: string;
+  type: "isp" | "datacenter" | "premium_residential";
 };
 
 const RotatingHeading: React.FC<Props> = ({
   title,
   purchaseUrl,
   proxiesUrl,
+  type,
 }) => {
   const [activeTab, setActiveTab] = useState({
     id: "purchase",
@@ -32,8 +34,11 @@ const RotatingHeading: React.FC<Props> = ({
   const pathname = usePathname();
 
   const { data: packages, isLoading: packagesLoading } = useQuery({
-    queryKey: QUERY_KEYS.PACKAGES,
+    queryKey: [...QUERY_KEYS.PACKAGES, type],
     queryFn: () => getProducts(),
+    select: (data: any) => {
+      return data?.[type] || [];
+    },
   });
 
   const tabs = useMemo(
@@ -69,12 +74,8 @@ const RotatingHeading: React.FC<Props> = ({
           <div className="flex whitespace-nowrap items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1">
             <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
             <TextXs>
-              {packagesLoading ? (
-                <Loader />
-              ) : (
-                packages?.premium_residential?.available_gb
-              )}{" "}
-              GB Remaining
+              {packagesLoading ? <Loader /> : packages?.available_gb ?? 0} GB
+              Remaining
             </TextXs>
           </div>
         </div>
