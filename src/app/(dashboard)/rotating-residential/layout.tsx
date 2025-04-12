@@ -6,7 +6,11 @@ const RotatingLayout: React.FC<{ children?: React.ReactNode }> = async ({
 }) => {
   return (
     <div>
-      <RotatingHeading />
+      <RotatingHeading
+        title="Rotating Residential"
+        purchaseUrl="/rotating-residential/purchase"
+        proxiesUrl="/rotating-residential/proxies"
+      />
       <div className="py-2.5"></div>
       {children}
     </div>

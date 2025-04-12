@@ -1,10 +1,8 @@
-import DashboardHeading from "@/modules/Dashboard/MainHeading";
 import ProxyControlPanel from "@/modules/Proxies/ProxyControlPanel";
 
 const ISPProxies = () => {
   return (
     <div>
-      <DashboardHeading title="ISP Proxies" />
       <ProxyControlPanel type="isp" />
     </div>
   );

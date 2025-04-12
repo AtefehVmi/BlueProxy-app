@@ -3,7 +3,7 @@
 import Heading from "@/components/Heading";
 import TabGroup from "@/components/TabGroup";
 import TextXs from "@/components/Typography/TextXs";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import PurchaseIcon from "public/icons/purchase-icon.svg";
 import ProxiesIcon from "public/icons/leftGB-icon.svg";
 import { usePathname } from "next/navigation";
@@ -12,23 +12,23 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { getProducts } from "@/services/Api";
 import Loader from "@/components/Loader";
 
-const tabs = [
-  {
+type Props = {
+  title: string;
+  purchaseUrl: string;
+  proxiesUrl: string;
+};
+
+const RotatingHeading: React.FC<Props> = ({
+  title,
+  purchaseUrl,
+  proxiesUrl,
+}) => {
+  const [activeTab, setActiveTab] = useState({
     id: "purchase",
     header: "Purchase",
     icon: PurchaseIcon,
-    url: "/rotating-residential/purchase",
-  },
-  {
-    id: "proxies",
-    header: "Proxies",
-    icon: ProxiesIcon,
-    url: "/rotating-residential/proxies",
-  },
-];
-
-const RotatingHeading = () => {
-  const [activeTab, setActiveTab] = useState(tabs[0]);
+    url: purchaseUrl,
+  });
   const pathname = usePathname();
 
   const { data: packages, isLoading: packagesLoading } = useQuery({
@@ -36,18 +36,37 @@ const RotatingHeading = () => {
     queryFn: () => getProducts(),
   });
 
+  // Memoize tabs array to prevent re-creation on every render
+  const tabs = useMemo(
+    () => [
+      {
+        id: "purchase",
+        header: "Purchase",
+        icon: PurchaseIcon,
+        url: purchaseUrl,
+      },
+      {
+        id: "proxies",
+        header: "Proxies",
+        icon: ProxiesIcon,
+        url: proxiesUrl,
+      },
+    ],
+    [purchaseUrl, proxiesUrl] // dependencies of useMemo
+  );
+
   useEffect(() => {
     const activeTab = tabs.find((tab) => pathname.includes(tab.url));
     if (activeTab) {
       setActiveTab(activeTab);
     }
-  }, [pathname]);
+  }, [pathname, tabs]); // tabs is now stable due to useMemo
 
   return (
     <div className="flex flex-col 1420:flex-row items-start justify-between">
       <div className="mb-5 1420:mb-0">
         <div className="flex gap-2 items-center">
-          <h1 className="whitespace-nowrap">Residential Proxies</h1>
+          <h1 className="whitespace-nowrap">{title}</h1>
           <div className="flex whitespace-nowrap items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1">
             <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
             <TextXs>
@@ -71,4 +90,5 @@ const RotatingHeading = () => {
     </div>
   );
 };
+
 export default RotatingHeading;
