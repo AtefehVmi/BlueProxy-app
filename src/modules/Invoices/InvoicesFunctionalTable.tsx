@@ -6,7 +6,11 @@ import InvoicesTable from "./InvoicesTable";
 const InvoicesFunctionalTable = () => {
   return (
     <div>
-      <DashboardHeading title="Invoices" showLastLogin />
+      <DashboardHeading
+        className="hidden lg:block"
+        title="Invoices"
+        showLastLogin
+      />
       <InvoicesTable className="mt-16" />
     </div>
   );

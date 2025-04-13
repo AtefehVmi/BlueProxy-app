@@ -22,7 +22,7 @@ const ProxyControlPanel = ({ type }: { type: "isp" | "datacenter" }) => {
 
   return (
     <div>
-      <div className="flex mt-6 gap-6">
+      <div className="flex flex-col lg:flex-row mt-6 gap-6">
         <PurchaseCard
           min={isIspRoute ? 1 : 5}
           createProxyOrder={isIspRoute ? createIspOrder : createDatacenterOrder}

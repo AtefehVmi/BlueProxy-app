@@ -95,7 +95,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   };
 
   return (
-    <Card className={cn("p-0 max-w-[547px] w-full relative", className)}>
+    <Card className={cn("p-0 lg:max-w-[547px] w-full relative", className)}>
       {/* Header */}
       <div className="p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden">
         <div className="flex items-center gap-5">

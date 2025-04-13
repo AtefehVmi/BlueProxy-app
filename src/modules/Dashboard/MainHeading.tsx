@@ -5,6 +5,7 @@ import Loader from "@/components/Loader";
 import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getProducts, getUser } from "@/services/Api";
+import cn from "@/utils/cn";
 import { formatLastLoginDate } from "@/utils/formatDate";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
@@ -14,12 +15,14 @@ interface DashboardHeadingProps {
   showRemainGb?: boolean;
   showLastLogin?: boolean;
   type?: "isp" | "datacenter";
+  className?: string;
 }
 
 const DashboardHeading: React.FC<DashboardHeadingProps> = ({
   title,
   showRemainGb,
   showLastLogin,
+  className,
 }) => {
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
@@ -40,7 +43,12 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
   );
 
   return (
-    <div className="flex flex-col 1420:flex-row items-start justify-between">
+    <div
+      className={cn(
+        "flex flex-col 1420:flex-row items-start justify-between",
+        className
+      )}
+    >
       <div className="mb-5 1420:mb-0">
         <div className="flex flex-wrap gap-2 items-center whitespace-nowrap">
           {!title ? (

@@ -126,7 +126,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
   };
 
   return (
-    <Card className={cn("p-0 w-fit", className)}>
+    <Card className={cn("p-0 w-full md:w-fit", className)}>
       <div className="p-3">
         <TextXs>Purchase</TextXs>
         <TextSm className="text-textLightGrey pb-3 border-b border-dashed border-grey7">

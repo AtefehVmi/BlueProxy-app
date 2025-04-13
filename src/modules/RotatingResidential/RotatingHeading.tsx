@@ -11,9 +11,11 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getProducts } from "@/services/Api";
 import Loader from "@/components/Loader";
+import cn from "@/utils/cn";
 
 type Props = {
   title: string;
+  className?: string;
   purchaseUrl: string;
   proxiesUrl: string;
   type: "isp" | "datacenter" | "premium_residential";
@@ -24,6 +26,7 @@ const RotatingHeading: React.FC<Props> = ({
   purchaseUrl,
   proxiesUrl,
   type,
+  className,
 }) => {
   const [activeTab, setActiveTab] = useState({
     id: "purchase",
@@ -67,7 +70,12 @@ const RotatingHeading: React.FC<Props> = ({
   }, [pathname, tabs]);
 
   return (
-    <div className="flex flex-col 1420:flex-row items-start justify-between">
+    <div
+      className={cn(
+        "flex flex-col 1420:flex-row items-start justify-between",
+        className
+      )}
+    >
       <div className="mb-5 1420:mb-0">
         <div className="flex gap-2 items-center">
           <h1 className="whitespace-nowrap">{title}</h1>

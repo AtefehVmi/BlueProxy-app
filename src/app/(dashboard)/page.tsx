@@ -11,7 +11,11 @@ import { ROUTES } from "@/constants/routes";
 const Dashboard = () => {
   return (
     <div>
-      <DashboardHeading showLastLogin showRemainGb />
+      <DashboardHeading
+        className="hidden lg:block"
+        showLastLogin
+        showRemainGb
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-9 mt-60 gap-4 1420:gap-12">
         <div className="flex flex-col col-span-5">

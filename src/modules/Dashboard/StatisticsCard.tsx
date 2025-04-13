@@ -31,7 +31,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
-    <Card className={cn(className, "1900:w-full p-3")}>
+    <Card className={cn(className, "w-full md:w-fit p-3")}>
       <div className="flex grow items-center gap-2">
         {Icon && <Icon className="text-textLightGrey" />}
         <TextXs className="text-textLightGrey whitespace-nowrap">
