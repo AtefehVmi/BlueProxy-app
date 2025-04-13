@@ -7,7 +7,7 @@ const InvoicesFunctionalTable = () => {
   return (
     <div>
       <DashboardHeading
-        className="hidden lg:block"
+        className="hidden lg:flex"
         title="Invoices"
         showLastLogin
       />
