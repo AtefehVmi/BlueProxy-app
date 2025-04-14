@@ -55,7 +55,7 @@ const PlanCalculateCard: React.FC<Props> = ({
         </TextXs>
       </div>
 
-      <form>
+      <div>
         <div className="mt-5 grid grid-cols-2 1900:grid-cols-4 gap-2">
           <PlanCard
             day={1}
@@ -120,7 +120,7 @@ const PlanCalculateCard: React.FC<Props> = ({
         <div className="flex justify-end">
           <Button className="mt-5 px-8 py-2">{"Calculate"}</Button>
         </div>
-      </form>
+      </div>
     </Card>
   );
 };
