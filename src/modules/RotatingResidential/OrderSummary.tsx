@@ -20,7 +20,7 @@ interface OrderSummaryProps {
   duration?: number | null;
   discount?: number;
   pricePerPlan?: number;
-  planOnSubmit: (
+  planOnSubmit?: (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => void;
 }
