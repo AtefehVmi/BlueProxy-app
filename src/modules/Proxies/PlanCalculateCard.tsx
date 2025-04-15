@@ -50,9 +50,7 @@ const PlanCalculateCard: React.FC<Props> = ({
     <Card className={cn(className)}>
       <div className="flex items-center justify-between">
         <TextSm>Custom plan calculator</TextSm>
-        <TextXs className="text-grey3">
-          Get instant pricing for any trafffic volume{" "}
-        </TextXs>
+        <TextXs className="text-grey3">Select your desired plan.</TextXs>
       </div>
 
       <div>
