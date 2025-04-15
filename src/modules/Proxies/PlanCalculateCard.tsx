@@ -7,7 +7,6 @@ import cn from "@/utils/cn";
 import PlanCard from "./PlanCard";
 import Autocomplete from "@/components/Autocomplete";
 import InputText from "@/components/InputText";
-import Button from "@/components/Button";
 
 type LocationOption = {
   label: string;
@@ -86,10 +85,6 @@ const PlanCalculateCard: React.FC<Props> = ({
             value={quantity}
             type="number"
           />
-        </div>
-
-        <div className="flex justify-end">
-          <Button className="mt-5 px-8 py-2">Calculate</Button>
         </div>
       </div>
     </Card>

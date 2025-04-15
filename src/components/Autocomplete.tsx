@@ -72,6 +72,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
 
   const [query, setQuery] = useState("");
   const [focus, setFocus] = useState(false);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   const handleFocusChange = (event: React.FocusEvent<HTMLInputElement>) => {
     setFocus(true);
@@ -135,6 +136,9 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             "relative flex justify-center items-center",
             focus && ""
           )}
+          onMouseDown={() => {
+            inputRef.current?.focus();
+          }}
         >
           {startAdornment && (
             <span
@@ -149,6 +153,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           )}
 
           <ComboboxInput
+            ref={inputRef}
             readOnly={!searchable}
             autoComplete="off"
             aria-label="Assignee"
