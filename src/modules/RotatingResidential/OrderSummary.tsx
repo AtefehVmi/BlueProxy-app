@@ -17,9 +17,8 @@ interface OrderSummaryProps {
   selectedPackage?: PackageData | null;
   className?: string;
   totalPrice?: number;
-  duration?: number | null;
   discount?: number;
-  pricePerPlan?: number;
+  pricing: any;
   planOnSubmit?: (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => void;
@@ -30,8 +29,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   selectedPackage,
   totalPrice,
   discount,
-  pricePerPlan,
-  duration,
+  pricing,
   planOnSubmit,
 }) => {
   const { fetch: OrderFetch } = useFetch(createPremiumResiOrder, false, {
@@ -144,14 +142,14 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">Plan</TextSm>
-                <TextSm className="font-medium">{duration}</TextSm>
+                <TextSm className="font-medium">{pricing.plan}</TextSm>
               </div>
 
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">
                   Price Per Plan
                 </TextSm>
-                <TextSm className="font-medium">${pricePerPlan ?? 0}</TextSm>
+                <TextSm className="font-medium">${pricing.price ?? 0}</TextSm>
               </div>
 
               <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 border-dashed">

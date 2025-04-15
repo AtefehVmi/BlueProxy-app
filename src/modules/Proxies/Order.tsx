@@ -17,6 +17,8 @@ const Order = ({ type }: { type: "isp" | "datacenter" }) => {
     queryKey: isIspRoute ? QUERY_KEYS.ISP_PROXY : QUERY_KEYS.DATACENTER_PROXY,
     queryFn: isIspRoute ? getIspPricing : getDatacenterPricing,
   });
+
+  console.log(pricing);
   return (
     <ProxyControl
       createProxyOrder={isIspRoute ? createIspOrder : createDatacenterOrder}

@@ -8,9 +8,9 @@ import React from "react";
 
 type Props = {
   isChecked: boolean;
-  day: number;
+  day: string;
   price: number;
-  setSelectedDay: (day: number) => void;
+  setSelectedDay: (day: string) => void;
 };
 
 const PlanCard: React.FC<Props> = ({
@@ -23,9 +23,7 @@ const PlanCard: React.FC<Props> = ({
     <Card className="p-2.5 flex items-center justify-between">
       <div className="flex items-center">
         <CubeIcon />
-        <TextXs className="text-textLightGrey ml-2">
-          {day} {day > 1 ? "Days" : "Day"}
-        </TextXs>
+        <TextXs className="text-textLightGrey ml-2">{day}</TextXs>
         <LinesImage className="ml-3" />
         <TextXs className="ml-3">${price}</TextXs>
       </div>

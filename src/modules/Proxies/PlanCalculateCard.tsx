@@ -14,37 +14,29 @@ type LocationOption = {
   value: number;
 };
 
-type DurationOption = {
-  label: string;
-  value: number;
-};
 type Props = {
   className?: string;
   setPrice: (price: number) => void;
-  setSelectedDuration: (duration: number | null) => void;
-  selectedDuration: number | null;
-  selectedDay: number | null;
-  setSelectedDay: (day: number | null) => void;
+  selectedPlanID: number | null;
+  setSelectedPlanID: (id: number | null) => void;
   setLocationID: (location: number | null) => void;
   locationID: number | null;
   quantity: number;
   setQuantity: (q: number) => void;
   locationOptions: LocationOption[];
-  durationOptions: DurationOption[];
+  pricing: any;
 };
 
 const PlanCalculateCard: React.FC<Props> = ({
   className,
-  selectedDuration,
-  setSelectedDuration,
-  selectedDay,
-  setSelectedDay,
+  selectedPlanID,
+  setSelectedPlanID,
   setLocationID,
   locationID,
   quantity,
   setQuantity,
   locationOptions,
-  durationOptions,
+  pricing,
 }) => {
   return (
     <Card className={cn(className)}>
@@ -57,30 +49,17 @@ const PlanCalculateCard: React.FC<Props> = ({
 
       <div>
         <div className="mt-5 grid grid-cols-2 1900:grid-cols-4 gap-2">
-          <PlanCard
-            day={1}
-            price={320}
-            isChecked={selectedDay === 1}
-            setSelectedDay={setSelectedDay}
-          />
-          <PlanCard
-            day={30}
-            price={320}
-            isChecked={selectedDay === 30}
-            setSelectedDay={setSelectedDay}
-          />
-          <PlanCard
-            day={60}
-            price={320}
-            isChecked={selectedDay === 60}
-            setSelectedDay={setSelectedDay}
-          />
-          <PlanCard
-            day={90}
-            price={320}
-            isChecked={selectedDay === 90}
-            setSelectedDay={setSelectedDay}
-          />
+          {pricing?.map(
+            (plan: { plan: string; price: number; plan_id: number }) => (
+              <PlanCard
+                key={plan.plan_id}
+                setSelectedDay={() => setSelectedPlanID(plan.plan_id)}
+                isChecked={selectedPlanID === plan.plan_id}
+                day={plan.plan}
+                price={plan.price}
+              />
+            )
+          )}
         </div>
 
         <div className="mt-5 grid grid-cols-3 gap-4">
@@ -96,16 +75,6 @@ const PlanCalculateCard: React.FC<Props> = ({
             className="mt-4"
           />
 
-          <Autocomplete
-            nextToStartAdronment={true}
-            onChange={({ value }) => setSelectedDuration(value)}
-            options={durationOptions}
-            label="Choose Duration"
-            startAdornment="Duration"
-            value={selectedDuration}
-            className="mt-3"
-          />
-
           <InputText
             onChange={(e) => setQuantity(Number(e.target.value))}
             startAdornmentSecondary
@@ -118,7 +87,7 @@ const PlanCalculateCard: React.FC<Props> = ({
         </div>
 
         <div className="flex justify-end">
-          <Button className="mt-5 px-8 py-2">{"Calculate"}</Button>
+          <Button className="mt-5 px-8 py-2">Calculate</Button>
         </div>
       </div>
     </Card>
