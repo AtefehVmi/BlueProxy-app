@@ -84,14 +84,14 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
           selectedPlanID={selectedPlanID}
           setSelectedPlanID={setSelectedPlanID}
           setPrice={setPrice}
-          className="col-span-8 h-fit"
+          className="col-span-1 lg:col-span-8 h-fit"
         />
 
         <OrderSummary
           pricing={selectedPlan}
           planOnSubmit={onSubmit}
           totalPrice={price}
-          className="col-span-4"
+          className="col-span-1 lg:col-span-4 w-full"
         />
       </div>
     </div>

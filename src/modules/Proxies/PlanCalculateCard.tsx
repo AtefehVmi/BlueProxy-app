@@ -47,7 +47,7 @@ const PlanCalculateCard: React.FC<Props> = ({
       </div>
 
       <div>
-        <div className="mt-5 grid grid-cols-2 1900:grid-cols-4 gap-2">
+        <div className="mt-5 grid grid-cols-1 xl:grid-cols-2 1900:grid-cols-4 gap-2">
           {pricing?.map(
             (plan: { plan: string; price: number; plan_id: number }) => (
               <PlanCard
@@ -61,7 +61,7 @@ const PlanCalculateCard: React.FC<Props> = ({
           )}
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-4">
+        <div className="mt-5 grid grid-cols-1 xl:grid-cols-3 gap-4">
           <Autocomplete
             onChange={({ value }) => {
               setLocationID(value);
@@ -71,7 +71,6 @@ const PlanCalculateCard: React.FC<Props> = ({
             nextToStartAdronment={true}
             startAdornment="Country"
             value={locationID}
-            className="mt-4"
             searchable={true}
           />
 
@@ -79,7 +78,7 @@ const PlanCalculateCard: React.FC<Props> = ({
             onChange={(e) => setQuantity(Number(e.target.value))}
             startAdornmentSecondary
             label="Select Quantity"
-            className="mt-4 w-full"
+            className="w-full"
             startAdornment="Quantity"
             nextToStartAdronment={true}
             value={quantity}
