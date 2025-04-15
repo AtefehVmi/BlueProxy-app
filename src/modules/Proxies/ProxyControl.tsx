@@ -20,11 +20,10 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
     toastOnError: true,
   });
   const [price, setPrice] = useState<number>(0);
-  const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [selectedPlanID, setSelectedPlanID] = useState<number | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
   const [locationID, setLocationID] = useState<number | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
-  const [packagePrice, setPackagePrice] = useState<number>(0);
 
   const { data: locations } = useQuery({
     queryKey: QUERY_KEYS.LOCATIONS,
@@ -37,51 +36,31 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
       value: location.iproyal_id,
     })) || [];
 
-  const durationOptions =
-    pricing?.map((plan: any) => ({ label: plan.plan, value: plan.plan })) || [];
-
-  const [submitData, setSubmitData] = useState<any>({
-    click: false,
-    plan_name: "",
-    location_id: locations?.[0]?.iproyal_id ?? null,
-  });
-
   useEffect(() => {
-    if (selectedDuration !== null) {
-      const selectedPricing = pricing?.find(
-        (plan: any) => plan.plan === selectedDuration
-      );
-      if (selectedPricing) {
-        setPackagePrice(Number(selectedPricing.price));
-        setSubmitData((prevData: any) => ({
-          ...prevData,
-          plan_name: selectedPricing.plan,
-        }));
-      }
+    const plan = pricing?.find((plan: any) => plan.plan_id === selectedPlanID);
+    if (plan) {
+      setSelectedPlan(plan);
     }
-  }, [selectedDuration, pricing]);
+  }, [selectedPlanID, pricing]);
 
   useEffect(() => {
-    setSubmitData((prevData: any) => ({
-      ...prevData,
-      qty: quantity,
-    }));
-    setPrice(quantity * packagePrice);
-  }, [quantity, packagePrice, setPrice]);
+    if (selectedPlan) {
+      setPrice(quantity * Number(selectedPlan.price));
+    }
+  }, [quantity, selectedPlan]);
 
   const onSubmit = async () => {
-    if (!locationID) {
-      toast.error("Please select a location.");
+    if (!locationID || !selectedPlan) {
+      toast.error("Please select both a location and a plan.");
       return;
     }
+
     const data = {
-      ...submitData,
-      click: true,
+      plan_name: selectedPlan.plan,
       location_id: locationID,
       qty: quantity,
+      click: true,
     };
-
-    setSubmitData(data);
 
     try {
       await createOrderFetch(data);
@@ -96,25 +75,23 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
     <div>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10">
         <PlanCalculateCard
-          durationOptions={durationOptions}
+          pricing={pricing}
           locationOptions={locationOptions}
           quantity={quantity}
           setQuantity={setQuantity}
           locationID={locationID}
           setLocationID={setLocationID}
-          selectedDay={selectedDay}
-          setSelectedDay={setSelectedDay}
-          selectedDuration={selectedDuration}
-          setSelectedDuration={setSelectedDuration}
+          selectedPlanID={selectedPlanID}
+          setSelectedPlanID={setSelectedPlanID}
           setPrice={setPrice}
-          className="col-span-8"
+          className="col-span-1 lg:col-span-8 h-fit"
         />
 
         <OrderSummary
+          pricing={selectedPlan}
           planOnSubmit={onSubmit}
-          duration={selectedDuration}
           totalPrice={price}
-          className="col-span-4"
+          className="col-span-1 lg:col-span-4 w-full"
         />
       </div>
     </div>

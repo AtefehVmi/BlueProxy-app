@@ -17,9 +17,8 @@ interface OrderSummaryProps {
   selectedPackage?: PackageData | null;
   className?: string;
   totalPrice?: number;
-  duration?: number | null;
   discount?: number;
-  pricePerPlan?: number;
+  pricing?: any;
   planOnSubmit?: (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => void;
@@ -30,8 +29,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   selectedPackage,
   totalPrice,
   discount,
-  pricePerPlan,
-  duration,
+  pricing,
   planOnSubmit,
 }) => {
   const { fetch: OrderFetch } = useFetch(createPremiumResiOrder, false, {
@@ -66,7 +64,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     : 0;
 
   return (
-    <Card className={cn("rounded-10 pt-4 pb-7 max-w-fit", className)}>
+    <Card className={cn("rounded-10 pt-4 pb-7", className)}>
       <h4 className="text-lg leading-5 font-medium">Order Summary</h4>
       <div className="mt-5 flex gap-3 items-center">
         <InputText
@@ -82,7 +80,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         <Image
           src={BGImage}
           alt=""
-          className="absolute -z-10 top-0 left-0 min-h-[274px]"
+          className="absolute -z-10 top-0 left-0 h-[274px] min-w-full"
         />
         <div className="z-20 px-6 py-4 min-h-[250px]">
           {selectedPackage ? (
@@ -144,14 +142,14 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">Plan</TextSm>
-                <TextSm className="font-medium">{duration}</TextSm>
+                <TextSm className="font-medium">{pricing.plan}</TextSm>
               </div>
 
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">
                   Price Per Plan
                 </TextSm>
-                <TextSm className="font-medium">${pricePerPlan ?? 0}</TextSm>
+                <TextSm className="font-medium">${pricing.price ?? 0}</TextSm>
               </div>
 
               <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 border-dashed">

@@ -54,7 +54,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
 
       <div className="mt-2.5">
         <TextSm className="text-textLightGrey">Use Cases</TextSm>
-        <div className="flex justify-between items-baseline">
+        <div className="flex flex-col md:flex-row md:justify-between items-baseline">
           <div className="mt-2 flex flex-wrap gap-2">
             {usecases.map((item) => (
               <TextXs key={item} className={cn("rounded-lg p-3 bg-grey2")}>
@@ -63,7 +63,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1 lg:gap-3.5">
+          <div className="mt-6 md:mt-0 flex items-center gap-1 lg:gap-3.5 w-full md:w-fit justify-end">
             <Link href={href}>
               <Button variant="primaryBig" className="whitespace-nowrap">
                 View Pricing

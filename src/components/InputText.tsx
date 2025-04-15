@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Ref, useState, useEffect, useRef } from "react";
+import React, { Ref, useState, useRef } from "react";
 import { Field, Input, Description, Label } from "@headlessui/react";
 import cn from "@/utils/cn";
 import Lines from "public/icons/lines-inputs.svg";
@@ -52,9 +52,6 @@ const InputText = (props: InputTextProps) => {
   const [focus, setFocus] = useState(false);
   const startAdornmentRef = useRef<HTMLSpanElement | null>(null);
   const startAdornmentSecondaryRef = useRef<HTMLSpanElement | null>(null);
-  const [startAdornmentWidth, setStartAdornmentWidth] = useState(0);
-  const [startAdornmentSecondaryWidth, setStartAdornmentSecondaryWidth] =
-    useState(0);
 
   const handleFocusChange = (event: React.FocusEvent<HTMLInputElement>) => {
     setFocus(true);
@@ -65,18 +62,6 @@ const InputText = (props: InputTextProps) => {
     setFocus(false);
     onBlur?.(event);
   };
-
-  // Calculate widths of adornments when they are rendered
-  useEffect(() => {
-    if (startAdornmentRef.current) {
-      setStartAdornmentWidth(startAdornmentRef.current.offsetWidth);
-    }
-    if (startAdornmentSecondaryRef.current) {
-      setStartAdornmentSecondaryWidth(
-        startAdornmentSecondaryRef.current.offsetWidth
-      );
-    }
-  }, [startAdornment, startAdornmentSecondary]);
 
   const classes = {
     root: cn(
@@ -123,10 +108,6 @@ const InputText = (props: InputTextProps) => {
   };
 
   // Dynamically calculate the left position of nextToStartAdornment
-  const paddingAdjustment = 20;
-
-  const nextToStartAdornmentLeft =
-    startAdornmentWidth + startAdornmentSecondaryWidth + paddingAdjustment;
 
   return (
     <Field className={classes.root}>
@@ -148,8 +129,12 @@ const InputText = (props: InputTextProps) => {
         </div>
       )}
       <div className={classes.inputWrapper}>
-        <span ref={startAdornmentRef} className={classes.startAdornment}>
+        <span
+          ref={startAdornmentRef}
+          className={cn(classes.startAdornment, "flex items-center gap-3")}
+        >
           {startAdornment && startAdornment}
+          {nextToStartAdronment && <Lines className="h-4 w-auto" />}
         </span>
         <span
           ref={startAdornmentSecondaryRef}
@@ -157,14 +142,7 @@ const InputText = (props: InputTextProps) => {
         >
           {startAdornmentSecondary && startAdornmentSecondary}
         </span>
-        {nextToStartAdronment && (
-          <div
-            className="absolute"
-            style={{ left: `${nextToStartAdornmentLeft}px` }}
-          >
-            <Lines className="h-4 w-auto" />
-          </div>
-        )}
+
         {searchBar ? (
           <Input
             className={classes.searchInput}
