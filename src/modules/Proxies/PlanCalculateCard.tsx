@@ -73,6 +73,7 @@ const PlanCalculateCard: React.FC<Props> = ({
             startAdornment="Country"
             value={locationID}
             className="mt-4"
+            searchable={true}
           />
 
           <InputText

@@ -20,22 +20,23 @@ const PlanCard: React.FC<Props> = ({
   setSelectedDay,
 }) => {
   return (
-    <Card className="p-2.5 flex items-center justify-between">
-      <div className="flex items-center">
-        <CubeIcon />
-        <TextXs className="text-textLightGrey ml-2">{day}</TextXs>
-        <LinesImage className="ml-3" />
-        <TextXs className="ml-3">${price}</TextXs>
-      </div>
+    <button onClick={() => setSelectedDay(day)}>
+      <Card className="p-2.5 flex items-center justify-between">
+        <div className="flex items-center">
+          <CubeIcon />
+          <TextXs className="text-textLightGrey ml-2">{day}</TextXs>
+          <LinesImage className="ml-3" />
+          <TextXs className="ml-3">${price}</TextXs>
+        </div>
 
-      <Button
-        className="px-2.5 py-2"
-        variant={isChecked ? "primaryBig" : "secondary"}
-        onClick={() => setSelectedDay(day)}
-      >
-        <CheckIcon />
-      </Button>
-    </Card>
+        <Button
+          className="px-2.5 py-2"
+          variant={isChecked ? "primaryBig" : "secondary"}
+        >
+          <CheckIcon />
+        </Button>
+      </Card>
+    </button>
   );
 };
 
