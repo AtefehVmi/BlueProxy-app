@@ -84,6 +84,7 @@ const PlanCalculateCard: React.FC<Props> = ({
             startAdornment="Quantity"
             nextToStartAdronment={true}
             value={quantity}
+            type="number"
           />
         </div>
 

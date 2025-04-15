@@ -54,7 +54,6 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     loading,
     startAdornment: startAdornmentProp,
     nextToStartAdronment = false,
-    nextToStartAdronmentLeft,
     endAdornment: endAdornmentProp,
     // variant,
     // colorVariant,
@@ -138,19 +137,15 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           )}
         >
           {startAdornment && (
-            <span className="absolute left-3 text-textLightGrey text-sm font-medium">
-              {startAdornment}
-            </span>
-          )}
-          {nextToStartAdronment && (
-            <div
-              className="absolute"
-              style={{
-                left: nextToStartAdronmentLeft || "85px", // Apply dynamic left value
-              }}
+            <span
+              className={cn(
+                "absolute left-3 text-textLightGrey text-sm font-medium",
+                "flex items-center gap-3"
+              )}
             >
-              <Lines className="h-4 w-auto" />
-            </div>
+              {startAdornment}
+              {nextToStartAdronment && <Lines className="h-4 w-auto" />}
+            </span>
           )}
 
           <ComboboxInput
