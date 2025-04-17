@@ -4,10 +4,12 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
+import { QUERY_KEYS } from "@/constants/keys";
 import { PackageData } from "@/constants/types";
 import useFetch from "@/hooks/useFetch";
 import { createPremiumResiOrder } from "@/services/Api";
 import cn from "@/utils/cn";
+import { useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import BGImage from "public/order-summary-bg.png";
 import React, { useState } from "react";
@@ -37,6 +39,8 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   });
   const [coupon, setCoupon] = useState("");
 
+  const queryClient = useQueryClient();
+
   const onSubmit = async () => {
     if (!selectedPackage) {
       toast.error("No package selected.");
@@ -50,11 +54,12 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       };
 
       const res = await OrderFetch(payload);
-      console.log(res);
-      toast.success("Order created successfully!");
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.INVOICES,
+      });
+      toast.success("Order completed successfully!");
     } catch (error) {
       console.log("Order creation failed:", error);
-      toast.error("Order creation failed.");
     }
   };
 

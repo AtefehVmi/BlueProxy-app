@@ -81,7 +81,7 @@ const InputText = (props: InputTextProps) => {
       searchBar
         ? "border-none border-0 shadow-none bg-transparent p-0"
         : paddingY,
-      "rounded-md border border-solid border-borderGrey",
+      "rounded border border-solid border-borderGrey",
       focus
         ? "border-lightBlue shadow-input-focus"
         : "border-borderGrey shadow-input-normal"

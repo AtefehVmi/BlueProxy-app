@@ -158,7 +158,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             autoComplete="off"
             aria-label="Assignee"
             className={cn(
-              "w-full rounded-[4px] font-medium text-sm focus:outline-none px-2 py-2",
+              "w-full rounded font-semibold text-xs focus:outline-none px-2 py-[7.15px]",
               !borderLess &&
                 "border border-solid border-borderColor dark:border-dark-500",
               borderLess && "border-none focus:ring-0",

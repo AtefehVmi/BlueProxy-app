@@ -5,7 +5,7 @@ const IspLayout: React.FC<{ children?: React.ReactNode }> = async ({
   children,
 }) => {
   return (
-    <div>
+    <div className="h-full flex flex-col">
       <RotatingHeading
         className="hidden lg:flex"
         type="isp"

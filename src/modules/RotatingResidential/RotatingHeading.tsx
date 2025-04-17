@@ -79,13 +79,15 @@ const RotatingHeading: React.FC<Props> = ({
       <div className="mb-5 1420:mb-0">
         <div className="flex gap-2 items-center">
           <h1 className="whitespace-nowrap">{title}</h1>
-          <div className="flex whitespace-nowrap items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1">
-            <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
-            <TextXs>
-              {packagesLoading ? <Loader /> : packages?.available_gb ?? 0} GB
-              Remaining
-            </TextXs>
-          </div>
+          {type === "premium_residential" && (
+            <div className="flex whitespace-nowrap items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1">
+              <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
+              <TextXs>
+                {packagesLoading ? <Loader /> : packages?.available_gb ?? 0} GB
+                Remaining
+              </TextXs>
+            </div>
+          )}
         </div>
         <TabGroup
           className="mt-5"

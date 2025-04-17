@@ -2,7 +2,7 @@
 
 import { QUERY_KEYS } from "@/constants/keys";
 import PlanCalculateCard from "./PlanCalculateCard";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getCountries } from "@/services/Api";
 import OrderSummary from "../RotatingResidential/OrderSummary";
 import React, { useEffect, useState } from "react";
@@ -29,6 +29,8 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
     queryKey: QUERY_KEYS.LOCATIONS,
     queryFn: () => getCountries(),
   });
+
+  const queryClient = useQueryClient();
 
   const locationOptions =
     locations?.map((location) => ({
@@ -64,15 +66,17 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
 
     try {
       await createOrderFetch(data);
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.INVOICES,
+      });
       toast.success("Order created successfully!");
     } catch (error) {
       console.error("Order creation failed:", error);
-      toast.error("Order creation failed.");
     }
   };
 
   return (
-    <div>
+    <div className="h-full">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10">
         <PlanCalculateCard
           pricing={pricing}
