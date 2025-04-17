@@ -31,11 +31,7 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
   });
 
   useEffect(() => {
-    console.log(pricing);
-
     if (Array.isArray(pricing)) {
-      console.log("Hey");
-
       setSelectedPlan(pricing[0]);
       setSelectedPlanID(pricing[0].plan_id);
     }

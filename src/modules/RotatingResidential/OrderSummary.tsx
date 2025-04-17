@@ -80,6 +80,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           placeholder="Discount code"
           value={coupon}
           onChange={(e) => setCoupon(e.target.value)}
+          paddingY="py-2"
         />
         <Button variant="secondary" className="whitespace-nowrap">
           Apply Code

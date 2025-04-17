@@ -82,6 +82,7 @@ const PlanCalculateCard: React.FC<Props> = ({
             startAdornment="Quantity"
             nextToStartAdronment={true}
             value={quantity}
+            paddingY="py-[5.2px]"
             type="number"
           />
         </div>

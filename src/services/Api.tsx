@@ -84,7 +84,7 @@ export async function login(payload: {
   return await instance.post("auth/login", payload);
 }
 
-export async function googleLogin() {
+export async function googleLogin(): Promise<any> {
   return await instance.get("auth/google");
 }
 

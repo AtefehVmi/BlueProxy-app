@@ -44,7 +44,7 @@ const InputText = (props: InputTextProps) => {
     onFocus,
     onBlur,
     startAdornmentClassName,
-    paddingY = "py-4", // Default to py-4
+    paddingY = "py-2", // Default to py-4
     searchBar = false,
     ...rest
   } = props;
@@ -65,7 +65,7 @@ const InputText = (props: InputTextProps) => {
 
   const classes = {
     root: cn(
-      "flex flex-col gap-2",
+      "w-full flex flex-col gap-2",
       fullWidth && "w-full",
       focus ? "text-black" : "text-grey",
       className
@@ -87,19 +87,17 @@ const InputText = (props: InputTextProps) => {
         : "border-borderGrey shadow-input-normal"
     ),
     input: cn(
-      "px-2.5 w-full h-full absolute font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-black",
-      startAdornment && "pl-10",
-      startAdornmentSecondary && "pl-24",
+      "px-2.5 w-full h-full font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-black",
       startAdornmentClassName,
       endAdornment && "pr-3"
     ),
     searchInput: cn(
-      "w-full h-full pl-10 pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-black",
+      "w-full h-full pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-black",
       disabled && "cursor-not-allowed opacity-50",
       "border-none shadow-none"
     ),
     startAdornment: cn(
-      "text-sm font-medium text-textLightGrey",
+      "pl-3 text-sm font-medium text-textLightGrey",
       startAdornmentClassName
     ),
     startAdornmentSecondary: "text-sm font-medium text-textLightGrey",
@@ -128,19 +126,27 @@ const InputText = (props: InputTextProps) => {
         </div>
       )}
       <div className={classes.inputWrapper}>
-        <span
-          ref={startAdornmentRef}
-          className={cn(classes.startAdornment, "flex items-center gap-3")}
-        >
-          {startAdornment && startAdornment}
-        </span>
-        <span
-          ref={startAdornmentSecondaryRef}
-          className={classes.startAdornmentSecondary}
-        >
-          {startAdornmentSecondary && startAdornmentSecondary}
-        </span>
-        {nextToStartAdronment && <Lines className="h-4 w-auto" />}
+        {startAdornment && (
+          <span
+            ref={startAdornmentRef}
+            className={cn(classes.startAdornment, "flex items-center gap-3")}
+          >
+            {startAdornment}
+          </span>
+        )}
+        {startAdornmentSecondary && (
+          <span
+            ref={startAdornmentSecondaryRef}
+            className={classes.startAdornmentSecondary}
+          >
+            {startAdornmentSecondary}
+          </span>
+        )}
+        {nextToStartAdronment && (
+          <div>
+            <Lines className="h-4 min-w-2" />
+          </div>
+        )}
 
         {searchBar ? (
           <Input

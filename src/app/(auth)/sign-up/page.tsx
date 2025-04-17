@@ -70,14 +70,13 @@ const SignUpPage = () => {
     }
   };
 
-  const onGoogleLogin = async () => {
+  const onGoogleLogin = async (e: React.SyntheticEvent) => {
+    e.preventDefault();
     try {
-      const res = await googleLogin();
-      toast.success("you're being redirected...");
-
-      setTimeout(() => {
-        return router.push(res.data.url);
-      }, 1500);
+      await googleLogin().then((resp) => {
+        toast.success("you're being redirected...");
+        router.push(resp.url);
+      });
     } catch (error) {
       console.log("failed", error);
     }
@@ -126,7 +125,7 @@ const SignUpPage = () => {
           }}
           startAdornment={<EmailIcon />}
           label="Email"
-          placeholder="magiq@mireon.net"
+          placeholder="Your email"
           className="mt-5"
         />
 
