@@ -176,6 +176,10 @@ export async function getInvoicesData(
   });
 }
 
+export async function checkCoupon(code: string): Promise<any> {
+  return await instance.get("balance/coupon", { params: { code } });
+}
+
 export async function residentialGenerator(
   country: string = "ae",
   type: string = "rotating",

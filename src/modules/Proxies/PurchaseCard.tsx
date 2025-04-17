@@ -10,7 +10,7 @@ import InputText from "@/components/InputText";
 import Button from "@/components/Button";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getCountries } from "@/services/Api";
+import { checkCoupon, getCountries } from "@/services/Api";
 import useFetch from "@/hooks/useFetch";
 import { toast } from "react-toastify";
 
@@ -39,6 +39,22 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
   const [locationID, setLocationID] = useState<number | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
   const [couponCode, setCouponCode] = useState<string>("");
+  const [discount, setDiscount] = useState(0);
+
+  const { fetch: fetchCheckCoupon, loading: checkLoading } = useFetch(
+    checkCoupon,
+    false
+  );
+
+  const handleCouponCheck = () => {
+    fetchCheckCoupon(couponCode)
+      .then((resp) => {
+        setDiscount(resp.discount);
+      })
+      .catch(() => {
+        setDiscount(0);
+      });
+  };
 
   const [price, setPrice] = useState<number>(0);
   const [packagePrice, setPackagePrice] = useState<number>(0);

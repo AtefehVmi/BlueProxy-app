@@ -7,7 +7,7 @@ import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
 import { PackageData } from "@/constants/types";
 import useFetch from "@/hooks/useFetch";
-import { createPremiumResiOrder } from "@/services/Api";
+import { checkCoupon, createPremiumResiOrder } from "@/services/Api";
 import cn from "@/utils/cn";
 import { useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
@@ -19,8 +19,8 @@ interface OrderSummaryProps {
   selectedPackage?: PackageData | null;
   className?: string;
   totalPrice?: number;
-  discount?: number;
   pricing?: any;
+  setCouponCode?: any;
   planOnSubmit?: (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => void;
@@ -30,7 +30,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   className,
   selectedPackage,
   totalPrice,
-  discount,
+  setCouponCode,
   pricing,
   planOnSubmit,
 }) => {
@@ -42,8 +42,27 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     }
   );
   const [coupon, setCoupon] = useState("");
+  const [discount, setDiscount] = useState(0);
 
   const queryClient = useQueryClient();
+
+  const { fetch: fetchCheckCoupon, loading: checkLoading } = useFetch(
+    checkCoupon,
+    false
+  );
+
+  const handleCouponCheck = () => {
+    fetchCheckCoupon(coupon)
+      .then((resp) => {
+        if (setCouponCode) {
+          setCouponCode(coupon);
+        }
+        setDiscount(resp.discount);
+      })
+      .catch(() => {
+        setDiscount(0);
+      });
+  };
 
   const onSubmit = async () => {
     if (!selectedPackage) {
@@ -82,7 +101,12 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           onChange={(e) => setCoupon(e.target.value)}
           paddingY="py-2"
         />
-        <Button variant="secondary" className="whitespace-nowrap">
+        <Button
+          variant="secondary"
+          className="whitespace-nowrap"
+          loading={checkLoading}
+          onClick={handleCouponCheck}
+        >
           Apply Code
         </Button>
       </div>
@@ -173,9 +197,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center">
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
-                  <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
-                    ${totalPrice}
-                  </p>
+                  {discount > 0 && (
+                    <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
+                      ${totalPrice}
+                    </p>
+                  )}
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
                     ${totalPrice - (discount ?? 0 * totalPrice) / 100}
                   </TextSm>

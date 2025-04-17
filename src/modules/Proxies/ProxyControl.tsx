@@ -23,6 +23,7 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
   const [selectedPlanID, setSelectedPlanID] = useState<number | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
   const [locationID, setLocationID] = useState<number | null>(null);
+  const [coupon, setCoupon] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
 
   const { data: locations } = useQuery({
@@ -68,6 +69,7 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
       plan_name: selectedPlan.plan,
       location_id: locationID,
       qty: quantity,
+      coupon: coupon,
       click: true,
     };
 
@@ -101,6 +103,7 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
         <OrderSummary
           pricing={selectedPlan}
           planOnSubmit={onSubmit}
+          setCouponCode={setCoupon}
           totalPrice={price}
           className="col-span-1 xl:col-span-4 w-full"
         />
