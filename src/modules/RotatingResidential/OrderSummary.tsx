@@ -48,7 +48,8 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
   const { fetch: fetchCheckCoupon, loading: checkLoading } = useFetch(
     checkCoupon,
-    false
+    false,
+    { toastOnError: true }
   );
 
   const handleCouponCheck = () => {
