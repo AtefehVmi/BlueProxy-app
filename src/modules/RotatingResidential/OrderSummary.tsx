@@ -178,7 +178,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                     Volume Discount
                   </TextSm>
                   <TextSm className="font-medium text-lightBlue">
-                    {discount}%
+                    {selectedPackage?.volumeDiscount}%
                   </TextSm>
                 </div>
               )}

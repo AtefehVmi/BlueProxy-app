@@ -4,7 +4,7 @@ import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
-import TextXs from "@/components/Typography/TextXs";
+import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
 import useFetch from "@/hooks/useFetch";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
@@ -163,9 +163,9 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
 
   return (
     <Card className="p-3">
-      <TextXs className="border-b-2 border-dashed border-grey7 pb-4">
+      <TextSm responsive className="pb-2">
         Proxy Generator
-      </TextXs>
+      </TextSm>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 mt-4 gap-4">
         <input

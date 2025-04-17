@@ -40,13 +40,6 @@ export const residentialPackages: PackageData[] = [
     action: "Select",
   },
   {
-    traffic: 50,
-    volumeDiscount: getDiscountNumber(50),
-    pricePerGB: 2.5,
-    totalPrice: 125.0,
-    action: "Select",
-  },
-  {
     traffic: 100,
     volumeDiscount: getDiscountNumber(100),
     pricePerGB: 2.0,

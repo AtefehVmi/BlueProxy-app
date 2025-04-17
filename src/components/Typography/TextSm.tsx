@@ -14,7 +14,7 @@ const TextSm = ({
     <p
       className={cn(
         "text-sm font-medium leading-4",
-        responsive && "",
+        responsive && "xl:text-base",
         className
       )}
     >
