@@ -198,7 +198,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           {({ option }) => (
             <ComboboxOption
               value={option}
-              className="flex gap-2 justify-start items-center px-2 py-4 w-full cursor-pointer hover:bg-borderColor dark:hover:bg-dark-500"
+              className="flex gap-2 justify-start items-center px-2 py-3 w-full cursor-pointer hover:bg-grey/10"
             >
               {option.icon && option.icon}
               {option.label}

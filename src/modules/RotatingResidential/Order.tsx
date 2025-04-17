@@ -8,9 +8,9 @@ import { PackageData } from "@/constants/types";
 const Order = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageData | null>({
     traffic: 5,
-    volumeDiscount: 3,
+    volumeDiscount: 5,
     pricePerGB: 2.85,
-    totalPrice: 12.5,
+    totalPrice: 14.25,
     action: "Select",
   });
 

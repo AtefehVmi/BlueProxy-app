@@ -76,7 +76,6 @@ const PlanCalculateCard: React.FC<Props> = ({
 
           <InputText
             onChange={(e) => setQuantity(Number(e.target.value))}
-            startAdornmentSecondary
             label="Select Quantity"
             className="w-full"
             startAdornment="Quantity"

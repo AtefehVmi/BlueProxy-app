@@ -95,7 +95,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   };
 
   return (
-    <Card className={cn("p-0 w-full relative", className)}>
+    <Card className={cn("p-0 w-full flex flex-col relative pb-1", className)}>
       {/* Header */}
       <div className="p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden">
         <div className="flex items-center gap-5">
@@ -108,12 +108,12 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
           onClick={copyAllToClipboard}
           className="rounded-lg bg-grey2 hover:bg-gray-200 px-2.5 py-2 cursor-pointer"
         >
-          {copiedAll ? <TickIcon className="w-4 h-4" /> : <CopyIcon />}
+          {copiedAll ? <TickIcon className="w-4 h-[19px]" /> : <CopyIcon />}
         </p>
       </div>
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}
-      <div className="p-3 flex flex-col gap-2.5 overflow-auto max-h-[350px] h-full relative">
+      <div className="p-3 flex flex-col gap-2.5 overflow-x-auto flex-1 relative">
         {loading && <Loader />}
         {proxies?.map((item, index) => (
           <div
@@ -122,7 +122,9 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
           >
-            <TextSm className="text-grey8 hover:text-black">{item}</TextSm>
+            <TextSm className="text-grey8 hover:text-black whitespace-nowrap">
+              {item}
+            </TextSm>
 
             {hoveredIndex === index && (
               <Button

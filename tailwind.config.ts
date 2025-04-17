@@ -16,7 +16,7 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
         lightGrey: "#C0C0C033",
-        textLightGrey: "#B1B1B1",
+        textLightGrey: "#787878",
         grey: "#787878",
         grey2: "#F5F5F5",
         grey3: "#848484",

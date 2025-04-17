@@ -166,6 +166,12 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       </TextXs>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 mt-4 gap-4">
+        <input
+          autoComplete="false"
+          name="hidden"
+          type="text"
+          style={{ display: "none" }}
+        />
         <Autocomplete
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={70}
@@ -188,7 +194,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <InputText
           nextToStartAdronment={true}
           label="Quantity"
-          startAdornmentSecondary="Amount"
+          startAdornment="Amount"
           value={quantity}
           type="number"
           onChange={(e) => setQuantity(Number(e.target.value))}
@@ -224,10 +230,11 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           fullWidth
+          autoComplete="off"
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={115}
           startAdornment="Select Country"
-          left="pl-32"
+          left="pl-[138px]"
           options={isLoactionEnabled ? countryOptions : []}
           value={selectedCountry}
           onChange={({ value }) => handleCountryChange(value)}
@@ -241,6 +248,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           searchable
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={95}
+          autoComplete="off"
           startAdornment="Select State"
           left="pl-28"
           label="State"
@@ -253,6 +261,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           nextToStartAdronment={true}
+          autoComplete="off"
           startAdornment="Select City"
           label="City"
           value={selectedCity}
