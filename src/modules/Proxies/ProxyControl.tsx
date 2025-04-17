@@ -84,7 +84,7 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
 
   return (
     <div className="h-full">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-10">
         <PlanCalculateCard
           pricing={pricing}
           locationOptions={locationOptions}
@@ -95,14 +95,14 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
           selectedPlanID={selectedPlanID}
           setSelectedPlanID={setSelectedPlanID}
           setPrice={setPrice}
-          className="col-span-1 lg:col-span-8 h-fit"
+          className="col-span-1 xl:col-span-8 h-fit"
         />
 
         <OrderSummary
           pricing={selectedPlan}
           planOnSubmit={onSubmit}
           totalPrice={price}
-          className="col-span-1 lg:col-span-4 w-full"
+          className="col-span-1 xl:col-span-4 w-full"
         />
       </div>
     </div>
