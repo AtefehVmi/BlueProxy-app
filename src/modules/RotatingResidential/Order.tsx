@@ -4,16 +4,12 @@ import { useState } from "react";
 import OrderSummary from "./OrderSummary";
 import PackageSelection from "./PackageSelection";
 import { PackageData } from "@/constants/types";
-import { getDiscountNumber } from "@/utils/volumeDiscount";
+import { getDiscountNumber, residentialPackages } from "@/utils/volumeDiscount";
 
 const Order = () => {
-  const [selectedPackage, setSelectedPackage] = useState<PackageData | null>({
-    traffic: 5,
-    volumeDiscount: getDiscountNumber(5),
-    pricePerGB: 2.85,
-    totalPrice: 14.25,
-    action: "Select",
-  });
+  const [selectedPackage, setSelectedPackage] = useState<PackageData | null>(
+    residentialPackages[1]
+  );
 
   return (
     <div className="grid grid-cols-12 mt-10 gap-6">
