@@ -52,7 +52,11 @@ const Button = ({
         "dark:hover:bg-primary-dark/70"
       ),
     variant === "outlined" &&
-      "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button",
+      cn(
+        "py-2.5 transition duration-150 active:translate-y-0.5 active:shadow-none rounded-md shadow-outlined-button",
+        "border border-borderGrey3 dark:border-border-dark-300",
+        "bg-white dark:bg-dark-300 hover:bg-gray-100 dark:hover:bg-dark-300/80"
+      ),
     variant === "primaryBig" &&
       cn(
         "bg-deepBlue text-white py-2.5 rounded-md disabled:opacity-80 shadow-button px-5",

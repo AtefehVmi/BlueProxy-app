@@ -87,7 +87,11 @@ const HistoryTable = ({
         </TextXs>
       ),
       cell: (info) => {
-        const value = info.getValue();
+        let value = info.getValue();
+        const expireDate = info.row.original.expire_at;
+        if (new Date() > new Date(expireDate)) {
+          value = "expired";
+        }
         return <StatusColumn value={value} />;
       },
     }),

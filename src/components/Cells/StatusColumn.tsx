@@ -10,7 +10,7 @@ const StatusColumn = ({ value }: { value: string }) => {
   const containerClass = cn(
     "flex items-center w-fit gap-1.5 border rounded-2xl px-3 py-1 shadow-status-shadow capitalize",
     isSuccess
-      ? "border-borderGreen bg-Green2 text-white"
+      ? "border-Green2 bg-Green2 text-white"
       : isError
       ? "bg-red border-red text-white"
       : "text-grey3"
