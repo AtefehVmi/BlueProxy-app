@@ -76,7 +76,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
           usedGbLoading ? (
             <Loader />
           ) : (
-            `${usedGb?.total_requests.toLocaleString() ?? 0} Requests`
+            `${usedGb?.total_requests.toLocaleString() ?? 0}`
           )
         }
       />
