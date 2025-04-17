@@ -19,7 +19,7 @@ type CustomProps = {
   allocateSpaceForDescription?: boolean;
   labelAdorment?: string;
   startAdornmentClassName?: string;
-  paddingY?: "py-4" | "py-5" | "py-6";
+  paddingY?: string;
   searchBar?: boolean;
 };
 
@@ -65,7 +65,7 @@ const InputText = (props: InputTextProps) => {
 
   const classes = {
     root: cn(
-      "w-[316px] flex flex-col gap-1.5",
+      "flex flex-col gap-2",
       fullWidth && "w-full",
       focus ? "text-black" : "text-grey",
       className
@@ -77,7 +77,7 @@ const InputText = (props: InputTextProps) => {
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex items-center",
+      "relative flex items-center gap-3",
       searchBar
         ? "border-none border-0 shadow-none bg-transparent p-0"
         : paddingY,
@@ -99,11 +99,10 @@ const InputText = (props: InputTextProps) => {
       "border-none shadow-none"
     ),
     startAdornment: cn(
-      "absolute left-3 text-sm font-medium text-textLightGrey",
+      "text-sm font-medium text-textLightGrey",
       startAdornmentClassName
     ),
-    startAdornmentSecondary:
-      "absolute left-3 text-sm font-medium text-textLightGrey",
+    startAdornmentSecondary: "text-sm font-medium text-textLightGrey",
     endAdornment: cn("absolute right-1 text-black font-medium text-sm"),
   };
 
@@ -134,7 +133,6 @@ const InputText = (props: InputTextProps) => {
           className={cn(classes.startAdornment, "flex items-center gap-3")}
         >
           {startAdornment && startAdornment}
-          {nextToStartAdronment && <Lines className="h-4 w-auto" />}
         </span>
         <span
           ref={startAdornmentSecondaryRef}
@@ -142,6 +140,7 @@ const InputText = (props: InputTextProps) => {
         >
           {startAdornmentSecondary && startAdornmentSecondary}
         </span>
+        {nextToStartAdronment && <Lines className="h-4 w-auto" />}
 
         {searchBar ? (
           <Input

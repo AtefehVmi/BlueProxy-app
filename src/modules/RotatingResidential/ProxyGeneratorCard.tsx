@@ -21,7 +21,7 @@ const rotationOptions = [
   { label: "Sticky", value: "sticky" },
 ];
 const formatOptions = [
-  { label: "ip:port:username:password", value: "1" },
+  { label: "hostname:port:username:password", value: "1" },
   {
     label: "hostname:port@username:password",
     value: "2",
@@ -160,12 +160,12 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   };
 
   return (
-    <Card className="p-3 w-fit">
+    <Card className="p-3">
       <TextXs className="border-b-2 border-dashed border-grey7 pb-4">
         Proxy Generator
       </TextXs>
 
-      <div className="flex mt-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 mt-4 gap-4">
         <Autocomplete
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={70}
@@ -174,7 +174,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           value={selectedPort}
           onChange={({ value }) => setSelectedPort(value)}
           label="Port"
-          className="w-52"
         />
         <Autocomplete
           nextToStartAdronment={true}
@@ -184,19 +183,16 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           value={selectedRotation}
           options={rotationOptions}
           onChange={({ value }) => setSelectedRotation(value)}
-          className="w-52"
         />
-      </div>
 
-      <div className="flex mt-4 gap-4">
         <InputText
           nextToStartAdronment={true}
           label="Quantity"
           startAdornmentSecondary="Amount"
-          className="w-36"
           value={quantity}
+          type="number"
           onChange={(e) => setQuantity(Number(e.target.value))}
-          paddingY="py-5"
+          paddingY="py-1.5"
         />
         <Autocomplete
           nextToStartAdronment={true}
@@ -205,7 +201,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           value={selectedFormat}
           options={formatOptions}
           onChange={({ value }) => setSelectedFormat(value)}
-          className="max-w-[269px]"
         />
       </div>
 

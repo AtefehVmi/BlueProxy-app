@@ -34,9 +34,13 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   pricing,
   planOnSubmit,
 }) => {
-  const { fetch: OrderFetch } = useFetch(createPremiumResiOrder, false, {
-    toastOnError: true,
-  });
+  const { fetch: OrderFetch, loading } = useFetch(
+    createPremiumResiOrder,
+    false,
+    {
+      toastOnError: true,
+    }
+  );
   const [coupon, setCoupon] = useState("");
 
   const queryClient = useQueryClient();
@@ -53,7 +57,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         coupon: coupon,
       };
 
-      const res = await OrderFetch(payload);
+      await OrderFetch(payload);
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
@@ -132,6 +136,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
               <Button
                 onClick={onSubmit}
+                loading={loading}
                 className="mt-3 w-full"
                 variant="primaryBig"
               >

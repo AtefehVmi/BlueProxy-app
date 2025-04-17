@@ -173,7 +173,7 @@ const HistoryTable = ({
             disabled={new Date(info.row.original.expire_at) < new Date()}
             onClick={() => setSelectedRow(info.row.original)}
           >
-            {isSelected ? "Open" : "View"}
+            {isSelected ? "Selected" : "View"}
           </Button>
         );
       },

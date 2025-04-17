@@ -51,6 +51,7 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
             placeholder="Enter GB Amount"
             endAdornment="GB"
             className="w-full"
+            type="number"
             value={gbAmount}
             onChange={(e) => setGbAmount(e.target.value)}
           />
