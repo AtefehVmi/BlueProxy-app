@@ -68,7 +68,8 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
             <div
               className={cn(
                 "p-2.5 rounded-lg bg-grey2 dark:bg-dark-200 dark:shadow-info-button",
-                "hover:bg-gray-200 dark:hover:bg-dark-200/70 cursor-pointer"
+                "hover:bg-gray-200 dark:hover:bg-dark-200/70 cursor-pointer",
+                "transition duration-150 active:shadow-none dark:active:shadow-none active:translate-y-0.5"
               )}
             >
               <InfoIcon />
