@@ -1,6 +1,5 @@
 import cn from "@/utils/cn";
 import React from "react";
-import TextSm from "../Typography/TextSm";
 import TextXs from "../Typography/TextXs";
 
 const StatusColumn = ({ value }: { value: string }) => {

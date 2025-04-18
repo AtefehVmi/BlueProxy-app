@@ -174,7 +174,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         />
         <Autocomplete
           nextToStartAdronment={true}
-          nextToStartAdronmentLeft={70}
           startAdornment="Socket"
           options={portOptions}
           value={selectedPort}
@@ -183,7 +182,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         />
         <Autocomplete
           nextToStartAdronment={true}
-          nextToStartAdronmentLeft={70}
           startAdornment="Cycling"
           label="Rotation"
           value={selectedRotation}
@@ -203,6 +201,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         />
         <Autocomplete
           nextToStartAdronment={true}
+          left="pl-[100px]"
           startAdornment="Structure"
           label="Format"
           className="lg:col-span-2"
