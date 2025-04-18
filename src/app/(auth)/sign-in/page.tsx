@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
 import TextXs from "@/components/Typography/TextXs";
 import TextSm from "@/components/Typography/TextSm";
+import PasswordInput from "@/components/PasswordInput";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -64,12 +65,10 @@ const SignInPage = () => {
 
   const onGoogleLogin = async () => {
     try {
-      const res = await googleLogin();
-      toast.success("you're being redirected...");
-
-      setTimeout(() => {
-        return router.push(res.data.url);
-      }, 1500);
+      await googleLogin().then((resp) => {
+        toast.success("you're being redirected...");
+        router.push(resp.url);
+      });
     } catch (error) {
       console.log("failed", error);
     }
@@ -118,24 +117,22 @@ const SignInPage = () => {
           }}
           startAdornment={<EmailIcon />}
           label="Email"
-          placeholder="magiq@mireon.net"
+          placeholder="Enter your email"
           className="mt-5"
         />
 
-        <InputText
+        <PasswordInput
           error={!!errors.password?.message}
           description={errors.password?.message}
           allocateSpaceForDescription
           value={values.password}
           labelAdorment="Forgot password?"
-          type="password"
           {...register("password")}
           onChange={({ target: { value } }) => {
             setValue("password", value);
             trigger("password");
           }}
           startAdornment={<LockIcon />}
-          endAdornment={<EyeIcon />}
           label="Password"
           placeholder="Enter your password"
           className="mt-5"

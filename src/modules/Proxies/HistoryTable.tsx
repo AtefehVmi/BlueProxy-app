@@ -167,14 +167,16 @@ const HistoryTable = ({
         const isSelected = selectedRow?.payment_id === value;
 
         return (
-          <Button
-            variant={isSelected ? "primary" : "secondary"}
-            className="px-4 py-1"
-            disabled={new Date(info.row.original.expire_at) < new Date()}
-            onClick={() => setSelectedRow(info.row.original)}
-          >
-            {isSelected ? "Selected" : "View"}
-          </Button>
+          <div className="w-28">
+            <Button
+              variant={isSelected ? "primary" : "secondary"}
+              className="px-4 !py-1 !leading-5"
+              disabled={new Date(info.row.original.expire_at) < new Date()}
+              onClick={() => setSelectedRow(info.row.original)}
+            >
+              {isSelected ? "Selected" : "View"}
+            </Button>
+          </div>
         );
       },
     }),

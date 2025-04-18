@@ -57,6 +57,13 @@ const Table = <T extends object>({
           ) : table.getRowModel().rows.length > 0 ? (
             table.getRowModel().rows.map((row, index) => (
               <React.Fragment key={row.id}>
+                {index === 0 && (
+                  <tr>
+                    <td colSpan={table.getAllColumns().length} className="pt-3">
+                      <div className="bg-grey2 w-full"></div>
+                    </td>
+                  </tr>
+                )}
                 <tr>
                   {row.getVisibleCells().map((cell) => (
                     <td key={cell.id} className="py-1 px-4">
