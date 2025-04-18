@@ -11,6 +11,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Invoices, InvoicesProps } from "@/services/models";
+import StatusColumn from "@/components/Cells/StatusColumn";
 
 const columnHelper = createColumnHelper<InvoicesProps>();
 
@@ -87,30 +88,7 @@ const HistoryTable = ({
       ),
       cell: (info) => {
         const value = info.getValue();
-        return (
-          <div
-            className={cn(
-              "flex items-center w-fit gap-1 border rounded-2xl px-3 py-1 shadow-status-shadow",
-              value === "Completed" || "Confirmed"
-                ? "border-lightGreen bg-borderGreen text-Green2"
-                : value === "Expired" || "Failed"
-                ? "text-red border-red bg-red/20"
-                : "text-grey3"
-            )}
-          >
-            <span
-              className={cn(
-                "rounded-full h-2 w-2",
-                value === "Completed" || "Confirmed"
-                  ? "bg-Green2"
-                  : value === "Expired" || "Failed"
-                  ? "bg-red"
-                  : "bg-grey3"
-              )}
-            ></span>
-            <TextSm className="font-medium">{value || "null"}</TextSm>
-          </div>
-        );
+        return <StatusColumn value={value} />;
       },
     }),
     columnHelper.accessor("created_at", {

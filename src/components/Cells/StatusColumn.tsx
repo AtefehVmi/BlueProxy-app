@@ -1,29 +1,31 @@
 import cn from "@/utils/cn";
 import React from "react";
 import TextSm from "../Typography/TextSm";
+import TextXs from "../Typography/TextXs";
 
 const StatusColumn = ({ value }: { value: string }) => {
-  const isSuccess = value === "Completed" || value === "Confirmed";
-  const isError = value === "Expired" || value === "Failed";
+  const lowerCased = value.toLowerCase();
+  const isSuccess = lowerCased === "completed" || lowerCased === "confirmed";
+  const isError = lowerCased === "expired" || lowerCased === "failed";
 
   const containerClass = cn(
-    "flex items-center w-fit gap-1 border rounded-2xl px-3 py-1 shadow-status-shadow",
+    "flex items-center w-fit gap-1.5 border rounded-2xl px-3 py-1 shadow-status-shadow capitalize",
     isSuccess
-      ? "border-lightGreen bg-borderGreen text-Green2"
+      ? "border-borderGreen bg-Green2 text-white"
       : isError
-      ? "text-red border-red bg-red/20"
+      ? "bg-red border-red text-white"
       : "text-grey3"
   );
 
   const dotClass = cn(
-    "rounded-full h-2 w-2",
-    isSuccess ? "bg-Green2" : isError ? "bg-red" : "bg-grey3"
+    "rounded-full h-1.5 w-1.5",
+    isSuccess || isError ? "bg-white" : "bg-grey3"
   );
 
   return (
     <div className={containerClass}>
       <span className={dotClass}></span>
-      <TextSm className="font-medium">{value || "null"}</TextSm>
+      <TextXs className="font-medium capitalize">{lowerCased || "null"}</TextXs>
     </div>
   );
 };
