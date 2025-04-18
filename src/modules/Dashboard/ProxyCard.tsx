@@ -36,6 +36,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
           alt="bookmark"
           className="absolute top-0 right-5"
           quality={100}
+          unoptimized
         />
       )}
       <div className="flex gap-3 items-center">

@@ -21,6 +21,7 @@ interface OrderSummaryProps {
   totalPrice?: number;
   pricing?: any;
   setCouponCode?: any;
+  submitLoading?: boolean;
   planOnSubmit?: (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => void;
@@ -31,6 +32,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   selectedPackage,
   totalPrice,
   setCouponCode,
+  submitLoading,
   pricing,
   planOnSubmit,
 }) => {
@@ -137,7 +139,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">Price Per GB</TextSm>
                 <TextSm className="font-medium">
-                  ${selectedPackage.pricePerGB}
+                  ${selectedPackage.pricePerGB.toFixed(2)}
                 </TextSm>
               </div>
 
@@ -204,7 +206,10 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                     </p>
                   )}
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
-                    ${totalPrice - (discount ?? 0 * totalPrice) / 100}
+                    $
+                    {(totalPrice - (discount ?? 0 * totalPrice) / 100).toFixed(
+                      2
+                    )}
                   </TextSm>
                 </div>
               </div>
@@ -212,6 +217,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <Button
                 onClick={planOnSubmit}
                 className="mt-3 w-full"
+                loading={submitLoading}
                 variant="primaryBig"
               >
                 Complete Order

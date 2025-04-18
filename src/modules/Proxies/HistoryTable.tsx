@@ -62,7 +62,7 @@ const HistoryTable = ({
     columnHelper.accessor("amount", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Amount
+          Price
         </TextXs>
       ),
       cell: (info) => (
@@ -72,7 +72,7 @@ const HistoryTable = ({
     columnHelper.accessor("days", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Plan
+          Duration
         </TextXs>
       ),
       cell: (info) => (
@@ -116,7 +116,7 @@ const HistoryTable = ({
     columnHelper.accessor("created_at", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Date
+          Order Date
         </TextXs>
       ),
       cell: (info) => {
@@ -157,11 +157,7 @@ const HistoryTable = ({
       },
     }),
     columnHelper.accessor("payment_id", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Order
-        </TextXs>
-      ),
+      header: () => <></>,
       cell: (info) => {
         const value = info.getValue();
         const isSelected = selectedRow?.payment_id === value;

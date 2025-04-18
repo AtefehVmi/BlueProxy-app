@@ -76,7 +76,7 @@ const InputText = (props: InputTextProps) => {
     inputWrapper: cn(
       "relative flex items-center gap-3",
       searchBar
-        ? "border-none border-0 shadow-none bg-transparent p-0"
+        ? "border-none border-0 shadow-none bg-transparent p-0 bg-grey2"
         : paddingY,
       "rounded border border-solid border-borderGrey",
       focus

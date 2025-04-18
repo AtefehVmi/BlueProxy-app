@@ -62,7 +62,8 @@ const SignInPage = () => {
     }
   };
 
-  const onGoogleLogin = async () => {
+  const onGoogleLogin = async (e: React.SyntheticEvent) => {
+    e.preventDefault();
     try {
       await googleLogin().then((resp) => {
         toast.success("you're being redirected...");

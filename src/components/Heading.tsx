@@ -31,6 +31,7 @@ const Heading = () => {
         <Link
           className="rounded-lg bg-grey2 hover:bg-gray-200 p-3"
           href={"https://t.me/beyondproxys"}
+          target="_blank"
         >
           <TelegramIcon />
         </Link>

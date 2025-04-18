@@ -16,9 +16,13 @@ type Props = {
 };
 
 const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
-  const { fetch: createOrderFetch } = useFetch(createProxyOrder, false, {
-    toastOnError: true,
-  });
+  const { fetch: createOrderFetch, loading: createLoading } = useFetch(
+    createProxyOrder,
+    false,
+    {
+      toastOnError: true,
+    }
+  );
   const [price, setPrice] = useState<number>(0);
   const [selectedPlanID, setSelectedPlanID] = useState<number | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
@@ -103,6 +107,7 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
         <OrderSummary
           pricing={selectedPlan}
           planOnSubmit={onSubmit}
+          submitLoading={createLoading}
           setCouponCode={setCoupon}
           totalPrice={price}
           className="col-span-1 xl:col-span-4 w-full"
