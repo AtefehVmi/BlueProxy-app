@@ -7,9 +7,13 @@ import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
 import { PackageData } from "@/constants/types";
 import useFetch from "@/hooks/useFetch";
-import { checkCoupon, createPremiumResiOrder } from "@/services/Api";
+import {
+  checkCoupon,
+  createPremiumResiOrder,
+  getPremiumResiPricing,
+} from "@/services/Api";
 import cn from "@/utils/cn";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import BGImage from "public/order-summary-bg.png";
 import React, { useState } from "react";
@@ -47,6 +51,13 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   const [discount, setDiscount] = useState(0);
 
   const queryClient = useQueryClient();
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.PREMIUM_RESI,
+    queryFn: () => getPremiumResiPricing(),
+  });
+
+  const pricePerGB = data?.length ? parseFloat(data[0].price) : 3;
 
   const { fetch: fetchCheckCoupon, loading: checkLoading } = useFetch(
     checkCoupon,
@@ -89,10 +100,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     }
   };
 
-  const priceAfterDiscount = selectedPackage
-    ? selectedPackage.totalPrice -
-      (selectedPackage.volumeDiscount * selectedPackage.totalPrice) / 100
-    : 0;
+  const priceAfterDiscount = selectedPackage ? selectedPackage.totalPrice : 0;
 
   return (
     <Card className={cn("rounded-10 pt-4 pb-7", className)}>
@@ -154,10 +162,10 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
                   <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
-                    ${selectedPackage.totalPrice}
+                    ${(selectedPackage.traffic * pricePerGB).toFixed(2)}
                   </p>
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
-                    ${priceAfterDiscount}
+                    ${priceAfterDiscount.toFixed(2)}
                   </TextSm>
                 </div>
               </div>

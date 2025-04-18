@@ -58,8 +58,8 @@ const Packages = ({
     {
       traffic: 100,
       volumeDiscount: getDiscountNumber(100),
-      pricePerGB: 2.0,
-      totalPrice: 200.0,
+      pricePerGB: 1.95,
+      totalPrice: 195.0,
       action: "Select",
     },
   ];

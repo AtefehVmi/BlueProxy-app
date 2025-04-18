@@ -195,6 +195,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           nextToStartAdronment={true}
           label="Quantity"
           startAdornment="Amount"
+          className="lg:col-span-2"
           value={quantity}
           type="number"
           onChange={(e) => setQuantity(Number(e.target.value))}
@@ -204,6 +205,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           nextToStartAdronment={true}
           startAdornment="Structure"
           label="Format"
+          className="lg:col-span-2"
           value={selectedFormat}
           options={formatOptions}
           onChange={({ value }) => setSelectedFormat(value)}
