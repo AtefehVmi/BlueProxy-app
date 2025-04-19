@@ -16,7 +16,7 @@ type CustomProps = {
   labelTextNextToLabel?: string;
   description?: string | React.ReactNode;
   allocateSpaceForDescription?: boolean;
-  labelAdorment?: string;
+  labelAdorment?: React.ReactNode;
   startAdornmentClassName?: string;
   paddingY?: string;
   searchBar?: boolean;
@@ -117,9 +117,7 @@ const InputText = (props: InputTextProps) => {
             )}
           </div>
           {labelAdorment && (
-            <span className="text-lightBlue cursor-pointer">
-              {labelAdorment}
-            </span>
+            <div className="text-lightBlue cursor-pointer">{labelAdorment}</div>
           )}
         </div>
       )}

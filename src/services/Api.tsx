@@ -88,6 +88,10 @@ export async function googleLogin(): Promise<any> {
   return await instance.get("auth/google");
 }
 
+export async function forgetPassword(payload: { email: string }): Promise<any> {
+  return await instance.post("auth/forgot-password", payload);
+}
+
 export async function getUser(): Promise<User> {
   return await instance.get("auth/user");
 }

@@ -134,7 +134,12 @@ const SignInPage = () => {
           description={errors.password?.message}
           allocateSpaceForDescription
           value={values.password}
-          labelAdorment="Forgot password?"
+          labelAdorment={
+            <Link href="/forgot-password" className="hover:underline">
+              Forgot password?
+            </Link>
+          }
+          type="password"
           {...register("password")}
           onChange={({ target: { value } }) => {
             setValue("password", value);

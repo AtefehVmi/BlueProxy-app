@@ -83,3 +83,7 @@ export interface Country {
   name: string;
   states: State[];
 }
+
+export interface ForgetPasswordResponse {
+  email: string;
+}
