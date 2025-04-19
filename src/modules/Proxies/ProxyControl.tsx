@@ -106,6 +106,7 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
 
         <OrderSummary
           pricing={selectedPlan}
+          type="static"
           planOnSubmit={onSubmit}
           submitLoading={createLoading}
           setCouponCode={setCoupon}

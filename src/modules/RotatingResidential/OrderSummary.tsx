@@ -13,10 +13,11 @@ import {
   getPremiumResiPricing,
 } from "@/services/Api";
 import cn from "@/utils/cn";
+import { getDiscountNumber } from "@/utils/volumeDiscount";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import BGImage from "public/order-summary-bg.png";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 interface OrderSummaryProps {
@@ -24,6 +25,7 @@ interface OrderSummaryProps {
   className?: string;
   totalPrice?: number;
   pricing?: any;
+  type: "residential" | "static";
   setCouponCode?: any;
   submitLoading?: boolean;
   planOnSubmit?: (
@@ -37,6 +39,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   totalPrice,
   setCouponCode,
   submitLoading,
+  type,
   pricing,
   planOnSubmit,
 }) => {
@@ -48,7 +51,10 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     }
   );
   const [coupon, setCoupon] = useState("");
-  const [discount, setDiscount] = useState(0);
+  const [couponDiscount, setCouponDiscount] = useState(0);
+  const [discount, setDiscount] = useState(
+    selectedPackage?.volumeDiscount ?? 0
+  );
 
   const queryClient = useQueryClient();
 
@@ -65,13 +71,28 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     { toastOnError: true }
   );
 
+  useEffect(() => {
+    if (selectedPackage) {
+      setDiscount(selectedPackage?.volumeDiscount + couponDiscount);
+    }
+  }, [selectedPackage]);
+
   const handleCouponCheck = () => {
     fetchCheckCoupon(coupon)
       .then((resp) => {
         if (setCouponCode) {
           setCouponCode(coupon);
         }
-        setDiscount(resp.discount);
+        if (type === "residential") {
+          let volumeDiscount = 0;
+          if (selectedPackage) {
+            volumeDiscount = getDiscountNumber(selectedPackage?.traffic);
+          }
+          setCouponDiscount(resp.discount);
+          setDiscount(resp.discount + volumeDiscount);
+        } else {
+          setDiscount(resp.discount);
+        }
       })
       .catch(() => {
         setDiscount(0);
@@ -100,7 +121,10 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     }
   };
 
-  const priceAfterDiscount = selectedPackage ? selectedPackage.totalPrice : 0;
+  const priceAfterDiscount = selectedPackage
+    ? selectedPackage.totalPrice -
+      (couponDiscount * selectedPackage.totalPrice) / 100
+    : 0;
 
   return (
     <Card className={cn("rounded-10 pt-4 pb-7", className)}>
@@ -154,7 +178,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 border-dashed">
                 <TextSm className="font-medium text-lightBlue">Discount</TextSm>
                 <TextSm className="font-medium text-lightBlue">
-                  {selectedPackage.volumeDiscount}%
+                  {discount}%
                 </TextSm>
               </div>
 
@@ -165,7 +189,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                     ${(selectedPackage.traffic * pricePerGB).toFixed(2)}
                   </p>
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
-                    ${priceAfterDiscount.toFixed(2)}
+                    ${priceAfterDiscount?.toFixed(2)}
                   </TextSm>
                 </div>
               </div>

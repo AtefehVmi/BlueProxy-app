@@ -244,32 +244,33 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         />
       </div>
 
-      <div className="flex gap-4 mt-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
         <Autocomplete
           searchable
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={95}
           autoComplete="off"
-          startAdornment="Select State"
-          left="pl-28"
+          startAdornment="State"
           label="State"
           value={selectedState}
           options={isLoactionEnabled ? stateOptions : []}
           onChange={({ value }) => handleStateChange(value)}
           className="w-full"
-          disabled={!isLoactionEnabled}
+          disabled={
+            !isLoactionEnabled || selectedCountry === "any" || !selectedCountry
+          }
         />
         <Autocomplete
           searchable
           nextToStartAdronment={true}
           autoComplete="off"
-          startAdornment="Select City"
+          startAdornment="City"
           label="City"
           value={selectedCity}
           options={isLoactionEnabled ? cityOptions : []}
           onChange={({ value }) => handleCityChange(value)}
           className="w-full"
-          disabled={!isLoactionEnabled}
+          disabled={!isLoactionEnabled || !selectedState}
         />
       </div>
 

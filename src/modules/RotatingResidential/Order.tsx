@@ -20,7 +20,11 @@ const Order = () => {
         selectedPackage={selectedPackage}
         onSelectPackage={setSelectedPackage}
       />
-      <OrderSummary selectedPackage={selectedPackage} className="h-fit" />
+      <OrderSummary
+        type="residential"
+        selectedPackage={selectedPackage}
+        className="h-fit"
+      />
     </div>
   );
 };

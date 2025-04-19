@@ -67,6 +67,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     onBlur,
     borderLess = false,
     left,
+    disabled,
     ...rest
   } = props;
 
@@ -133,8 +134,12 @@ const Autocomplete = <A extends string | number | null, B extends any>(
       >
         <div
           className={cn(
-            "relative flex justify-center items-center",
-            focus && ""
+            "relative flex items-center rounded px-3 gap-2",
+            focus && "",
+            disabled && "bg-[#FAFAFA]",
+            !borderLess &&
+              "border border-solid border-borderColor dark:border-dark-500",
+            borderLess && "border-none focus:ring-0"
           )}
           onMouseDown={() => {
             inputRef.current?.focus();
@@ -143,28 +148,23 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           {startAdornment && (
             <span
               className={cn(
-                "absolute left-3 text-textLightGrey text-sm font-medium",
-                "flex items-center gap-3"
+                "text-textLightGrey text-xs font-medium",
+                "flex items-center gap-3 whitespace-nowrap"
               )}
             >
               {startAdornment}
-              {nextToStartAdronment && <Lines className="h-4 w-auto" />}
+              {nextToStartAdronment && <Lines className="min-w-2.5 h-4" />}
             </span>
           )}
 
           <ComboboxInput
             ref={inputRef}
-            readOnly={!searchable}
             autoComplete="off"
             aria-label="Assignee"
             className={cn(
-              "w-full rounded font-semibold text-xs focus:outline-none px-2 py-[7.15px]",
-              !borderLess &&
-                "border border-solid border-borderColor dark:border-dark-500",
-              borderLess && "border-none focus:ring-0",
+              "flex-1 min-w-0 font-semibold text-xs focus:outline-none py-[7.15px]",
+              disabled && "bg-[#FAFAFA]",
               focus && "",
-              startAdornment && "pl-24",
-              nextToStartAdronment && left ? left : "",
               !searchable && "cursor-default caret-transparent"
             )}
             // @ts-expect-error ddd
@@ -172,6 +172,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             onChange={(event) => setQuery(event.target.value)}
             onFocus={handleFocusChange}
             onBlur={handleBlurChange}
+            disabled={disabled}
             {...rest}
           />
           {endAdornment && (

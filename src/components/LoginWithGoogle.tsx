@@ -4,15 +4,22 @@ import GoogleIcon from "public/auth/google-icon.svg";
 
 interface LoginWithGoogleProps {
   title: string;
+  loading: boolean;
   onSubmit: MouseEventHandler<HTMLButtonElement>;
 }
 
 const LoginWithGoogle: React.FC<LoginWithGoogleProps> = ({
   title,
+  loading,
   onSubmit,
 }) => {
   return (
-    <Button onClick={onSubmit} variant="outlined" RightIcon={GoogleIcon}>
+    <Button
+      onClick={onSubmit}
+      loading={loading}
+      variant="outlined"
+      RightIcon={GoogleIcon}
+    >
       {title}
     </Button>
   );

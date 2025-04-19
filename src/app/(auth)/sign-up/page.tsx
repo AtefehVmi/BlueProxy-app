@@ -49,6 +49,12 @@ const SignUpPage = () => {
     toastOnError: true,
   });
 
+  const { loading: googleLoading, fetch: oauthFetch } = useFetch(
+    googleLogin,
+    false,
+    { toastOnError: true }
+  );
+
   const router = useRouter();
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
@@ -73,7 +79,7 @@ const SignUpPage = () => {
   const onGoogleLogin = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     try {
-      await googleLogin().then((resp) => {
+      oauthFetch().then((resp) => {
         toast.success("you're being redirected...");
         router.push(resp.url);
       });
@@ -100,6 +106,7 @@ const SignUpPage = () => {
             </TextXs>
           </div>
           <LoginWithGoogle
+            loading={googleLoading}
             title="Sign up with Google"
             onSubmit={onGoogleLogin}
           />

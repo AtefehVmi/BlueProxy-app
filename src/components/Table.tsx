@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import NoDataImage from "public/no-data.svg";
 import {
   flexRender,
   getCoreRowModel,
@@ -12,12 +13,14 @@ interface TableProps<T extends object> {
   data: T[];
   columns: ColumnDef<T, any>[];
   isLoading?: boolean;
+  noDataMessage?: React.ReactNode;
 }
 
 const Table = <T extends object>({
   data,
   columns,
   isLoading,
+  noDataMessage,
 }: TableProps<T>) => {
   const table = useReactTable({
     data,
@@ -90,9 +93,13 @@ const Table = <T extends object>({
             <tr>
               <td
                 colSpan={table.getAllColumns().length}
-                className="py-20 px-4 text-center text-grey3 font-medium"
+                className="py-20 px-4 text-center text-[#34343F] font-medium gap-2"
               >
-                No data to show
+                <div className="flex flex-col items-center justify-center gap-2">
+                  <NoDataImage />
+                  No data!
+                  {noDataMessage}
+                </div>
               </td>
             </tr>
           )}
