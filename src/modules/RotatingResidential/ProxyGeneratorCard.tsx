@@ -79,9 +79,11 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     })) || [];
 
   const handleCountryChange = (selectedCountryName: string) => {
-    setSelectedCountry(selectedCountryName);
-    setSelectedState("");
-    setSelectedCity("");
+    if (selectedCountryName) {
+      setSelectedCountry(selectedCountryName);
+      setSelectedState("");
+      setSelectedCity("");
+    }
   };
 
   const selectedCountryData = countries?.find(
