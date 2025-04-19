@@ -24,7 +24,7 @@ const PlanCard: React.FC<Props> = ({
       <Card className="p-2.5 flex items-center justify-between">
         <div className="flex items-center">
           <CubeIcon />
-          <TextXs className="text-black ml-2">{day}</TextXs>
+          <TextXs className="text-foreground ml-2">{day}</TextXs>
           <LinesImage className="ml-3" />
           <TextXs className="ml-3">${price}</TextXs>
         </div>

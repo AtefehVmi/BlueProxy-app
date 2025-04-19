@@ -126,7 +126,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
           >
-            <TextSm className="text-grey8 hover:text-black whitespace-nowrap">
+            <TextSm className="text-grey8 hover:text-foreground whitespace-nowrap">
               {item}
             </TextSm>
 

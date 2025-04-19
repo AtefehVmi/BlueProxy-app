@@ -31,7 +31,7 @@ const Table = <T extends object>({
   return (
     <div className="mt-5 overflow-auto scrollbar-hide whitespace-nowrap">
       <table className="w-full text-left">
-        <thead className="bg-grey5">
+        <thead className="bg-grey5 dark:bg-dark-200">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -63,7 +63,7 @@ const Table = <T extends object>({
                 {index === 0 && (
                   <tr>
                     <td colSpan={table.getAllColumns().length} className="pt-3">
-                      <div className="bg-grey2 w-full"></div>
+                      <div className="bg-grey2 dark:bg-border-dark-200 w-full"></div>
                     </td>
                   </tr>
                 )}
@@ -83,7 +83,7 @@ const Table = <T extends object>({
                       colSpan={table.getAllColumns().length}
                       className="px-4 py-3"
                     >
-                      <div className="h-0.5 bg-grey2 w-full"></div>
+                      <div className="h-0.5 bg-grey2 dark:bg-border-dark-200 w-full"></div>
                     </td>
                   </tr>
                 )}

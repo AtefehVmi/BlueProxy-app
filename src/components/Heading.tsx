@@ -29,7 +29,7 @@ const Heading = () => {
     <div className="flex flex-wrap items-center gap-5">
       <div className="flex gap-2">
         <Link
-          className="rounded-lg bg-grey2 hover:bg-gray-200 p-3"
+          className="rounded-lg bg-grey2 dark:bg-dark dark:hover:bg-dark/70 hover:bg-gray-200 p-3"
           href={"https://t.me/beyondproxys"}
           target="_blank"
         >
@@ -65,7 +65,7 @@ const Heading = () => {
       </div>
 
       <div
-        className="bg-grey2 rounded-lg p-2.5 gap-1.5 flex items-center cursor-pointer"
+        className="bg-grey2 dark:bg-dark rounded-lg p-2.5 gap-1.5 flex items-center cursor-pointer"
         onClick={onOpen}
       >
         <div className="flex gap-1.5 items-center">

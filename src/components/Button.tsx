@@ -45,12 +45,17 @@ const Button = ({
   const variantStyle = cn(
     variant === "primary" &&
       "bg-deepBlue text-white py-1.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button",
+    variant === "primary" && "dark:bg-primary-dark dark:shadow-dark-button",
     variant === "outlined" &&
       "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button",
     variant === "primaryBig" &&
       "bg-deepBlue text-white py-2.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button px-5",
+    variant === "primaryBig" && "dark:bg-primary-dark dark:shadow-dark-button",
     variant === "secondary" &&
-      "px-6 py-2 rounded-md shadow-outlined-button bg-secondary text-sm font-medium text-grey6 hover:opacity-80"
+      cn(
+        "px-6 py-2 rounded-md shadow-outlined-button bg-borderGrey2 text-sm font-medium text-grey6 hover:opacity-80",
+        "dark:bg-dark-200 dark:shadow-none dark:text-white"
+      )
   );
 
   const isDisabled = loading || disabled;

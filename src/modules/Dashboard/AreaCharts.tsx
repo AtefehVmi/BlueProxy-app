@@ -75,7 +75,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({ data = [] }) => {
                       boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
                     }}
                   >
-                    <div className="text-black text-sm font-semibold">
+                    <div className="text-foreground text-sm font-semibold">
                       {payload[0].value}MB
                     </div>
                     <div className="text-gray-400 text-sm">{label}</div>

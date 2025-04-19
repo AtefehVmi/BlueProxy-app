@@ -95,7 +95,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     root: cn("flex flex-col gap-2", fullWidth && "w-full", className),
     label: cn(
       "font-medium text-base",
-      focus && "dark:text-black",
+      focus && "dark:text-foreground",
       error && "",
       success && ""
     ),
@@ -137,7 +137,8 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             focus && "",
             disabled && "bg-[#FAFAFA]",
             !borderLess &&
-              "border border-solid border-borderColor dark:border-dark-500",
+              "border border-solid border-borderColor dark:border-border-dark-300",
+
             borderLess && "border-none focus:ring-0"
           )}
           onMouseDown={() => {
@@ -162,6 +163,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             aria-label="Assignee"
             className={cn(
               "flex-1 min-w-0 font-semibold text-xs focus:outline-none py-[7.15px]",
+              "dark:bg-transparent",
               disabled && "bg-[#FAFAFA]",
               focus && "",
               !searchable && "cursor-default caret-transparent"
@@ -181,7 +183,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             {loading ? (
               <Loader />
             ) : (
-              <ArrowDownIcon className="transition-transform duration-300 text-grey group-data-[open]:text-black group-data-[open]:rotate-180" />
+              <ArrowDownIcon className="transition-transform duration-300 text-grey group-data-[open]:text-foreground group-data-[open]:rotate-180" />
             )}
           </ComboboxButton>
         </div>
@@ -191,6 +193,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           className={cn(
             "dark:text-dark-800",
             "border border-solid border-borderColor dark:border-dark-500 bg-white dark:bg-dark-300",
+            "dark:border-dark-300",
             "z-40 w-[var(--input-width)] rounded-b-[4px] text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
             "origin-top transition duration-200 ease-out empty:invisible data-[closed]:scale-95 data-[closed]:opacity-0"
           )}

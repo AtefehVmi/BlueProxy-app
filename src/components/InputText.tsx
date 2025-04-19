@@ -64,10 +64,10 @@ const InputText = (props: InputTextProps) => {
     root: cn(
       "w-full flex flex-col gap-2",
       fullWidth && "w-full",
-      focus ? "text-black" : "text-grey",
+      focus ? "text-foreground" : "text-grey",
       className
     ),
-    label: cn("text-base font-medium text-black"),
+    label: cn("text-base font-medium text-foreground"),
     description: cn(
       "text-sm font-normal",
       error && "text-red",
@@ -78,19 +78,19 @@ const InputText = (props: InputTextProps) => {
       searchBar
         ? "border-none border-0 shadow-none bg-transparent p-0 bg-grey2"
         : paddingY,
-      "rounded border border-solid border-borderGrey",
+      "rounded border border-solid border-borderGrey dark:border-border-dark-300",
       focus
         ? "border-lightBlue shadow-input-focus"
         : "border-borderGrey shadow-input-normal"
     ),
     input: cn(
-      "px-2.5 w-full h-full font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-black",
+      "px-2.5 w-full h-full font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-foreground",
       startAdornmentClassName,
       endAdornment && "pr-3",
       startAdornment && "pl-0"
     ),
     searchInput: cn(
-      "w-full h-full pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-black",
+      "w-full h-full pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-foreground",
       disabled && "cursor-not-allowed opacity-50",
       "border-none shadow-none"
     ),
@@ -99,10 +99,8 @@ const InputText = (props: InputTextProps) => {
       startAdornmentClassName
     ),
     startAdornmentSecondary: "text-sm font-medium text-textLightGrey",
-    endAdornment: cn("absolute right-1 text-black font-medium text-sm"),
+    endAdornment: cn("absolute right-1 text-foreground font-medium text-sm"),
   };
-
-  // Dynamically calculate the left position of nextToStartAdornment
 
   return (
     <Field className={classes.root}>

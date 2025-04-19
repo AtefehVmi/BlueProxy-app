@@ -11,6 +11,7 @@ const Card: React.FC<CardProps> = (props) => {
     <div
       className={cn(
         "rounded-lg border border-borderGrey shadow-card-shadow p-4 bg-white",
+        "dark:bg-dark-300 dark:text-white dark:border-border-dark-300",
         className
       )}
     >

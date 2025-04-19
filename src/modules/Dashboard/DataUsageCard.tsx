@@ -29,7 +29,7 @@ const DataUsageCard = () => {
               className={cn(
                 "px-3.5 py-1.5 rounded-md cursor-pointer",
                 activeFilter === filter
-                  ? "bg-white text-black shadow-filter"
+                  ? "bg-white text-foreground shadow-filter"
                   : "bg-transparent text-textLightGrey"
               )}
               key={filter}

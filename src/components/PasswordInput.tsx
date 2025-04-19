@@ -86,10 +86,10 @@ const PasswordInput = (props: InputTextProps) => {
     root: cn(
       "w-[316px] flex flex-col gap-1.5",
       fullWidth && "w-full",
-      focus ? "text-black" : "text-grey",
+      focus ? "text-foreground" : "text-grey",
       className
     ),
-    label: cn("text-base font-medium text-black"),
+    label: cn("text-base font-medium text-foreground"),
     description: cn(
       "text-sm font-normal",
       error && "text-red",
@@ -106,14 +106,14 @@ const PasswordInput = (props: InputTextProps) => {
         : "border-borderGrey shadow-input-normal"
     ),
     input: cn(
-      "px-2.5 w-full h-full absolute font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-black",
+      "px-2.5 w-full h-full absolute font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-foreground",
       startAdornment && "pl-10",
       startAdornmentSecondary && "pl-24",
       startAdornmentClassName,
       endAdornment && "pr-3"
     ),
     searchInput: cn(
-      "w-full h-full pl-10 pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-black",
+      "w-full h-full pl-10 pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-foreground",
       disabled && "cursor-not-allowed opacity-50",
       "border-none shadow-none"
     ),
@@ -123,7 +123,7 @@ const PasswordInput = (props: InputTextProps) => {
     ),
     startAdornmentSecondary:
       "absolute left-3 text-sm font-medium text-textLightGrey",
-    endAdornment: cn("absolute right-1 text-black font-medium text-sm"),
+    endAdornment: cn("absolute right-1 text-foreground font-medium text-sm"),
   };
 
   // Dynamically calculate the left position of nextToStartAdornment

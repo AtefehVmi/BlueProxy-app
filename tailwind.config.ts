@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -15,6 +16,15 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        dark: {
+          200: "#1F1F1F",
+          300: "#2B2B2B",
+          DEFAULT: "#0B0B0B",
+        },
+        border: {
+          "dark-200": "#353535",
+          "dark-300": "#404040",
+        },
         lightGrey: "#C0C0C033",
         textLightGrey: "#787878",
         grey: "#787878",
@@ -25,6 +35,9 @@ export default {
         grey6: "#505050",
         grey7: "#E3E3E3",
         grey8: "#7F7F7F",
+        primary: {
+          dark: "#1290FF",
+        },
         deepBlue: "#10141E",
         lightBlue: "#1290FF",
         blueBorder: "#57B0FF",
@@ -43,6 +56,8 @@ export default {
       },
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",
+        darkActiveBg:
+          "radial-gradient(circle at top, #1290FFEE 0%, #1290FF 100%)",
         "auth-bg": "url('/auth/auth-image.jpg')",
         secondary: "linear-gradient(180deg, #EDEDED 0%, #EBEBEB 100%)",
       },
@@ -70,6 +85,7 @@ export default {
         "status-shadow": "0px 2px 2px -2px #DDDDDD52",
         button:
           "0px 4px 4.4px 0px #191F2F inset, 0px 8px 13px -6px #10141E4A, 0px 1px 0px 0px #05070A",
+        "dark-button": "0px 1px 0px 0px #000000",
         "toggleBox-shadow": "0px 4px 9px 0px #57B0FF40",
       },
       backdropBlur: {

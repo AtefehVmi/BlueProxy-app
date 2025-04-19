@@ -24,7 +24,7 @@ const Modal = ({ className, isOpen, handleClose, children }: ModalProps) => {
       <DialogPanel
         className={cn(
           "relative w-full overflow-scroll lg:overflow-hidden",
-          "bg-white max-w-lg p-3 md:p-8 rounded-2xl flex flex-col justify-between gap-4",
+          "bg-white dark:bg-dark-300 max-w-lg p-3 md:p-8 rounded-2xl flex flex-col justify-between gap-4",
           className
         )}
       >

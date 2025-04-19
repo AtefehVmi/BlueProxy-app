@@ -58,7 +58,12 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
           )}
 
           {showRemainGb && (
-            <div className="flex items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1">
+            <div
+              className={cn(
+                "flex items-center border rounded-2xl border-borderGrey4 gap-1 px-2.5 py-1",
+                "dark:bg-dark dark:border-dark-200"
+              )}
+            >
               <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
               <TextXs>
                 {packagesLoading ? (

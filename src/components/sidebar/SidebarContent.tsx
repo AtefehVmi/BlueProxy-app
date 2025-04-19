@@ -13,6 +13,7 @@ import TextSm from "../Typography/TextSm";
 import { logout } from "@/services/Api";
 import LogoutIcon from "public/icons/logout-sidebar-icon.svg";
 import { ROUTES } from "@/constants/routes";
+import ThemeToggle from "../ThemeToggle";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", href: "/", icon: DashboardIcon },
@@ -59,7 +60,9 @@ const SidebarContent = () => {
                   <Link
                     className={cn(
                       "flex items-center gap-3 px-4 py-2.5 rounded cursor-pointer",
-                      isActive ? "text-white bg-activeBg" : "text-grey"
+                      isActive
+                        ? "text-white bg-activeBg dark:bg-darkActiveBg"
+                        : "text-grey"
                     )}
                     href={item.href}
                   >
@@ -102,6 +105,7 @@ const SidebarContent = () => {
         <LogoutIcon />
         Logout
       </button>
+      <ThemeToggle />
     </div>
   );
 };

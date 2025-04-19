@@ -80,7 +80,12 @@ const RotatingHeading: React.FC<Props> = ({
         <div className="flex gap-2 items-center">
           <h1 className="whitespace-nowrap">{title}</h1>
           {type === "premium_residential" && (
-            <div className="flex whitespace-nowrap items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1">
+            <div
+              className={cn(
+                "flex whitespace-nowrap items-center border rounded-2xl border-borderGrey4 gap-1 px-2 py-1",
+                "dark:border-border-dark-200"
+              )}
+            >
               <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
               <TextXs>
                 {packagesLoading ? <Loader /> : packages?.available_gb ?? 0} GB

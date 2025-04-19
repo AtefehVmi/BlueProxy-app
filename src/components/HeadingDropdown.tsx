@@ -48,7 +48,7 @@ const HeadingDropdown = () => {
         <div
           className={cn(
             "absolute top-6 right-0 py-1.5 px-1 rounded-md w-[8.44rem]",
-            "bg-white border border-borderGrey shadow-card-shadow"
+            "bg-white dark:bg-dark-200 border border-borderGrey dark:border-border-dark-200 shadow-card-shadow"
           )}
         >
           <button
@@ -58,6 +58,7 @@ const HeadingDropdown = () => {
             }}
             className={cn(
               "flex items-center gap-1.5 px-1.5 py-1 w-full rounded hover:bg-grey2",
+              "dark:bg-dark-200 dark:hover:bg-dark-200/10",
               activeButton === 1
                 ? "border border-borderGrey5 shadow-menu-dropdown"
                 : ""
@@ -70,7 +71,7 @@ const HeadingDropdown = () => {
             />
             <TextXs
               className={cn(
-                activeButton === 1 ? "text-black" : "text-textLightGrey"
+                activeButton === 1 ? "text-foreground" : "text-textLightGrey"
               )}
             >
               Logout
@@ -81,6 +82,7 @@ const HeadingDropdown = () => {
             onClick={() => setActiveButton(2)}
             className={cn(
               "flex items-center gap-1.5 px-1.5 py-1 w-full mt-1.5 rounded hover:bg-grey2",
+              "dark:bg-dark-200 dark:hover:bg-dark-200/10",
               activeButton === 2
                 ? "border border-borderGrey5 shadow-menu-dropdown"
                 : ""
@@ -93,7 +95,7 @@ const HeadingDropdown = () => {
             />
             <TextXs
               className={cn(
-                activeButton === 2 ? "text-black" : "text-textLightGrey"
+                activeButton === 2 ? "text-foreground" : "text-textLightGrey"
               )}
             >
               Settings
