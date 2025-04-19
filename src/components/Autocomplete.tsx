@@ -66,7 +66,6 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     onFocus,
     onBlur,
     borderLess = false,
-    left,
     disabled,
     ...rest
   } = props;
