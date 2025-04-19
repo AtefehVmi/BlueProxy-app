@@ -81,7 +81,7 @@ const ForgotPass = () => {
               }}
               startAdornment={<EmailIcon />}
               label="Email"
-              placeholder="magiq@mireon.net"
+              placeholder="Enter your email"
               className="mt-5"
             />
 
