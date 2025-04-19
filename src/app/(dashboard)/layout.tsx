@@ -12,7 +12,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
         <DesktopSidebar className="hidden lg:block" />
         <div className="bg-white mt-0 lg:mt-9 mb-0 lg:mb-6 lg:mr-5 lg:rounded-10 w-full overflow-y-auto flex flex-col">
           <MobileNavbar className="block lg:hidden" />
-          <main className="grow mt-8 lg:mt-14 mx-5 lg:mx-8 1700:mx-12">
+          <main className="grow mt-8 lg:mt-14 mx-5 lg:mx-6 1700:mx-12">
             {children}
           </main>
           <Footer className="flex justify-end mx-11 mt-16 mb-3.5" />

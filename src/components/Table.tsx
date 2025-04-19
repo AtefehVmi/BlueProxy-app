@@ -97,7 +97,7 @@ const Table = <T extends object>({
               >
                 <div className="flex flex-col items-center justify-center gap-2">
                   <NoDataImage />
-                  No data!
+                  No data to show
                   {noDataMessage}
                 </div>
               </td>

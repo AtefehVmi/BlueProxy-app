@@ -1,6 +1,8 @@
 "use client";
 
 import TextSm from "@/components/Typography/TextSm";
+import cn from "@/utils/cn";
+import NoDataImage from "public/no-data.svg";
 import React from "react";
 import {
   Pie,
@@ -24,7 +26,13 @@ interface PieChartProps {
 const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
   if (data.length <= 0)
     return (
-      <div className="text-textLightGrey font-medium text-base text-center">
+      <div
+        className={cn(
+          "text-textLightGrey font-medium text-base text-center flex flex-col items-center justify-center",
+          "py-5 lg:py-10"
+        )}
+      >
+        <NoDataImage />
         No data to show
       </div>
     );

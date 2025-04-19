@@ -13,10 +13,10 @@ const Dashboard = () => {
     <div>
       <DashboardHeading className="hidden lg:flex" showLastLogin showRemainGb />
 
-      <div className="grid grid-cols-1 lg:grid-cols-9 mt-60 gap-4 1420:gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-9 mt-60 gap-4 1420:gap-6 1700:gap-12">
         <div className="flex flex-col col-span-5">
           <Statistics />
-          <div className="mt-10 1420:mt-75">
+          <div className="mt-10 1420:mt-12">
             <ProxyCard
               bookmark
               href={ROUTES.ROTATING_RESIDENTIAL}

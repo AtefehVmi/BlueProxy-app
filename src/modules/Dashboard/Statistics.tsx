@@ -25,7 +25,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   return (
     <div
       className={cn(
-        "flex flex-wrap 1900:flex-nowrap items-center gap-3 1420:gap-5",
+        "flex flex-wrap 1900:flex-nowrap items-center gap-3 1700:gap-5",
         className
       )}
     >
@@ -36,14 +36,13 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         balance={isLoading ? <Loader /> : data?.user.balance ?? 0}
       />
       <StatisticsCard
-        title="Total GB consumed"
+        title="Total GB used"
         Icon={ConsumedGBIcon}
         desc="30.21 GB"
-        tag="15.8%"
       />
       <StatisticsCard title="Total GB left" Icon={LeftGBIcon} desc="204 GB" />
       <StatisticsCard
-        title="Average Response Time"
+        title="Response Time"
         Icon={ResponseTimeIcon}
         desc="0.14ms"
       />

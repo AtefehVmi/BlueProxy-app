@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import NoDataImage from "public/no-data.svg";
 import {
   Area,
   AreaChart,
@@ -10,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import cn from "@/utils/cn";
 
 interface ChartData {
   day: string;
@@ -23,7 +25,13 @@ interface AreaChartProps {
 const AreaCharts: React.FC<AreaChartProps> = ({ data = [] }) => {
   if (data.length <= 0)
     return (
-      <div className="text-textLightGrey font-medium text-base text-center">
+      <div
+        className={cn(
+          "text-textLightGrey font-medium text-base text-center",
+          "flex flex-col items-center justify-center py-5 lg:py-10"
+        )}
+      >
+        <NoDataImage />
         No data to show
       </div>
     );

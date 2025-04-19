@@ -31,7 +31,9 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
-    <Card className={cn(className, "w-full md:w-fit p-3")}>
+    <Card
+      className={cn(className, "flex-1 1700:flex-auto w-full md:w-fit p-3")}
+    >
       <div className="flex grow items-center gap-2">
         {Icon && <Icon className="text-textLightGrey" />}
         <TextXs className="text-textLightGrey whitespace-nowrap">
@@ -42,28 +44,19 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
         className={cn(
           "mt-1.5 flex items-center justify-between",
           tag && "gap-3",
-          includeButton && "gap-8"
+          includeButton && "gap-4 1700:gap-8"
         )}
       >
         {desc && (
-          <p className="text-22 font-medium whitespace-nowrap">{desc}</p>
+          <p className="text-lg 1700:text-22 font-medium whitespace-nowrap">
+            {desc}
+          </p>
         )}
         {balance || balance === 0 ? (
-          <p className="text-22 font-medium flex gap-0.5 items-center min-w-[3ch]">
+          <p className="text-lg 1700:text-22 font-medium flex gap-0.5 items-center min-w-[3ch]">
             ${balance}
           </p>
         ) : null}
-        {tag && (
-          <div
-            className={cn(
-              "border rounded-2xl px-2 py-0.5 border-borderGreen bg-lightGreen",
-              "flex items-center"
-            )}
-          >
-            <ArrowUpIcon />
-            <TextXs className="text-Green">{tag}</TextXs>
-          </div>
-        )}
         {includeButton && (
           <Button className="whitespace-nowrap" Icon={AddIcon} onClick={onOpen}>
             Top up
