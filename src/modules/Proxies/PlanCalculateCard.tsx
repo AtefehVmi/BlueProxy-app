@@ -7,6 +7,7 @@ import cn from "@/utils/cn";
 import PlanCard from "./PlanCard";
 import Autocomplete from "@/components/Autocomplete";
 import InputText from "@/components/InputText";
+import Loader from "@/components/Loader";
 
 type LocationOption = {
   label: string;
@@ -41,13 +42,12 @@ const PlanCalculateCard: React.FC<Props> = ({
     <Card className={cn(className)}>
       <div className="flex items-center justify-between">
         <TextSm>Custom plan calculator</TextSm>
-        <TextXs className="text-grey3">
-          Get instant pricing for any trafffic volume{" "}
-        </TextXs>
+        <TextXs className="text-grey3">Select your desired plan.</TextXs>
       </div>
 
       <div>
         <div className="mt-5 grid grid-cols-1 xl:grid-cols-2 1900:grid-cols-4 gap-2">
+          {!pricing && <Loader />}
           {pricing?.map(
             (plan: { plan: string; price: number; plan_id: number }) => (
               <PlanCard
@@ -76,12 +76,12 @@ const PlanCalculateCard: React.FC<Props> = ({
 
           <InputText
             onChange={(e) => setQuantity(Number(e.target.value))}
-            startAdornmentSecondary
             label="Select Quantity"
             className="w-full"
             startAdornment="Quantity"
             nextToStartAdronment={true}
             value={quantity}
+            paddingY="py-[5.2px]"
             type="number"
           />
         </div>

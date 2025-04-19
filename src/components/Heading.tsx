@@ -31,6 +31,7 @@ const Heading = () => {
         <Link
           className="rounded-lg bg-grey2 hover:bg-gray-200 p-3"
           href={"https://t.me/beyondproxys"}
+          target="_blank"
         >
           <TelegramIcon />
         </Link>
@@ -63,7 +64,10 @@ const Heading = () => {
         </div>
       </div>
 
-      <div className="bg-grey2 rounded-lg p-2.5 gap-1.5 flex items-center">
+      <div
+        className="bg-grey2 rounded-lg p-2.5 gap-1.5 flex items-center cursor-pointer"
+        onClick={onOpen}
+      >
         <div className="flex gap-1.5 items-center">
           <BalanceIcon />
           <TextXs className="text-textLightGrey">Balance</TextXs>

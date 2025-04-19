@@ -145,7 +145,6 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
 
         <InputText
           onChange={(e) => setQuantity(Number(e.target.value))}
-          startAdornmentSecondary
           label="Select Quantity"
           className="mt-4 w-full"
           startAdornment="Quantity"
@@ -170,7 +169,7 @@ const PurchaseCard: React.FC<PurchaseCardProps> = ({
           label="Apply Coupon"
           className="mt-4 w-full"
           labelTextNextToLabel="(Optional)"
-          startAdornmentSecondary="Code"
+          startAdornment="Code"
           nextToStartAdronment={true}
           value={couponCode}
           endAdornment={

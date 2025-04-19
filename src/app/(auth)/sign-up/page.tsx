@@ -49,6 +49,12 @@ const SignUpPage = () => {
     toastOnError: true,
   });
 
+  const { loading: googleLoading, fetch: oauthFetch } = useFetch(
+    googleLogin,
+    false,
+    { toastOnError: true }
+  );
+
   const router = useRouter();
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
@@ -70,14 +76,13 @@ const SignUpPage = () => {
     }
   };
 
-  const onGoogleLogin = async () => {
+  const onGoogleLogin = async (e: React.SyntheticEvent) => {
+    e.preventDefault();
     try {
-      const res = await googleLogin();
-      toast.success("you're being redirected...");
-
-      setTimeout(() => {
-        return router.push(res.data.url);
-      }, 1500);
+      oauthFetch().then((resp) => {
+        toast.success("you're being redirected...");
+        router.push(resp.url);
+      });
     } catch (error) {
       console.log("failed", error);
     }
@@ -101,6 +106,7 @@ const SignUpPage = () => {
             </TextXs>
           </div>
           <LoginWithGoogle
+            loading={googleLoading}
             title="Sign up with Google"
             onSubmit={onGoogleLogin}
           />
@@ -126,7 +132,7 @@ const SignUpPage = () => {
           }}
           startAdornment={<EmailIcon />}
           label="Email"
-          placeholder="magiq@mireon.net"
+          placeholder="Your email"
           className="mt-5"
         />
 

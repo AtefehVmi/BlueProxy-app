@@ -7,8 +7,8 @@ import ProtocolsIcon from "public/icons/protocols.svg";
 
 const DatacenterProxies = () => {
   return (
-    <div>
-      <div className="flex flex-wrap gap-6">
+    <div className="flex-1">
+      <div className="flex flex-wrap gap-4 2xl:gap-6">
         <FeaturesCard
           Icon={FeaturesIcon}
           title="Features"

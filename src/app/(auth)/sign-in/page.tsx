@@ -3,7 +3,6 @@
 import InputText from "@/components/InputText";
 import EmailIcon from "public/auth/mail-icon.svg";
 import LockIcon from "public/auth/lock-icon.svg";
-import EyeIcon from "public/auth/eye-off.svg";
 import Button from "@/components/Button";
 import { useState } from "react";
 import Link from "next/link";
@@ -17,6 +16,7 @@ import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
 import TextXs from "@/components/Typography/TextXs";
 import TextSm from "@/components/Typography/TextSm";
+import PasswordInput from "@/components/PasswordInput";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -42,6 +42,13 @@ const SignInPage = () => {
   const { loading, fetch: loginFetch } = useFetch(login, false, {
     toastOnError: true,
   });
+
+  const { loading: googleLoading, fetch: oauthFetch } = useFetch(
+    googleLogin,
+    false,
+    { toastOnError: true }
+  );
+
   const router = useRouter();
 
   const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
@@ -62,14 +69,13 @@ const SignInPage = () => {
     }
   };
 
-  const onGoogleLogin = async () => {
+  const onGoogleLogin = async (e: React.SyntheticEvent) => {
+    e.preventDefault();
     try {
-      const res = await googleLogin();
-      toast.success("you're being redirected...");
-
-      setTimeout(() => {
-        return router.push(res.data.url);
-      }, 1500);
+      oauthFetch().then((resp) => {
+        toast.success("you're being redirected...");
+        router.push(resp.url);
+      });
     } catch (error) {
       console.log("failed", error);
     }
@@ -93,6 +99,7 @@ const SignInPage = () => {
           </div>
 
           <LoginWithGoogle
+            loading={googleLoading}
             title="Sign in with Google"
             onSubmit={onGoogleLogin}
           />
@@ -118,11 +125,11 @@ const SignInPage = () => {
           }}
           startAdornment={<EmailIcon />}
           label="Email"
-          placeholder="magiq@mireon.net"
+          placeholder="Enter your email"
           className="mt-5"
         />
 
-        <InputText
+        <PasswordInput
           error={!!errors.password?.message}
           description={errors.password?.message}
           allocateSpaceForDescription
@@ -139,7 +146,6 @@ const SignInPage = () => {
             trigger("password");
           }}
           startAdornment={<LockIcon />}
-          endAdornment={<EyeIcon />}
           label="Password"
           placeholder="Enter your password"
           className="mt-5"

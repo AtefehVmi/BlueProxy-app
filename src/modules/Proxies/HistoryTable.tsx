@@ -11,6 +11,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Invoices, InvoicesProps } from "@/services/models";
+import StatusColumn from "@/components/Cells/StatusColumn";
 
 const columnHelper = createColumnHelper<InvoicesProps>();
 
@@ -62,7 +63,7 @@ const HistoryTable = ({
     columnHelper.accessor("amount", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Amount
+          Price
         </TextXs>
       ),
       cell: (info) => (
@@ -72,7 +73,7 @@ const HistoryTable = ({
     columnHelper.accessor("days", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Plan
+          Duration
         </TextXs>
       ),
       cell: (info) => (
@@ -87,36 +88,13 @@ const HistoryTable = ({
       ),
       cell: (info) => {
         const value = info.getValue();
-        return (
-          <div
-            className={cn(
-              "flex items-center w-fit gap-1 border rounded-2xl px-3 py-1 shadow-status-shadow",
-              value === "Completed" || "Confirmed"
-                ? "border-lightGreen bg-borderGreen text-Green2"
-                : value === "Expired" || "Failed"
-                ? "text-red border-red bg-red/20"
-                : "text-grey3"
-            )}
-          >
-            <span
-              className={cn(
-                "rounded-full h-2 w-2",
-                value === "Completed" || "Confirmed"
-                  ? "bg-Green2"
-                  : value === "Expired" || "Failed"
-                  ? "bg-red"
-                  : "bg-grey3"
-              )}
-            ></span>
-            <TextSm className="font-medium">{value || "null"}</TextSm>
-          </div>
-        );
+        return <StatusColumn value={value} />;
       },
     }),
     columnHelper.accessor("created_at", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Date
+          Order Date
         </TextXs>
       ),
       cell: (info) => {
@@ -148,16 +126,7 @@ const HistoryTable = ({
       cell: (info) => {
         const formatDate = (timestamp: string): string => {
           const date = new Date(timestamp);
-          return date
-            .toLocaleString("en-GB", {
-              day: "2-digit",
-              month: "2-digit",
-              year: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: false,
-            })
-            .replace(",", "");
+          return date.toLocaleDateString();
         };
 
         return (
@@ -166,24 +135,22 @@ const HistoryTable = ({
       },
     }),
     columnHelper.accessor("payment_id", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Order
-        </TextXs>
-      ),
+      header: () => <></>,
       cell: (info) => {
         const value = info.getValue();
         const isSelected = selectedRow?.payment_id === value;
 
         return (
-          <Button
-            variant={isSelected ? "primary" : "secondary"}
-            className="px-4 py-1"
-            disabled={new Date(info.row.original.expire_at) < new Date()}
-            onClick={() => setSelectedRow(info.row.original)}
-          >
-            {isSelected ? "Open" : "View"}
-          </Button>
+          <div className="w-28">
+            <Button
+              variant={isSelected ? "primary" : "secondary"}
+              className="px-4 !py-1 !leading-5"
+              disabled={new Date(info.row.original.expire_at) < new Date()}
+              onClick={() => setSelectedRow(info.row.original)}
+            >
+              {isSelected ? "Selected" : "View"}
+            </Button>
+          </div>
         );
       },
     }),

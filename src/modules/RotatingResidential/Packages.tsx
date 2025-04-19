@@ -5,6 +5,7 @@ import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import { PackageData } from "@/constants/types";
 import cn from "@/utils/cn";
+import { getDiscountNumber } from "@/utils/volumeDiscount";
 import { createColumnHelper } from "@tanstack/react-table";
 
 const columnHelper = createColumnHelper<PackageData>();
@@ -21,44 +22,44 @@ const Packages = ({
   const data: PackageData[] = [
     {
       traffic: 1,
-      volumeDiscount: 10,
+      volumeDiscount: getDiscountNumber(1),
       pricePerGB: 3.0,
-      totalPrice: 2.5,
+      totalPrice: 3.0,
       action: "Select",
     },
     {
       traffic: 5,
-      volumeDiscount: 3,
+      volumeDiscount: getDiscountNumber(5),
       pricePerGB: 2.85,
-      totalPrice: 12.5,
+      totalPrice: 14.25,
       action: "Select",
     },
     {
       traffic: 10,
-      volumeDiscount: 0,
+      volumeDiscount: getDiscountNumber(10),
       pricePerGB: 2.7,
-      totalPrice: 25.0,
+      totalPrice: 27.0,
       action: "Select",
     },
     {
       traffic: 25,
-      volumeDiscount: 0,
+      volumeDiscount: getDiscountNumber(25),
       pricePerGB: 2.55,
-      totalPrice: 60.0,
+      totalPrice: 63.75,
       action: "Select",
     },
     {
       traffic: 50,
-      volumeDiscount: 6,
+      volumeDiscount: getDiscountNumber(50),
       pricePerGB: 2.4,
       totalPrice: 120.0,
       action: "Select",
     },
     {
       traffic: 100,
-      volumeDiscount: 4,
-      pricePerGB: 2.0,
-      totalPrice: 230.0,
+      volumeDiscount: getDiscountNumber(100),
+      pricePerGB: 1.95,
+      totalPrice: 195.0,
       action: "Select",
     },
   ];
@@ -128,7 +129,7 @@ const Packages = ({
           <div className="w-full flex justify-end pr-2">
             <Button
               variant={isSelected ? "primaryBig" : "secondary"}
-              onClick={() => onSelectPackage(isSelected ? null : rowData)}
+              onClick={() => onSelectPackage(rowData)}
               className="w-[104px]"
             >
               {isSelected ? "Selected" : "Select"}

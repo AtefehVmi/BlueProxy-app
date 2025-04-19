@@ -95,8 +95,12 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   };
 
   return (
-    <Card className={cn("p-0 lg:max-w-[547px] w-full relative", className)}>
-      {/* Header */}
+    <Card
+      className={cn(
+        "p-0.5 w-full flex flex-col relative pb-1 max-h-[560px]",
+        className
+      )}
+    >
       <div className="p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden">
         <div className="flex items-center gap-5">
           <TextXs>Proxy List</TextXs>
@@ -108,12 +112,12 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
           onClick={copyAllToClipboard}
           className="rounded-lg bg-grey2 hover:bg-gray-200 px-2.5 py-2 cursor-pointer"
         >
-          {copiedAll ? <TickIcon className="w-4 h-4" /> : <CopyIcon />}
+          {copiedAll ? <TickIcon className="w-4 h-[19px]" /> : <CopyIcon />}
         </p>
       </div>
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}
-      <div className="p-3 flex flex-col gap-2.5 overflow-auto max-h-[350px] h-full relative">
+      <div className="p-3 flex flex-col gap-2.5 pb-20 overflow-auto flex-1 relative">
         {loading && <Loader />}
         {proxies?.map((item, index) => (
           <div
@@ -122,7 +126,9 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
           >
-            <TextSm className="text-grey8 hover:text-black">{item}</TextSm>
+            <TextSm className="text-grey8 hover:text-black whitespace-nowrap">
+              {item}
+            </TextSm>
 
             {hoveredIndex === index && (
               <Button
@@ -135,10 +141,9 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             )}
           </div>
         ))}
-
-        <div className="sticky -bottom-3 left-0 w-full">
-          <Image src={FadeEffect} alt="Fade Effect" className="w-full -ml-3" />
-        </div>
+      </div>
+      <div className="absolute -bottom-3 left-0 right-0 w-full">
+        <Image src={FadeEffect} alt="" className="w-full" />
       </div>
 
       {AutoCompleteDisplay && (

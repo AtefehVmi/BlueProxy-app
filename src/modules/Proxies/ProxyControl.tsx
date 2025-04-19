@@ -2,7 +2,7 @@
 
 import { QUERY_KEYS } from "@/constants/keys";
 import PlanCalculateCard from "./PlanCalculateCard";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getCountries } from "@/services/Api";
 import OrderSummary from "../RotatingResidential/OrderSummary";
 import React, { useEffect, useState } from "react";
@@ -16,19 +16,33 @@ type Props = {
 };
 
 const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
-  const { fetch: createOrderFetch } = useFetch(createProxyOrder, false, {
-    toastOnError: true,
-  });
+  const { fetch: createOrderFetch, loading: createLoading } = useFetch(
+    createProxyOrder,
+    false,
+    {
+      toastOnError: true,
+    }
+  );
   const [price, setPrice] = useState<number>(0);
   const [selectedPlanID, setSelectedPlanID] = useState<number | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
   const [locationID, setLocationID] = useState<number | null>(null);
+  const [coupon, setCoupon] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
 
   const { data: locations } = useQuery({
     queryKey: QUERY_KEYS.LOCATIONS,
     queryFn: () => getCountries(),
   });
+
+  useEffect(() => {
+    if (Array.isArray(pricing)) {
+      setSelectedPlan(pricing[0]);
+      setSelectedPlanID(pricing[0].plan_id);
+    }
+  }, [pricing]);
+
+  const queryClient = useQueryClient();
 
   const locationOptions =
     locations?.map((location) => ({
@@ -59,21 +73,24 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
       plan_name: selectedPlan.plan,
       location_id: locationID,
       qty: quantity,
+      coupon: coupon,
       click: true,
     };
 
     try {
       await createOrderFetch(data);
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.INVOICES,
+      });
       toast.success("Order created successfully!");
     } catch (error) {
       console.error("Order creation failed:", error);
-      toast.error("Order creation failed.");
     }
   };
 
   return (
-    <div>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10">
+    <div className="h-full">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-10">
         <PlanCalculateCard
           pricing={pricing}
           locationOptions={locationOptions}
@@ -84,14 +101,17 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
           selectedPlanID={selectedPlanID}
           setSelectedPlanID={setSelectedPlanID}
           setPrice={setPrice}
-          className="col-span-1 lg:col-span-8 h-fit"
+          className="col-span-1 xl:col-span-8 h-fit"
         />
 
         <OrderSummary
           pricing={selectedPlan}
+          type="static"
           planOnSubmit={onSubmit}
+          submitLoading={createLoading}
+          setCouponCode={setCoupon}
           totalPrice={price}
-          className="col-span-1 lg:col-span-4 w-full"
+          className="col-span-1 xl:col-span-4 w-full"
         />
       </div>
     </div>

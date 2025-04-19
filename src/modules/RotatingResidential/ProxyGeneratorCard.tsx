@@ -21,7 +21,7 @@ const rotationOptions = [
   { label: "Sticky", value: "sticky" },
 ];
 const formatOptions = [
-  { label: "ip:port:username:password", value: "1" },
+  { label: "hostname:port:username:password", value: "1" },
   {
     label: "hostname:port@username:password",
     value: "2",
@@ -79,9 +79,11 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     })) || [];
 
   const handleCountryChange = (selectedCountryName: string) => {
-    setSelectedCountry(selectedCountryName);
-    setSelectedState("");
-    setSelectedCity("");
+    if (selectedCountryName) {
+      setSelectedCountry(selectedCountryName);
+      setSelectedState("");
+      setSelectedCity("");
+    }
   };
 
   const selectedCountryData = countries?.find(
@@ -160,52 +162,54 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   };
 
   return (
-    <Card className="p-3 w-fit">
+    <Card className="p-3">
       <TextXs className="border-b-2 border-dashed border-grey7 pb-4">
         Proxy Generator
       </TextXs>
 
-      <div className="flex mt-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 mt-4 gap-4">
+        <input
+          autoComplete="false"
+          name="hidden"
+          type="text"
+          style={{ display: "none" }}
+        />
         <Autocomplete
           nextToStartAdronment={true}
-          nextToStartAdronmentLeft={70}
           startAdornment="Socket"
           options={portOptions}
           value={selectedPort}
           onChange={({ value }) => setSelectedPort(value)}
           label="Port"
-          className="w-52"
         />
         <Autocomplete
           nextToStartAdronment={true}
-          nextToStartAdronmentLeft={70}
           startAdornment="Cycling"
           label="Rotation"
           value={selectedRotation}
           options={rotationOptions}
           onChange={({ value }) => setSelectedRotation(value)}
-          className="w-52"
         />
-      </div>
 
-      <div className="flex mt-4 gap-4">
         <InputText
           nextToStartAdronment={true}
           label="Quantity"
-          startAdornmentSecondary="Amount"
-          className="w-36"
+          startAdornment="Amount"
+          className="lg:col-span-2"
           value={quantity}
+          type="number"
           onChange={(e) => setQuantity(Number(e.target.value))}
-          paddingY="py-5"
+          paddingY="py-1.5"
         />
         <Autocomplete
           nextToStartAdronment={true}
+          left="pl-[100px]"
           startAdornment="Structure"
           label="Format"
+          className="lg:col-span-2"
           value={selectedFormat}
           options={formatOptions}
           onChange={({ value }) => setSelectedFormat(value)}
-          className="max-w-[269px]"
         />
       </div>
 
@@ -229,10 +233,11 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           fullWidth
+          autoComplete="off"
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={115}
           startAdornment="Select Country"
-          left="pl-32"
+          left="pl-[138px]"
           options={isLoactionEnabled ? countryOptions : []}
           value={selectedCountry}
           onChange={({ value }) => handleCountryChange(value)}
@@ -241,30 +246,33 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         />
       </div>
 
-      <div className="flex gap-4 mt-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
         <Autocomplete
           searchable
           nextToStartAdronment={true}
           nextToStartAdronmentLeft={95}
-          startAdornment="Select State"
-          left="pl-28"
+          autoComplete="off"
+          startAdornment="State"
           label="State"
           value={selectedState}
           options={isLoactionEnabled ? stateOptions : []}
           onChange={({ value }) => handleStateChange(value)}
           className="w-full"
-          disabled={!isLoactionEnabled}
+          disabled={
+            !isLoactionEnabled || selectedCountry === "any" || !selectedCountry
+          }
         />
         <Autocomplete
           searchable
           nextToStartAdronment={true}
-          startAdornment="Select City"
+          autoComplete="off"
+          startAdornment="City"
           label="City"
           value={selectedCity}
           options={isLoactionEnabled ? cityOptions : []}
           onChange={({ value }) => handleCityChange(value)}
           className="w-full"
-          disabled={!isLoactionEnabled}
+          disabled={!isLoactionEnabled || !selectedState}
         />
       </div>
 

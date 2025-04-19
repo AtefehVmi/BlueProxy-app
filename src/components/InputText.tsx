@@ -10,7 +10,6 @@ type CustomProps = {
   error?: boolean;
   fullWidth?: boolean;
   startAdornment?: React.ReactNode;
-  startAdornmentSecondary?: React.ReactNode;
   nextToStartAdronment?: boolean;
   endAdornment?: React.ReactNode;
   label?: string;
@@ -19,7 +18,7 @@ type CustomProps = {
   allocateSpaceForDescription?: boolean;
   labelAdorment?: React.ReactNode;
   startAdornmentClassName?: string;
-  paddingY?: "py-4" | "py-5" | "py-6";
+  paddingY?: string;
   searchBar?: boolean;
 };
 
@@ -37,21 +36,19 @@ const InputText = (props: InputTextProps) => {
     description,
     nextToStartAdronment,
     startAdornment,
-    startAdornmentSecondary,
     endAdornment,
     labelAdorment,
     allocateSpaceForDescription = false,
     onFocus,
     onBlur,
     startAdornmentClassName,
-    paddingY = "py-4", // Default to py-4
+    paddingY = "py-2", // Default to py-4
     searchBar = false,
     ...rest
   } = props;
 
   const [focus, setFocus] = useState(false);
   const startAdornmentRef = useRef<HTMLSpanElement | null>(null);
-  const startAdornmentSecondaryRef = useRef<HTMLSpanElement | null>(null);
 
   const handleFocusChange = (event: React.FocusEvent<HTMLInputElement>) => {
     setFocus(true);
@@ -65,7 +62,7 @@ const InputText = (props: InputTextProps) => {
 
   const classes = {
     root: cn(
-      "w-[316px] flex flex-col gap-1.5",
+      "w-full flex flex-col gap-2",
       fullWidth && "w-full",
       focus ? "text-black" : "text-grey",
       className
@@ -77,33 +74,31 @@ const InputText = (props: InputTextProps) => {
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex items-center",
+      "relative flex items-center gap-3",
       searchBar
-        ? "border-none border-0 shadow-none bg-transparent p-0"
+        ? "border-none border-0 shadow-none bg-transparent p-0 bg-grey2"
         : paddingY,
-      "rounded-md border border-solid border-borderGrey",
+      "rounded border border-solid border-borderGrey",
       focus
         ? "border-lightBlue shadow-input-focus"
         : "border-borderGrey shadow-input-normal"
     ),
     input: cn(
-      "px-2.5 w-full h-full absolute font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-black",
-      startAdornment && "pl-10",
-      startAdornmentSecondary && "pl-24",
+      "px-2.5 w-full h-full font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-black",
       startAdornmentClassName,
-      endAdornment && "pr-3"
+      endAdornment && "pr-3",
+      startAdornment && "pl-0"
     ),
     searchInput: cn(
-      "w-full h-full pl-10 pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-black",
+      "w-full h-full pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-black",
       disabled && "cursor-not-allowed opacity-50",
       "border-none shadow-none"
     ),
     startAdornment: cn(
-      "absolute left-3 text-sm font-medium text-textLightGrey",
+      "pl-3 text-sm font-medium text-textLightGrey",
       startAdornmentClassName
     ),
-    startAdornmentSecondary:
-      "absolute left-3 text-sm font-medium text-textLightGrey",
+    startAdornmentSecondary: "text-sm font-medium text-textLightGrey",
     endAdornment: cn("absolute right-1 text-black font-medium text-sm"),
   };
 
@@ -127,19 +122,19 @@ const InputText = (props: InputTextProps) => {
         </div>
       )}
       <div className={classes.inputWrapper}>
-        <span
-          ref={startAdornmentRef}
-          className={cn(classes.startAdornment, "flex items-center gap-3")}
-        >
-          {startAdornment && startAdornment}
-          {nextToStartAdronment && <Lines className="h-4 w-auto" />}
-        </span>
-        <span
-          ref={startAdornmentSecondaryRef}
-          className={classes.startAdornmentSecondary}
-        >
-          {startAdornmentSecondary && startAdornmentSecondary}
-        </span>
+        {startAdornment && (
+          <span
+            ref={startAdornmentRef}
+            className={cn(classes.startAdornment, "flex items-center gap-3")}
+          >
+            {startAdornment}
+          </span>
+        )}
+        {nextToStartAdronment && (
+          <div>
+            <Lines className="h-4 min-w-2" />
+          </div>
+        )}
 
         {searchBar ? (
           <Input

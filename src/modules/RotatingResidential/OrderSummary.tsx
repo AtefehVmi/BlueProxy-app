@@ -4,21 +4,30 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
+import { QUERY_KEYS } from "@/constants/keys";
 import { PackageData } from "@/constants/types";
 import useFetch from "@/hooks/useFetch";
-import { createPremiumResiOrder } from "@/services/Api";
+import {
+  checkCoupon,
+  createPremiumResiOrder,
+  getPremiumResiPricing,
+} from "@/services/Api";
 import cn from "@/utils/cn";
+import { getDiscountNumber } from "@/utils/volumeDiscount";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import BGImage from "public/order-summary-bg.png";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 interface OrderSummaryProps {
   selectedPackage?: PackageData | null;
   className?: string;
   totalPrice?: number;
-  discount?: number;
   pricing?: any;
+  type: "residential" | "static";
+  setCouponCode?: any;
+  submitLoading?: boolean;
   planOnSubmit?: (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => void;
@@ -28,14 +37,67 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   className,
   selectedPackage,
   totalPrice,
-  discount,
+  setCouponCode,
+  submitLoading,
+  type,
   pricing,
   planOnSubmit,
 }) => {
-  const { fetch: OrderFetch } = useFetch(createPremiumResiOrder, false, {
-    toastOnError: true,
-  });
+  const { fetch: OrderFetch, loading } = useFetch(
+    createPremiumResiOrder,
+    false,
+    {
+      toastOnError: true,
+    }
+  );
   const [coupon, setCoupon] = useState("");
+  const [couponDiscount, setCouponDiscount] = useState(0);
+  const [discount, setDiscount] = useState(
+    selectedPackage?.volumeDiscount ?? 0
+  );
+
+  const queryClient = useQueryClient();
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.PREMIUM_RESI,
+    queryFn: () => getPremiumResiPricing(),
+  });
+
+  const pricePerGB = data?.length ? parseFloat(data[0].price) : 3;
+
+  const { fetch: fetchCheckCoupon, loading: checkLoading } = useFetch(
+    checkCoupon,
+    false,
+    { toastOnError: true }
+  );
+
+  useEffect(() => {
+    if (selectedPackage) {
+      setDiscount(selectedPackage?.volumeDiscount + couponDiscount);
+    }
+  }, [selectedPackage]);
+
+  const handleCouponCheck = () => {
+    fetchCheckCoupon(coupon)
+      .then((resp) => {
+        if (setCouponCode) {
+          setCouponCode(coupon);
+        }
+        if (type === "residential") {
+          let volumeDiscount = 0;
+          if (selectedPackage) {
+            volumeDiscount = getDiscountNumber(selectedPackage?.traffic);
+          }
+          setCouponDiscount(resp.discount);
+          setDiscount(resp.discount + volumeDiscount);
+        } else {
+          setDiscount(resp.discount);
+        }
+      })
+      .catch(() => {
+        setDiscount(0);
+      });
+  };
 
   const onSubmit = async () => {
     if (!selectedPackage) {
@@ -49,18 +111,19 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         coupon: coupon,
       };
 
-      const res = await OrderFetch(payload);
-      console.log(res);
-      toast.success("Order created successfully!");
+      await OrderFetch(payload);
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.INVOICES,
+      });
+      toast.success("Order completed successfully!");
     } catch (error) {
       console.log("Order creation failed:", error);
-      toast.error("Order creation failed.");
     }
   };
 
   const priceAfterDiscount = selectedPackage
     ? selectedPackage.totalPrice -
-      (selectedPackage.volumeDiscount * selectedPackage.totalPrice) / 100
+      (couponDiscount * selectedPackage.totalPrice) / 100
     : 0;
 
   return (
@@ -71,8 +134,14 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           placeholder="Discount code"
           value={coupon}
           onChange={(e) => setCoupon(e.target.value)}
+          paddingY="py-2"
         />
-        <Button variant="secondary" className="whitespace-nowrap">
+        <Button
+          variant="secondary"
+          className="whitespace-nowrap"
+          loading={checkLoading}
+          onClick={handleCouponCheck}
+        >
           Apply Code
         </Button>
       </div>
@@ -102,14 +171,14 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">Price Per GB</TextSm>
                 <TextSm className="font-medium">
-                  ${selectedPackage.pricePerGB}
+                  ${selectedPackage.pricePerGB.toFixed(2)}
                 </TextSm>
               </div>
 
               <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 border-dashed">
                 <TextSm className="font-medium text-lightBlue">Discount</TextSm>
                 <TextSm className="font-medium text-lightBlue">
-                  {selectedPackage.volumeDiscount}%
+                  {discount}%
                 </TextSm>
               </div>
 
@@ -117,16 +186,17 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
                   <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
-                    ${selectedPackage.totalPrice}
+                    ${(selectedPackage.traffic * pricePerGB).toFixed(2)}
                   </p>
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
-                    ${priceAfterDiscount}
+                    ${priceAfterDiscount?.toFixed(2)}
                   </TextSm>
                 </div>
               </div>
 
               <Button
                 onClick={onSubmit}
+                loading={loading}
                 className="mt-3 w-full"
                 variant="primaryBig"
               >
@@ -162,11 +232,16 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center">
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
-                  <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
-                    ${totalPrice}
-                  </p>
+                  {discount > 0 && (
+                    <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
+                      ${totalPrice}
+                    </p>
+                  )}
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
-                    ${totalPrice - (discount ?? 0 * totalPrice) / 100}
+                    $
+                    {(totalPrice - (discount ?? 0 * totalPrice) / 100).toFixed(
+                      2
+                    )}
                   </TextSm>
                 </div>
               </div>
@@ -174,6 +249,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <Button
                 onClick={planOnSubmit}
                 className="mt-3 w-full"
+                loading={submitLoading}
                 variant="primaryBig"
               >
                 Complete Order

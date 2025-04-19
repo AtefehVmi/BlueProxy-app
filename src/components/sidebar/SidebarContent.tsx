@@ -12,6 +12,7 @@ import Link from "next/link";
 import TextSm from "../Typography/TextSm";
 import { logout } from "@/services/Api";
 import LogoutIcon from "public/icons/logout-sidebar-icon.svg";
+import { ROUTES } from "@/constants/routes";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", href: "/", icon: DashboardIcon },
@@ -42,7 +43,9 @@ const SidebarContent = () => {
   return (
     <div className="px-6 pt-11 h-[calc(100%_-_30px)] flex flex-col justify-between">
       <div>
-        <LogoIcon />
+        <Link href={ROUTES.DASHBOARD}>
+          <LogoIcon />
+        </Link>
         <div className="mt-10 flex flex-col gap-9">
           <ul className="flex flex-col gap-5">
             {SIDEBAR_ITEMS.map((item) => {

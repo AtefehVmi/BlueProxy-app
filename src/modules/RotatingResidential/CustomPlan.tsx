@@ -7,6 +7,7 @@ import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import { PackageData } from "@/constants/types";
 import cn from "@/utils/cn";
+import { getDiscountNumber } from "@/utils/volumeDiscount";
 import React, { useState } from "react";
 
 interface CustomPlanProps {
@@ -26,12 +27,15 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
     e?.preventDefault();
     const gb = parseFloat(gbAmount);
     if (!isNaN(gb) && gb > 0) {
-      const calculatedTotal = gb * pricePerGB;
+      const discount = getDiscountNumber(gb);
+      const discountedPricePerGB = pricePerGB * (1 - discount / 100);
+      const calculatedTotal = gb * discountedPricePerGB;
+
       onSelectCustomPlan({
         traffic: gb,
-        volumeDiscount: 0,
-        pricePerGB: pricePerGB,
-        totalPrice: calculatedTotal,
+        volumeDiscount: discount,
+        pricePerGB: discountedPricePerGB,
+        totalPrice: +calculatedTotal.toFixed(2),
         action: "Custom Plan",
       });
     }
@@ -51,6 +55,7 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
             placeholder="Enter GB Amount"
             endAdornment="GB"
             className="w-full"
+            type="number"
             value={gbAmount}
             onChange={(e) => setGbAmount(e.target.value)}
           />

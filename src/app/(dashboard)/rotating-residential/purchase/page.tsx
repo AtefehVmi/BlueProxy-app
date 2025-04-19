@@ -9,7 +9,7 @@ import ProtocolsIcon from "public/icons/protocols.svg";
 const Purchase = () => {
   return (
     <div>
-      <div className="flex flex-wrap gap-6">
+      <div className="flex flex-wrap gap-4 1700:gap-6">
         <FeaturesCard
           Icon={FeaturesIcon}
           title="Features"

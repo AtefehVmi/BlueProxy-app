@@ -4,13 +4,14 @@ import { useState } from "react";
 import OrderSummary from "./OrderSummary";
 import PackageSelection from "./PackageSelection";
 import { PackageData } from "@/constants/types";
+import { getDiscountNumber } from "@/utils/volumeDiscount";
 
 const Order = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageData | null>({
     traffic: 5,
-    volumeDiscount: 3,
+    volumeDiscount: getDiscountNumber(5),
     pricePerGB: 2.85,
-    totalPrice: 12.5,
+    totalPrice: 14.25,
     action: "Select",
   });
 
@@ -20,7 +21,11 @@ const Order = () => {
         selectedPackage={selectedPackage}
         onSelectPackage={setSelectedPackage}
       />
-      <OrderSummary selectedPackage={selectedPackage} className="h-fit" />
+      <OrderSummary
+        type="residential"
+        selectedPackage={selectedPackage}
+        className="h-fit"
+      />
     </div>
   );
 };

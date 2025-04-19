@@ -12,7 +12,14 @@ import {
 } from "./models";
 import { ProductsData } from "@/constants/types";
 
-// Create Axios instance
+if (typeof process.env.NEXT_PUBLIC_API_BASEURL === "undefined") {
+  throw new Error("Base URL is NOT configured, please configure it.");
+} else {
+  console.log(
+    `[SERVICES] Using ${process.env.NEXT_PUBLIC_API_BASEURL} as base URL`
+  );
+}
+
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
 });
@@ -77,7 +84,7 @@ export async function login(payload: {
   return await instance.post("auth/login", payload);
 }
 
-export async function googleLogin() {
+export async function googleLogin(): Promise<any> {
   return await instance.get("auth/google");
 }
 
@@ -171,6 +178,10 @@ export async function getInvoicesData(
   return await instance.get("invoices", {
     params: { active, count: count ?? 10, current: current ?? 0 },
   });
+}
+
+export async function checkCoupon(code: string): Promise<any> {
+  return await instance.get("balance/coupon", { params: { code } });
 }
 
 export async function residentialGenerator(

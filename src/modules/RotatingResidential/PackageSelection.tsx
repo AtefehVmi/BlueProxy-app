@@ -22,7 +22,7 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
     queryFn: () => getPremiumResiPricing(),
   });
 
-  const pricePerGB = data?.length ? parseFloat(data[0].price) : 2.5;
+  const pricePerGB = data?.length ? parseFloat(data[0].price) : 3;
 
   const handleSelectPackage = (packageData: PackageData | null) => {
     onSelectPackage(packageData);
