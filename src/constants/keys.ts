@@ -9,4 +9,7 @@ export const QUERY_KEYS = {
   GENERATOR: (type: string, id: number) => ["generator", type, id],
   RESIDENTIAL_COUNTRIES: ["countries"],
   RESIDENTIAL_GENERATOR: ["residential-generator"],
+  USED_GB: ["used-gb"],
+  USED_PERCENT: ["used-percent"],
+  RES_TIME: ["res-time"],
 };

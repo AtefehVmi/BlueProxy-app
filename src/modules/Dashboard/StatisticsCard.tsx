@@ -14,8 +14,8 @@ interface StatisticsCardProps {
   title: string;
   balance?: React.ReactNode | number;
   Icon?: FC<SVGProps<SVGElement>>;
-  desc?: string;
-  tag?: string;
+  desc?: React.ReactNode | number;
+  tag?: React.ReactNode | number;
   includeButton?: boolean;
 }
 
@@ -61,6 +61,17 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
           <Button className="whitespace-nowrap" Icon={AddIcon} onClick={onOpen}>
             Top up
           </Button>
+        )}
+        {tag && (
+          <div
+            className={cn(
+              "rounded-2xl border border-borderGreen bg-lightGreen dark:bg-Green3 text-Green",
+              "text-xs font-medium flex items-center gap-1 px-2 py-1 dark:text-white"
+            )}
+          >
+            <ArrowUpIcon className="text-Green dark:text-white" />
+            {tag}
+          </div>
         )}
       </div>
       <TopUpModal isOpen={isOpen} handleClose={onClose} />

@@ -52,6 +52,7 @@ export default {
         lightGreen: "#1AF47C33",
         Green: "#20ED7C",
         Green2: "#0EC560",
+        Green3: "#00C057",
         red: "#F80053",
       },
       backgroundImage: {

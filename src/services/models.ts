@@ -87,3 +87,15 @@ export interface Country {
 export interface ForgetPasswordResponse {
   email: string;
 }
+
+export interface ResTimeResponse {
+  "average-response-time": number;
+}
+
+export interface UsedGbResponse {
+  change: number;
+}
+
+export interface UsedPercent {
+  percent: number;
+}

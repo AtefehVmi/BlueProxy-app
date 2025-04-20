@@ -9,7 +9,13 @@ import cn from "@/utils/cn";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getUser } from "@/services/Api";
+import {
+  getProducts,
+  getResTime,
+  getUsedGb,
+  getUsedPercent,
+  getUser,
+} from "@/services/Api";
 import Loader from "@/components/Loader";
 
 interface StatisticsProps {
@@ -20,6 +26,28 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
     queryFn: () => getUser(),
+  });
+
+  const { data: usedGb, isLoading: usedGbLoading } = useQuery({
+    queryKey: QUERY_KEYS.USED_GB,
+    queryFn: () => getUsedGb(),
+  });
+
+  const { data: resTime, isLoading: resTimeLoading } = useQuery({
+    queryKey: QUERY_KEYS.RES_TIME,
+    queryFn: () => getResTime(),
+  });
+
+  const { data: usedPercent, isLoading: usedPercentLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.USED_PERCENT, "month"],
+    queryFn: () => getUsedPercent("month"),
+  });
+
+  console.log(usedPercent?.percent);
+
+  const { data: packages, isLoading: packagesLoading } = useQuery({
+    queryKey: QUERY_KEYS.PACKAGES,
+    queryFn: () => getProducts(),
   });
 
   return (
@@ -36,15 +64,32 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         balance={isLoading ? <Loader /> : data?.user.balance ?? 0}
       />
       <StatisticsCard
-        title="Total GB used"
+        title="Total GB consumed"
         Icon={ConsumedGBIcon}
-        desc="30.21 GB"
+        desc={usedGbLoading ? <Loader /> : `${usedGb?.change ?? 0} GB`}
+        tag={usedPercentLoading ? <Loader /> : `${usedPercent?.percent ?? 0}%`}
       />
-      <StatisticsCard title="Total GB left" Icon={LeftGBIcon} desc="204 GB" />
       <StatisticsCard
-        title="Response Time"
+        title="Total GB left"
+        Icon={LeftGBIcon}
+        desc={
+          packagesLoading ? (
+            <Loader />
+          ) : (
+            `${packages?.premium_residential?.available_gb ?? 0} GB`
+          )
+        }
+      />
+      <StatisticsCard
+        title="Average Response Time"
         Icon={ResponseTimeIcon}
-        desc="0.14ms"
+        desc={
+          resTimeLoading ? (
+            <Loader />
+          ) : (
+            `${resTime?.["average-response-time"] ?? 0} ms`
+          )
+        }
       />
     </div>
   );

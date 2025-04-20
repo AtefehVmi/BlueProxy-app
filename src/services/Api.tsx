@@ -8,6 +8,9 @@ import {
   IspPrices,
   Locations,
   PremiumResiPrice,
+  ResTimeResponse,
+  UsedGbResponse,
+  UsedPercent,
   User,
 } from "./models";
 import { ProductsData } from "@/constants/types";
@@ -212,4 +215,20 @@ export async function getOrderData(
   return await instance.get(`proxy/${type}/generator`, {
     params: { order_id, id },
   });
+}
+
+export async function getUsedGb(): Promise<UsedGbResponse> {
+  return await instance.get("proxy/premium-resi/usage");
+}
+
+export async function getUsedPercent(
+  span: "day" | "week" | "month"
+): Promise<UsedPercent> {
+  return await instance.get("proxy/premium-resi/usage-change", {
+    params: { span },
+  });
+}
+
+export async function getResTime(): Promise<ResTimeResponse> {
+  return await instance.get("proxy/premium-resi/response-time");
 }
