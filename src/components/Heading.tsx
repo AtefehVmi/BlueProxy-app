@@ -79,9 +79,9 @@ const Heading = () => {
       <Button
         variant="primaryBig"
         className="whitespace-nowrap"
-        Icon={AddIcon}
         onClick={onOpen}
       >
+        <AddIcon />
         Top up
       </Button>
       <TopUpModal isOpen={isOpen} handleClose={onClose} />

@@ -85,7 +85,7 @@ const SidebarContent = () => {
                 className={cn(
                   "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
                   pathname.includes("/invoices")
-                    ? "text-white bg-activeBg"
+                    ? "text-white bg-activeBg dark:bg-darkActiveBg"
                     : "text-grey"
                 )}
                 href={"/invoices"}
@@ -98,17 +98,19 @@ const SidebarContent = () => {
         </div>
       </div>
 
-      <button
-        className={cn(
-          "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
-          "text-grey text-sm leading-4 font-medium"
-        )}
-        onClick={() => logout()}
-      >
-        <LogoutIcon />
-        Logout
-      </button>
-      <ThemeToggle />
+      <div className="flex items-center justify-between">
+        <button
+          className={cn(
+            "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
+            "text-grey text-sm leading-4 font-medium"
+          )}
+          onClick={() => logout()}
+        >
+          <LogoutIcon />
+          Logout
+        </button>
+        <ThemeToggle />
+      </div>
     </div>
   );
 };

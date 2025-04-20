@@ -45,18 +45,24 @@ const Button = ({
   const variantStyle = cn(
     variant === "primary" &&
       cn(
-        "bg-deepBlue text-white py-1.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button",
-        "dark:bg-primary-dark dark:shadow-dark-button"
+        "bg-deepBlue text-white py-1.5 rounded-md hover:bg-white disabled:opacity-80 shadow-button",
+        "dark:bg-primary-dark dark:shadow-dark-button hover:border hover:border-deepBlue hover:text-deepBlue",
+        "hover:shadow-none"
       ),
     variant === "outlined" &&
       "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button",
     variant === "primaryBig" &&
-      "bg-deepBlue text-white py-2.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button px-5",
-    variant === "primaryBig" && "dark:bg-primary-dark dark:shadow-dark-button",
+      cn(
+        "bg-deepBlue text-white py-2.5 rounded-md hover:opacity-80 disabled:opacity-80 shadow-button px-5",
+        "dark:bg-primary-dark dark:shadow-dark-button hover:bg-white hover:text-deepBlue hover:border hover:border-deepBlue",
+        "hover:shadow-none active:bg-darkBlue3 active:text-white disabled:opacity-50",
+        "dark:hover:bg-black dark:hover:border dark:hover:border-primary-dark dark:hover:shadow-none dark:hover:text-primary-dark"
+      ),
     variant === "secondary" &&
       cn(
-        "px-6 py-2 rounded-md shadow-outlined-button bg-borderGrey2 text-sm font-medium text-grey6 hover:opacity-80",
-        "dark:bg-dark-200 dark:shadow-info-button dark:text-white"
+        "px-6 py-2 rounded-md shadow-outlined-button bg-borderGrey2 text-sm font-medium text-grey6 hover:bg-white hover:border hover:border-[#dedede]",
+        "dark:bg-dark-200 dark:shadow-info-button dark:text-white disabled:opacity-50",
+        "dark:hover:bg-black dark:hover:border dark:hover:border-dark-200 dark:active:bg-dark-300"
       )
   );
 

@@ -76,7 +76,10 @@ const Pagination: React.FC<PaginationProps> = ({
         <div className="flex gap-2.5 items-center">
           <input
             type="number"
-            className={cn(style.select, "px-3 py-2 rounded text-sm w-20")}
+            className={cn(
+              style.select,
+              "px-3 py-2 rounded text-sm w-20 dark:bg-dark-300 dark:outline-border-dark-300"
+            )}
             value={currentPage}
             min={1}
             max={totalPages}

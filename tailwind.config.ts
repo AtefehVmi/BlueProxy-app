@@ -43,6 +43,7 @@ export default {
         blueBorder: "#57B0FF",
         darkBlue: "#283552",
         darkBlue2: "#192133",
+        darkBlue3: "#262B37",
         borderGrey: "#E2E2E2",
         borderGrey2: "#EDEDED",
         borderGrey3: "#F2F2F2",
