@@ -4,12 +4,15 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
-import CopyIcon from "public/icons/proxy-list-icon.svg";
 import React, { useEffect, useState } from "react";
 import FadeEffect from "public/Fade.png";
 import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
+
+import CopyIcon from "public/icons/proxy-list-icon.svg";
+import DownloadIcon from "public/icons/download.svg";
 import TickIcon from "public/icons/tick-icon.svg";
+
 import useFetch from "@/hooks/useFetch";
 import { getOrderData } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
@@ -36,6 +39,8 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
+
+  const [downloadedAll, setDownloadedAll] = useState(false);
   const [proxies, setProxies] = useState<string[]>(initialProxies);
 
   const searchParams = useSearchParams();
@@ -86,6 +91,20 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     }
   }, [searchParams]);
 
+  const downloadAll = () => {
+    if (proxies && proxies.length > 0) {
+      const blob = new Blob([proxies.join("\n")], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "beyond-proxies.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      setDownloadedAll(true);
+      setTimeout(() => setDownloadedAll(false), 1000);
+    }
+  };
+
   const copyAllToClipboard = () => {
     if (proxies && proxies.length > 0) {
       navigator.clipboard.writeText(proxies.join("\n"));
@@ -113,12 +132,24 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             {proxies?.length ?? 0}
           </TextXs>
         </div>
-        <p
-          onClick={copyAllToClipboard}
-          className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
-        >
-          {copiedAll ? <TickIcon className="w-4 h-[19px]" /> : <CopyIcon />}
-        </p>
+        <div className="flex gap-2 text-[#B1B1B1]">
+          <p
+            onClick={downloadAll}
+            className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
+          >
+            {downloadedAll ? (
+              <TickIcon className="w-4 h-[19px]" />
+            ) : (
+              <DownloadIcon />
+            )}
+          </p>
+          <p
+            onClick={copyAllToClipboard}
+            className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
+          >
+            {copiedAll ? <TickIcon className="w-4 h-[19px]" /> : <CopyIcon />}
+          </p>
+        </div>
       </div>
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}
