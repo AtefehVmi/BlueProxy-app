@@ -12,8 +12,10 @@ import Link from "next/link";
 import TextSm from "../Typography/TextSm";
 import { logout } from "@/services/Api";
 import LogoutIcon from "public/icons/logout-sidebar-icon.svg";
+import LogoDarkIcon from "public/logo-dark.svg";
 import { ROUTES } from "@/constants/routes";
 import ThemeToggle from "../ThemeToggle";
+import { useTheme } from "next-themes";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", href: "/", icon: DashboardIcon },
@@ -40,12 +42,13 @@ const SIDEBAR_ITEMS = [
 const SidebarContent = () => {
   const pathname = usePathname();
   const firstSegment = pathname.split("/")[1];
+  const { theme } = useTheme();
 
   return (
     <div className="px-6 pt-11 h-[calc(100%_-_30px)] flex flex-col justify-between">
       <div>
         <Link href={ROUTES.DASHBOARD}>
-          <LogoIcon />
+          {theme === "dark" ? <LogoDarkIcon /> : <LogoIcon />}
         </Link>
         <div className="mt-10 flex flex-col gap-9">
           <ul className="flex flex-col gap-5">

@@ -78,6 +78,7 @@ export default {
         "outlined-button":
           "0px 6px 5px -5px #B5B5B53B, 0px 1px 0px 0px #DEDEDE",
         "card-shadow": "0px 11px 9px -12px #C5C5C540",
+        "card-shadow-dark": "0px 11px 9px -12px #00000040",
         "proxy-icon":
           "0px 8px 3.4px -6px #8A8A8A80, 0px 1px 0px 0px #0D121B, 0xp 1px 0px 0px #283552",
         "menu-dropdown": "0px 1px 5.6px -3px #81818140",
@@ -86,7 +87,8 @@ export default {
         "status-shadow": "0px 2px 2px -2px #DDDDDD52",
         button:
           "0px 4px 4.4px 0px #191F2F inset, 0px 8px 13px -6px #10141E4A, 0px 1px 0px 0px #05070A",
-        "dark-button": "0px 1px 0px 0px #000000",
+        "dark-button": "0px 8px 13px -6px #10141E4A,0px 1px 0px 0px #ffffff",
+        "info-button": "0px 6px 5px -5px #B5B5B53B, 0px 1px 0px 0px #fff",
         "toggleBox-shadow": "0px 4px 9px 0px #57B0FF40",
       },
       backdropBlur: {

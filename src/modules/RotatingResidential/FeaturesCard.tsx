@@ -11,7 +11,7 @@ interface FeaturesCardProps {
 
 const FeaturesCard: React.FC<FeaturesCardProps> = ({ title, desc, Icon }) => {
   return (
-    <Card className="flex items-center gap-4 1700:gap-5 w-full md:w-fit">
+    <Card className="flex dark:bg-dark-200 items-center gap-4 1700:gap-5 w-full md:w-fit">
       {Icon && <Icon />}
       <div>
         <TextSm className="font-medium">{title}</TextSm>

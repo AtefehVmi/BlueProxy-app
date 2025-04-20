@@ -83,7 +83,7 @@ const Packages = ({
       ),
       cell: (info) => (
         <div className="h-4 w-40 flex items-center gap-2">
-          <div className="relative w-32 h-1 bg-grey2 rounded-lg overflow-hidden">
+          <div className="relative w-32 h-1 bg-grey2 dark:bg-border-dark-300 rounded-lg overflow-hidden">
             <div
               className="h-full bg-lightBlue rounded-lg transition-all duration-300"
               style={{ width: `${info.getValue()}%` }}

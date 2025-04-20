@@ -19,6 +19,8 @@ import Image from "next/image";
 import BGImage from "public/order-summary-bg.png";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import BgImageDark from "public/order-summary-dark.png";
+import { useTheme } from "next-themes";
 
 interface OrderSummaryProps {
   selectedPackage?: PackageData | null;
@@ -50,6 +52,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       toastOnError: true,
     }
   );
+  const { theme } = useTheme();
   const [coupon, setCoupon] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [discount, setDiscount] = useState(
@@ -147,7 +150,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       </div>
       <div className="mt-5 relative z-0">
         <Image
-          src={BGImage}
+          src={theme === "dark" ? BgImageDark : BGImage}
           alt=""
           className="absolute -z-10 top-0 left-0 h-[274px] min-w-full"
         />
@@ -175,7 +178,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 </TextSm>
               </div>
 
-              <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 border-dashed">
+              <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 dark:border-border-dark-300 border-dashed">
                 <TextSm className="font-medium text-lightBlue">Discount</TextSm>
                 <TextSm className="font-medium text-lightBlue">
                   {discount}%
