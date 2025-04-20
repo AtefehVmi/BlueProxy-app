@@ -101,16 +101,21 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
         className
       )}
     >
-      <div className="p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden">
+      <div
+        className={cn(
+          "p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden",
+          "dark:bg-dark-200 dark:border-dark-200"
+        )}
+      >
         <div className="flex items-center gap-5">
           <TextXs>Proxy List</TextXs>
-          <TextXs className="py-1 px-2 border border-borderGrey4 rounded text-lightBlue">
+          <TextXs className="py-1 px-2 border border-borderGrey4 dark:border-dark-300 rounded text-lightBlue">
             {proxies?.length ?? 0}
           </TextXs>
         </div>
         <p
           onClick={copyAllToClipboard}
-          className="rounded-lg bg-grey2 hover:bg-gray-200 px-2.5 py-2 cursor-pointer"
+          className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
         >
           {copiedAll ? <TickIcon className="w-4 h-[19px]" /> : <CopyIcon />}
         </p>

@@ -82,6 +82,7 @@ export default {
           "0px 8px 3.4px -6px #8A8A8A80, 0px 1px 0px 0px #0D121B, 0xp 1px 0px 0px #283552",
         "menu-dropdown": "0px 1px 5.6px -3px #81818140",
         filter: "0px 7px 1.5px -6px #D6D6D62B",
+        "filter-dark": "0px 7px 1.5px -6px #0000002B",
         "status-shadow": "0px 2px 2px -2px #DDDDDD52",
         button:
           "0px 4px 4.4px 0px #191F2F inset, 0px 8px 13px -6px #10141E4A, 0px 1px 0px 0px #05070A",

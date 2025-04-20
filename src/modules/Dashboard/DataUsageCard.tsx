@@ -22,14 +22,14 @@ const DataUsageCard = () => {
           </TextXs>
         </div>
 
-        <div className="bg-grey2 p-1 rounded-lg flex gap-3 overflow-auto">
+        <div className="bg-grey2 dark:bg-dark-200 p-1 rounded-lg flex gap-3 overflow-auto">
           {filterData.map((filter) => (
             <TextXs
               onClick={() => setActiveFilter(filter)}
               className={cn(
                 "px-3.5 py-1.5 rounded-md cursor-pointer",
                 activeFilter === filter
-                  ? "bg-white text-foreground shadow-filter"
+                  ? "bg-white dark:bg-dark text-foreground shadow-filter dark:shadow-filter-dark"
                   : "bg-transparent text-textLightGrey"
               )}
               key={filter}

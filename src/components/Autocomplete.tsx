@@ -24,7 +24,6 @@ type CustomProps<A, B> = {
   fullWidth?: boolean;
   startAdornment?: React.ReactNode;
   nextToStartAdronment?: boolean;
-  nextToStartAdronmentLeft?: string | number;
   endAdornment?: React.ReactNode;
   // variant: "outline";
   // colorVariant: "primary" | "secondary";

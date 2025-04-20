@@ -235,7 +235,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           fullWidth
           autoComplete="off"
           nextToStartAdronment={true}
-          nextToStartAdronmentLeft={115}
           startAdornment="Select Country"
           left="pl-[138px]"
           options={isLoactionEnabled ? countryOptions : []}
@@ -250,7 +249,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           nextToStartAdronment={true}
-          nextToStartAdronmentLeft={95}
           autoComplete="off"
           startAdornment="State"
           label="State"
