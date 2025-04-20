@@ -6,6 +6,7 @@ import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import React, { useEffect, useState } from "react";
 import FadeEffect from "public/Fade.png";
+import DarkFadeEffect from "public/fade-dark.png";
 import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
 
@@ -19,6 +20,7 @@ import { useSearchParams } from "next/navigation";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
 import cn from "@/utils/cn";
+import { useTheme } from "next-themes";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
@@ -44,6 +46,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [proxies, setProxies] = useState<string[]>(initialProxies);
 
   const searchParams = useSearchParams();
+  const { theme } = useTheme();
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -128,7 +131,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
       >
         <div className="flex items-center gap-5">
           <TextXs>Proxy List</TextXs>
-          <TextXs className="py-1 px-2 border border-borderGrey4 dark:border-dark-300 rounded text-lightBlue">
+          <TextXs className="py-1 px-2 border border-borderGrey4 dark:bg-dark-300 dark:border-dark-300 rounded text-lightBlue">
             {proxies?.length ?? 0}
           </TextXs>
         </div>
@@ -178,8 +181,12 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
           </div>
         ))}
       </div>
-      <div className="absolute -bottom-3 left-0 right-0 w-full">
-        <Image src={FadeEffect} alt="" className="w-full" />
+      <div className="absolute bottom-0 left-0 right-0 w-full">
+        <Image
+          src={theme === "dark" ? DarkFadeEffect : FadeEffect}
+          alt=""
+          className="w-full"
+        />
       </div>
 
       {AutoCompleteDisplay && (

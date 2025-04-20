@@ -112,12 +112,15 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   ];
 
   return (
-    <Card className={cn("rounded-10 pt-2 pb-6 px-0", className)}>
+    <Card className={cn("rounded-10 pt-0 pb-6 px-0", className)}>
       <InvoicesTableHeading
         activeCategory={invoicesDetail}
         setActiveCategory={setInvoicesDetail}
         setSearchTerm={setSearchTerm}
-        className="px-1.5 pb-2 border-b border-borderGrey"
+        className={cn(
+          "px-1.5 pb-2 border-b border-borderGrey dark:border-border-dark-300",
+          "dark:bg-dark-200 pt-2"
+        )}
       />
       <Table isLoading={isLoading} columns={columns} data={filteredData} />
       <div className="my-5"></div>

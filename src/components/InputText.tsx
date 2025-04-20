@@ -76,7 +76,7 @@ const InputText = (props: InputTextProps) => {
     inputWrapper: cn(
       "relative flex items-center gap-3 dark:shadow-none",
       searchBar
-        ? "border-none border-0 shadow-none bg-transparent p-0 bg-grey2"
+        ? "border-none border-0 shadow-none bg-transparent p-0 bg-grey2 dark:bg-dark-200"
         : paddingY,
       "rounded border border-solid border-borderGrey dark:border-border-dark-300",
       focus
@@ -90,7 +90,7 @@ const InputText = (props: InputTextProps) => {
       startAdornment && "pl-0"
     ),
     searchInput: cn(
-      "w-full h-full pr-3 py-2.5 rounded-md bg-grey2 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-foreground",
+      "w-full h-full pr-3 py-2.5 rounded-md bg-grey2 dark:bg-dark-200 text-base leading-4 font-medium text-textLightGrey focus:outline-none text-foreground",
       disabled && "cursor-not-allowed opacity-50",
       "border-none shadow-none"
     ),

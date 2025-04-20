@@ -225,7 +225,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 <TextSm className="font-medium">${pricing.price ?? 0}</TextSm>
               </div>
 
-              <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 border-dashed">
+              <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 dark:border-border-dark-300 border-dashed">
                 <TextSm className="font-medium text-lightBlue">Discount</TextSm>
                 <TextSm className="font-medium text-lightBlue">
                   {discount ?? 0}%

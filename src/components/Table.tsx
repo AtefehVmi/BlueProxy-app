@@ -8,6 +8,8 @@ import {
   useReactTable,
   ColumnDef,
 } from "@tanstack/react-table";
+import DarkNoDataImage from "public/no-data-dark.svg";
+import { useTheme } from "next-themes";
 
 interface TableProps<T extends object> {
   data: T[];
@@ -27,6 +29,7 @@ const Table = <T extends object>({
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
+  const { theme } = useTheme();
 
   return (
     <div className="mt-5 overflow-auto scrollbar-hide whitespace-nowrap">
@@ -93,10 +96,10 @@ const Table = <T extends object>({
             <tr>
               <td
                 colSpan={table.getAllColumns().length}
-                className="py-20 px-4 text-center text-[#34343F] font-medium gap-2"
+                className="py-20 px-4 text-center text-[#34343F] dark:text-white/70 font-medium gap-2"
               >
                 <div className="flex flex-col items-center justify-center gap-2">
-                  <NoDataImage />
+                  {theme === "dark" ? <DarkNoDataImage /> : <NoDataImage />}
                   No data to show
                   {noDataMessage}
                 </div>
