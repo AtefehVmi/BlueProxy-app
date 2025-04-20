@@ -89,13 +89,28 @@ export interface ForgetPasswordResponse {
 }
 
 export interface ResTimeResponse {
-  "average-response-time": number;
+  res_time: number;
 }
 
 export interface UsedGbResponse {
-  change: number;
+  bytes: number;
+  in: number;
+  out: number;
+  total_requests: number;
 }
 
 export interface UsedPercent {
   percent: number;
+}
+
+type Usage = {
+  bytes: number;
+  in: number;
+  out: number;
+  total_requests: number;
+  timestamp: string;
+};
+export interface UsageChange {
+  span: "month" | "day" | "week";
+  usage: Usage[];
 }

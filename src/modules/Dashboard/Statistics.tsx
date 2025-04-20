@@ -12,8 +12,8 @@ import { QUERY_KEYS } from "@/constants/keys";
 import {
   getProducts,
   getResTime,
+  getUsagePercent,
   getUsedGb,
-  getUsedPercent,
   getUser,
 } from "@/services/Api";
 import Loader from "@/components/Loader";
@@ -39,8 +39,8 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   });
 
   const { data: usedPercent, isLoading: usedPercentLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.USED_PERCENT, "month"],
-    queryFn: () => getUsedPercent("month"),
+    queryKey: QUERY_KEYS.USED_PERCENT,
+    queryFn: () => getUsagePercent(),
   });
 
   console.log(usedPercent?.percent);
@@ -66,7 +66,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
       <StatisticsCard
         title="Total GB consumed"
         Icon={ConsumedGBIcon}
-        desc={usedGbLoading ? <Loader /> : `${usedGb?.change ?? 0} GB`}
+        desc={usedGbLoading ? <Loader /> : `${usedGb?.out ?? 0} GB`}
         tag={usedPercentLoading ? <Loader /> : `${usedPercent?.percent ?? 0}%`}
       />
       <StatisticsCard
@@ -83,13 +83,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
       <StatisticsCard
         title="Average Response Time"
         Icon={ResponseTimeIcon}
-        desc={
-          resTimeLoading ? (
-            <Loader />
-          ) : (
-            `${resTime?.["average-response-time"] ?? 0} ms`
-          )
-        }
+        desc={resTimeLoading ? <Loader /> : `${resTime?.res_time ?? 0} ms`}
       />
     </div>
   );

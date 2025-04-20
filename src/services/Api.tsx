@@ -9,6 +9,7 @@ import {
   Locations,
   PremiumResiPrice,
   ResTimeResponse,
+  UsageChange,
   UsedGbResponse,
   UsedPercent,
   User,
@@ -218,12 +219,10 @@ export async function getOrderData(
 }
 
 export async function getUsedGb(): Promise<UsedGbResponse> {
-  return await instance.get("proxy/premium-resi/usage");
+  return await instance.get("proxy/premium-resi/usage-series");
 }
 
-export async function getUsedPercent(
-  span: "day" | "week" | "month"
-): Promise<UsedPercent> {
+export async function getUsageChange(span: string): Promise<UsageChange> {
   return await instance.get("proxy/premium-resi/usage-change", {
     params: { span },
   });
@@ -231,4 +230,8 @@ export async function getUsedPercent(
 
 export async function getResTime(): Promise<ResTimeResponse> {
   return await instance.get("proxy/premium-resi/response-time");
+}
+
+export async function getUsagePercent(): Promise<UsedPercent> {
+  return await instance.get("proxy/premium-resi/usage");
 }

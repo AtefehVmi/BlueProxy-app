@@ -6,11 +6,19 @@ import DataUtilIcon from "public/icons/dataUtil-icon.svg";
 import AreaCharts from "./AreaCharts";
 import { useState } from "react";
 import cn from "@/utils/cn";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getUsageChange } from "@/services/Api";
 
-const filterData: string[] = ["Hours", "Daily", "Monthly", "Weekly"];
+const filterData: string[] = ["day", "month", "week"];
 
 const DataUsageCard = () => {
-  const [activeFilter, setActiveFilter] = useState<string>("Daily");
+  const [activeFilter, setActiveFilter] = useState<string>(filterData[0]);
+  const { data, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.USAGE_CHANGE, activeFilter],
+    queryFn: () => getUsageChange(activeFilter),
+  });
+  console.log(data);
 
   return (
     <Card className="h-[23.94rem] w-full">
@@ -41,7 +49,7 @@ const DataUsageCard = () => {
       </div>
 
       <div className="mt-5">
-        <AreaCharts data={[]} />
+        <AreaCharts isLoading={isLoading} data={data?.usage} />
       </div>
     </Card>
   );

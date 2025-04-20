@@ -12,4 +12,5 @@ export const QUERY_KEYS = {
   USED_GB: ["used-gb"],
   USED_PERCENT: ["used-percent"],
   RES_TIME: ["res-time"],
+  USAGE_CHANGE: ["usage-change"],
 };
