@@ -16,6 +16,7 @@ import LogoIcon from "public/Logo-black.svg";
 import DarkLogoIcon from "public/auth-logo-dark.svg";
 import { useTheme } from "next-themes";
 import cn from "@/utils/cn";
+import { useEffect, useState } from "react";
 
 const changePassSchema = z.object({
   email: z.string().email("Email must be a valid email address"),
@@ -29,7 +30,8 @@ const ForgotPass = () => {
   });
 
   const router = useRouter();
-  const { theme } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
   const {
     watch,
@@ -42,6 +44,12 @@ const ForgotPass = () => {
   } = useForm<ForgetEmailData>({
     resolver: zodResolver(changePassSchema),
   });
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const currentTheme = resolvedTheme || theme;
 
   const onSubmit: SubmitHandler<ForgetEmailData> = async (data) => {
     try {
@@ -65,7 +73,13 @@ const ForgotPass = () => {
   return (
     <div>
       <div className="flex items-center justify-center">
-        {theme === "dark" ? <DarkLogoIcon /> : <LogoIcon />}
+        {mounted ? (
+          currentTheme === "dark" ? (
+            <DarkLogoIcon />
+          ) : (
+            <LogoIcon />
+          )
+        ) : null}
       </div>
 
       <form

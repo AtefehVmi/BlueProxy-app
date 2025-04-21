@@ -19,7 +19,7 @@ export default function ThemeToggle() {
     <Button
       variant="secondary"
       className="w-fit p-3"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
     >
       {mounted ? currentTheme === "dark" ? <MoonIcon /> : <SunIcon /> : null}
     </Button>

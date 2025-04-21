@@ -4,7 +4,7 @@ import InputText from "@/components/InputText";
 import EmailIcon from "public/auth/mail-icon.svg";
 import LockIcon from "public/auth/lock-icon.svg";
 import Button from "@/components/Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -37,6 +37,8 @@ type RegisterFormData = z.infer<typeof registerSchema>;
 
 const SignUpPage = () => {
   const [checked, setChecked] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
   const {
     handleSubmit,
     watch,
@@ -49,7 +51,7 @@ const SignUpPage = () => {
     resolver: zodResolver(registerSchema),
   });
 
-  const { theme } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
 
   const { fetch: registerFetch } = useFetch(registerUser, false, {
     toastOnError: true,
@@ -62,6 +64,11 @@ const SignUpPage = () => {
   );
 
   const router = useRouter();
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const currentTheme = resolvedTheme || theme;
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
     try {
@@ -99,7 +106,13 @@ const SignUpPage = () => {
   return (
     <div>
       <div className="flex items-center justify-center">
-        {theme === "dark" ? <DarkLogoIcon /> : <LogoIcon />}
+        {mounted ? (
+          currentTheme === "dark" ? (
+            <DarkLogoIcon />
+          ) : (
+            <LogoIcon />
+          )
+        ) : null}
       </div>
 
       <form

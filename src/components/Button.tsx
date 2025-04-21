@@ -45,25 +45,29 @@ const Button = ({
   const variantStyle = cn(
     variant === "primary" &&
       cn(
-        "bg-deepBlue text-white py-1.5 rounded-md hover:bg-white disabled:opacity-80 shadow-button",
-        "dark:bg-primary-dark dark:shadow-none hover:text-deepBlue",
-        "hover:shadow-none dark:hover:text-white hover:border hover:border-deepBlue dark:hover:border-none",
+        "bg-deepBlue text-white py-1.5 rounded-md hover:bg-white disabled:opacity-80 shadow-button border border-transparent",
+        "dark:bg-primary-dark dark:shadow-dark-button hover:text-deepBlue",
+        "hover:shadow-none dark:hover:text-white hover:border hover:border-deepBlue",
         "dark:hover:bg-primary-dark/70"
       ),
     variant === "outlined" &&
-      "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button",
+      cn(
+        "bg-white py-2.5 hover:bg-gray-100 border border-borderGrey3 rounded-md shadow-outlined-button",
+        "dark:border-none dark:bg-dark-300 dark:hover:bg-dark-300/80"
+      ),
     variant === "primaryBig" &&
       cn(
-        "bg-deepBlue text-white py-2.5 rounded-md hover:bg-deepBlue/80 disabled:opacity-80 shadow-button px-5",
-        "dark:bg-primary-dark dark:shadow-none hover:bg-white hover:text-deepBlue hover:border hover:border-deepBlue",
+        "bg-deepBlue text-white py-2.5 rounded-md hover:bg-deepBlue/80 disabled:opacity-80 shadow-button px-5 border border-transparent",
+        "dark:bg-primary-dark dark:shadow-dark-button hover:shadow-none hover:bg-white hover:text-deepBlue hover:border hover:border-deepBlue",
         "active:bg-darkBlue3 active:text-white disabled:opacity-50",
-        "dark:hover:bg-primary-dark/70 dark:hover:text-white dark:hover:shadow-none dark:hover:border-none"
+        "dark:hover:bg-primary-dark/70 dark:hover:text-white dark:hover:shadow-none"
       ),
     variant === "secondary" &&
       cn(
-        "px-6 py-2 rounded-md shadow-outlined-button bg-borderGrey2 text-sm font-medium text-grey6 hover:bg-white hover:border hover:border-[#dedede]",
-        "dark:bg-dark-200 dark:shadow-none dark:text-white disabled:opacity-50",
-        "dark:hover:bg-black dark:hover:border-none dark:active:bg-dark-300"
+        "px-6 py-2 rounded-md shadow-outlined-button bg-borderGrey2 text-sm font-medium text-grey6",
+        "dark:bg-dark-200 dark:text-white disabled:opacity-50",
+        "dark:hover:bg-black dark:hover:border-transparent dark:shadow-info-button dark:active:bg-dark-300",
+        "hover:bg-white hover:border hover:border-[#dedede] border border-transparent"
       )
   );
 
