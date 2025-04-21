@@ -55,7 +55,11 @@ const DataUsageCard: React.FC<Props> = ({
       </div>
 
       <div className="mt-5">
-        <AreaCharts isLoading={isLoading} data={data?.usage} />
+        <AreaCharts
+          isLoading={isLoading}
+          data={data?.usage}
+          span={data?.span ?? "month"}
+        />
       </div>
     </Card>
   );

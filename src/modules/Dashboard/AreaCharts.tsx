@@ -21,16 +21,35 @@ interface ChartData {
 interface AreaChartProps {
   data?: ChartData[];
   isLoading?: boolean;
+  span: "day" | "week" | "month";
 }
 
-const AreaCharts: React.FC<AreaChartProps> = ({ data = [], isLoading }) => {
+const AreaCharts: React.FC<AreaChartProps> = ({
+  data = [],
+  isLoading,
+  span,
+}) => {
   const formatToWeekday = (timestamp: string) =>
     new Date(timestamp).toLocaleDateString("en-US", { weekday: "short" });
+
+  const formatXAxis = (value: string) => {
+    console.log(value);
+
+    if (span === "day") {
+      return new Date(value).toLocaleTimeString();
+    } else if (span === "week" || span === "month") {
+      const date = new Date(value);
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${month}/${day}`;
+    }
+    return value;
+  };
 
   const formattedData = data.map((item) => ({
     ...item,
     out: item.out / 1024 ** 2,
-    timestamp: formatToWeekday(item.timestamp),
+    timestamp: item.timestamp,
   }));
 
   if (isLoading)
@@ -79,6 +98,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({ data = [], isLoading }) => {
             textAnchor: "start",
           }}
           dataKey="timestamp"
+          tickFormatter={formatXAxis}
         />
         <YAxis
           tick={{
