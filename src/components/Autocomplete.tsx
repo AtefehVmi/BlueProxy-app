@@ -95,12 +95,12 @@ const Autocomplete = <A extends string | number | null, B extends any>(
     label: cn(
       "font-medium text-base",
       focus && "dark:text-foreground",
-      error && "",
+      error && "text-red2",
       success && ""
     ),
     description: cn(
       "text-sm font-normal text-others-o6",
-      error && "",
+      error && "text-red2",
       success && "",
       description ? "visible" : "invisible"
     ),
@@ -133,11 +133,10 @@ const Autocomplete = <A extends string | number | null, B extends any>(
         <div
           className={cn(
             "relative flex items-center rounded px-3 gap-2",
-            focus && "",
+            "focus-within:border-lightBlue focus-within:shadow-input-focus dark:focus-within:border-lightBlue dark:focus-within:shadow-input-focus",
             disabled && "bg-[#FAFAFA]",
             !borderLess &&
               "border border-solid border-borderColor dark:border-border-dark-300",
-
             borderLess && "border-none focus:ring-0"
           )}
           onMouseDown={() => {
@@ -164,7 +163,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
               "flex-1 min-w-0 font-semibold text-xs focus:outline-none py-[7.15px]",
               "dark:bg-transparent",
               disabled && "bg-[#FAFAFA]",
-              focus && "",
+              focus && "border-lightBlue dark:border-lightBlue",
               !searchable && "cursor-default caret-transparent"
             )}
             // @ts-expect-error ddd
@@ -191,16 +190,17 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           transition
           className={cn(
             "dark:text-dark-800",
-            "border border-solid border-borderColor dark:border-dark-500 bg-white dark:bg-dark-300",
+            "border-x border-b border-solid border-borderColor dark:border-dark-500 bg-white dark:bg-dark-300",
             "dark:border-dark-300",
-            "z-40 w-[var(--input-width)] rounded-b-[4px] text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
-            "origin-top transition duration-200 ease-out empty:invisible data-[closed]:scale-95 data-[closed]:opacity-0"
+            "z-40 w-[calc(var(--input-width)+26px)] rounded-b-[4px] text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
+            "origin-top transition duration-200 ease-out empty:invisible data-[closed]:scale-95 data-[closed]:opacity-0",
+            "data-[open]:border-lightBlue dark:data-[open]:border-lightBlue"
           )}
         >
           {({ option }) => (
             <ComboboxOption
               value={option}
-              className="flex gap-2 justify-start items-center px-2 py-3 w-full cursor-pointer hover:bg-grey/10"
+              className="flex gap-2 justify-start items-center px-2 py-3 w-full cursor-pointer hover:bg-grey/10 border-b border-[#2b2b2b]"
             >
               {option.icon && option.icon}
               {option.label}

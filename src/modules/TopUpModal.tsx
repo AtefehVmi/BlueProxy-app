@@ -66,8 +66,8 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
             options={paymentOptions}
             value={paymentMethod}
             onChange={handlePaymentMethodChange}
-            fullWidth
             label="Payment Method"
+            className=""
           />
           <div className="mt-4 flex w-full justify-stretch space-x-3">
             <Button

@@ -1,11 +1,10 @@
 import Button from "@/components/Button";
 import TextXs from "@/components/Typography/TextXs";
 import InfoIcon from "public/icons/info-icon.svg";
-import BookmarkImage from "public/bookmark.png";
+import BookmarkImage from "public/bookmark.svg";
 import cn from "@/utils/cn";
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import TextSm from "@/components/Typography/TextSm";
 import Card from "@/components/Card";
 
@@ -30,15 +29,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
 }) => {
   return (
     <Card className={cn("relative rounded-10", className)}>
-      {bookmark && (
-        <Image
-          src={BookmarkImage}
-          alt="bookmark"
-          className="absolute top-0 right-5"
-          quality={100}
-          unoptimized
-        />
-      )}
+      {bookmark && <BookmarkImage className="absolute top-0 right-5" />}
       <div className="flex gap-3 items-center">
         <span
           className={cn(

@@ -20,30 +20,29 @@ import Loader from "@/components/Loader";
 
 interface StatisticsProps {
   className?: string;
+  activeFilter: string;
 }
 
-const Statistics: React.FC<StatisticsProps> = ({ className }) => {
+const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
     queryFn: () => getUser(),
   });
 
   const { data: usedGb, isLoading: usedGbLoading } = useQuery({
-    queryKey: QUERY_KEYS.USED_GB,
-    queryFn: () => getUsedGb(),
+    queryKey: [...QUERY_KEYS.USED_GB, activeFilter],
+    queryFn: () => getUsedGb(activeFilter),
   });
 
   const { data: resTime, isLoading: resTimeLoading } = useQuery({
-    queryKey: QUERY_KEYS.RES_TIME,
-    queryFn: () => getResTime(),
+    queryKey: [...QUERY_KEYS.RES_TIME, activeFilter],
+    queryFn: () => getResTime(activeFilter),
   });
 
   const { data: usedPercent, isLoading: usedPercentLoading } = useQuery({
-    queryKey: QUERY_KEYS.USED_PERCENT,
-    queryFn: () => getUsagePercent(),
+    queryKey: [...QUERY_KEYS.USED_PERCENT, activeFilter],
+    queryFn: () => getUsagePercent(activeFilter),
   });
-
-  console.log(usedPercent?.percent);
 
   const { data: packages, isLoading: packagesLoading } = useQuery({
     queryKey: QUERY_KEYS.PACKAGES,

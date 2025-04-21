@@ -4,16 +4,23 @@ import Card from "@/components/Card";
 import TextXs from "@/components/Typography/TextXs";
 import DataUtilIcon from "public/icons/dataUtil-icon.svg";
 import AreaCharts from "./AreaCharts";
-import { useState } from "react";
+import React from "react";
 import cn from "@/utils/cn";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getUsageChange } from "@/services/Api";
 
-const filterData: string[] = ["day", "month", "week"];
+type Props = {
+  activeFilter: string;
+  setActiveFilter: (filter: string) => void;
+  filterData: string[];
+};
 
-const DataUsageCard = () => {
-  const [activeFilter, setActiveFilter] = useState<string>(filterData[0]);
+const DataUsageCard: React.FC<Props> = ({
+  activeFilter,
+  setActiveFilter,
+  filterData,
+}) => {
   const { data, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.USAGE_CHANGE, activeFilter],
     queryFn: () => getUsageChange(activeFilter),
@@ -42,7 +49,7 @@ const DataUsageCard = () => {
               )}
               key={filter}
             >
-              {filter}
+              {filter.charAt(0).toUpperCase() + filter.slice(1)}
             </TextXs>
           ))}
         </div>

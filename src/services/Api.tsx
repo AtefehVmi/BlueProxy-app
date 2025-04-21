@@ -218,8 +218,10 @@ export async function getOrderData(
   });
 }
 
-export async function getUsedGb(): Promise<UsedGbResponse> {
-  return await instance.get("proxy/premium-resi/usage-series");
+export async function getUsedGb(span: string): Promise<UsedGbResponse> {
+  return await instance.get("proxy/premium-resi/usage-series", {
+    params: { span },
+  });
 }
 
 export async function getUsageChange(span: string): Promise<UsageChange> {
@@ -228,10 +230,14 @@ export async function getUsageChange(span: string): Promise<UsageChange> {
   });
 }
 
-export async function getResTime(): Promise<ResTimeResponse> {
-  return await instance.get("proxy/premium-resi/response-time");
+export async function getResTime(span: string): Promise<ResTimeResponse> {
+  return await instance.get("proxy/premium-resi/response-time", {
+    params: { span },
+  });
 }
 
-export async function getUsagePercent(): Promise<UsedPercent> {
-  return await instance.get("proxy/premium-resi/usage");
+export async function getUsagePercent(span: string): Promise<UsedPercent> {
+  return await instance.get("proxy/premium-resi/usage", {
+    params: { span },
+  });
 }
