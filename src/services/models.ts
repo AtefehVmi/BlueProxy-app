@@ -98,10 +98,6 @@ export interface UsedGbResponse {
   total_requests: number;
 }
 
-export interface UsedPercent {
-  percent: number;
-}
-
 type Usage = {
   bytes: number;
   in: number;

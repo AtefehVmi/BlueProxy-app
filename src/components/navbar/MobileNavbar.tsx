@@ -17,7 +17,7 @@ const MobileNavbar = ({ className }: { className?: string }) => {
       className={cn(
         className,
         "h-[72px] border-b border-borderGrey",
-        "flex items-center justify-between px-4"
+        "flex items-center justify-between px-4 py-4"
       )}
     >
       <div className="flex items-center gap-3">

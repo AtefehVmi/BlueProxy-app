@@ -8,6 +8,8 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import useDisclosure from "@/hooks/useDisclosure";
 import TopUpModal from "../TopUpModal";
+import ArrowDownIcon from "public/icons/arrow-narrow-down-right.svg";
+import DashIcon from "public/icons/minus.svg";
 
 interface StatisticsCardProps {
   className?: string;
@@ -62,15 +64,34 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
             Top up
           </Button>
         )}
-        {tag && (
+        {tag !== undefined && tag !== null && (
           <div
             className={cn(
-              "rounded-2xl border border-borderGreen bg-lightGreen dark:bg-Green3 text-Green",
-              "text-xs font-medium flex items-center gap-1 px-2 py-1 dark:text-white"
+              "rounded-2xl border",
+              "text-xs font-medium flex items-center gap-1 px-2 py-1 dark:text-white",
+              typeof tag === "number"
+                ? tag > 0
+                  ? "border-borderGreen bg-lightGreen dark:bg-Green3 text-Green"
+                  : tag < 0
+                  ? "border-red2 bg-red2/25 text-red2 dark:bg-rose-600"
+                  : "border-borderGrey6 bg-borderGrey6/15 text-borderGrey6"
+                : ""
             )}
           >
-            <ArrowUpIcon className="text-Green dark:text-white" />
-            {tag}
+            {typeof tag === "number" ? (
+              <>
+                {tag > 0 ? (
+                  <ArrowUpIcon />
+                ) : tag < 0 ? (
+                  <ArrowDownIcon />
+                ) : (
+                  <DashIcon />
+                )}
+                {tag}%
+              </>
+            ) : (
+              tag
+            )}
           </div>
         )}
       </div>

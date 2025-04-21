@@ -11,7 +11,6 @@ import {
   ResTimeResponse,
   UsageChange,
   UsedGbResponse,
-  UsedPercent,
   User,
 } from "./models";
 import { ProductsData } from "@/constants/types";
@@ -232,12 +231,6 @@ export async function getUsageChange(span: string): Promise<UsageChange> {
 
 export async function getResTime(span: string): Promise<ResTimeResponse> {
   return await instance.get("proxy/premium-resi/response-time", {
-    params: { span },
-  });
-}
-
-export async function getUsagePercent(span: string): Promise<UsedPercent> {
-  return await instance.get("proxy/premium-resi/usage-change", {
     params: { span },
   });
 }

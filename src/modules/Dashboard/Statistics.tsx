@@ -9,13 +9,7 @@ import cn from "@/utils/cn";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import {
-  getProducts,
-  getResTime,
-  getUsagePercent,
-  getUsedGb,
-  getUser,
-} from "@/services/Api";
+import { getProducts, getResTime, getUsedGb, getUser } from "@/services/Api";
 import Loader from "@/components/Loader";
 
 interface StatisticsProps {
@@ -37,11 +31,6 @@ const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
   const { data: resTime, isLoading: resTimeLoading } = useQuery({
     queryKey: [...QUERY_KEYS.RES_TIME, activeFilter],
     queryFn: () => getResTime(activeFilter),
-  });
-
-  const { data: usedPercent, isLoading: usedPercentLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.USED_PERCENT, activeFilter],
-    queryFn: () => getUsagePercent(activeFilter),
   });
 
   const { data: packages, isLoading: packagesLoading } = useQuery({
@@ -72,7 +61,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
             `${((usedGb?.total_bytes ?? 0) / 1024 ** 3).toFixed(2)} GB`
           )
         }
-        tag={usedPercentLoading ? <Loader /> : `${usedPercent?.percent ?? 0}%`}
+        tag={usedGbLoading ? <Loader /> : usedGb?.change ?? 0}
       />
       <StatisticsCard
         title="Total GB left"

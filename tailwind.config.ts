@@ -49,6 +49,7 @@ export default {
         borderGrey3: "#F2F2F2",
         borderGrey4: "#E9E9E9",
         borderGrey5: "#EBEBEB",
+        borderGrey6: "#AFAFAF",
         borderGreen: "#97F6C2",
         lightGreen: "#1AF47C33",
         Green: "#20ED7C",
