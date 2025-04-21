@@ -25,7 +25,6 @@ const DataUsageCard: React.FC<Props> = ({
     queryKey: [...QUERY_KEYS.USAGE_CHANGE, activeFilter],
     queryFn: () => getUsageChange(activeFilter),
   });
-  console.log(data);
 
   return (
     <Card className="h-[23.94rem] w-full">

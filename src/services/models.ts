@@ -93,9 +93,8 @@ export interface ResTimeResponse {
 }
 
 export interface UsedGbResponse {
-  bytes: number;
-  in: number;
-  out: number;
+  change: number;
+  total_bytes: number;
   total_requests: number;
 }
 

@@ -16,6 +16,7 @@ import LogoDarkIcon from "public/logo-dark.svg";
 import { ROUTES } from "@/constants/routes";
 import ThemeToggle from "../ThemeToggle";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 const SIDEBAR_ITEMS = [
   { name: "Dashboard", href: "/", icon: DashboardIcon },
@@ -42,13 +43,26 @@ const SIDEBAR_ITEMS = [
 const SidebarContent = () => {
   const pathname = usePathname();
   const firstSegment = pathname.split("/")[1];
-  const { theme } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const currentTheme = resolvedTheme || theme;
 
   return (
     <div className="px-6 pt-11 h-[calc(100%_-_30px)] flex flex-col justify-between">
       <div>
         <Link href={ROUTES.DASHBOARD}>
-          {theme === "dark" ? <LogoDarkIcon /> : <LogoIcon />}
+          {mounted ? (
+            currentTheme === "dark" ? (
+              <LogoDarkIcon />
+            ) : (
+              <LogoIcon />
+            )
+          ) : null}
         </Link>
         <div className="mt-10 flex flex-col gap-9">
           <ul className="flex flex-col gap-5">

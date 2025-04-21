@@ -219,13 +219,13 @@ export async function getOrderData(
 }
 
 export async function getUsedGb(span: string): Promise<UsedGbResponse> {
-  return await instance.get("proxy/premium-resi/usage-series", {
+  return await instance.get("proxy/premium-resi/usage", {
     params: { span },
   });
 }
 
 export async function getUsageChange(span: string): Promise<UsageChange> {
-  return await instance.get("proxy/premium-resi/usage-change", {
+  return await instance.get("proxy/premium-resi/usage-series", {
     params: { span },
   });
 }
@@ -237,7 +237,7 @@ export async function getResTime(span: string): Promise<ResTimeResponse> {
 }
 
 export async function getUsagePercent(span: string): Promise<UsedPercent> {
-  return await instance.get("proxy/premium-resi/usage", {
+  return await instance.get("proxy/premium-resi/usage-change", {
     params: { span },
   });
 }

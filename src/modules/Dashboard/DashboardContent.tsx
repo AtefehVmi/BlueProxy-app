@@ -13,7 +13,7 @@ import { useState } from "react";
 const filterData: string[] = ["day", "week", "month"];
 
 const DashboardContent = () => {
-  const [activeFilter, setActiveFilter] = useState<string>(filterData[0]);
+  const [activeFilter, setActiveFilter] = useState<string>(filterData[2]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-9 mt-60 gap-4 1420:gap-6 1700:gap-12">
