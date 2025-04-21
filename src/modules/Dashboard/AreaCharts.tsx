@@ -29,6 +29,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({ data = [], isLoading }) => {
 
   const formattedData = data.map((item) => ({
     ...item,
+    out: item.out / 1024 ** 2,
     timestamp: formatToWeekday(item.timestamp),
   }));
 

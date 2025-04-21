@@ -65,7 +65,13 @@ const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
       <StatisticsCard
         title="Total GB consumed"
         Icon={ConsumedGBIcon}
-        desc={usedGbLoading ? <Loader /> : `${usedGb?.change ?? 0} GB`}
+        desc={
+          usedGbLoading ? (
+            <Loader />
+          ) : (
+            `${((usedGb?.total_bytes ?? 0) / 1024 ** 3).toFixed(2)} GB`
+          )
+        }
         tag={usedPercentLoading ? <Loader /> : `${usedPercent?.percent ?? 0}%`}
       />
       <StatisticsCard
