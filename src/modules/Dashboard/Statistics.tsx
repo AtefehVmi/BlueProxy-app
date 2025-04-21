@@ -9,7 +9,7 @@ import cn from "@/utils/cn";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getProducts, getResTime, getUsedGb, getUser } from "@/services/Api";
+import { getProducts, getUsedGb, getUser } from "@/services/Api";
 import Loader from "@/components/Loader";
 
 interface StatisticsProps {
@@ -26,11 +26,6 @@ const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
   const { data: usedGb, isLoading: usedGbLoading } = useQuery({
     queryKey: [...QUERY_KEYS.USED_GB, activeFilter],
     queryFn: () => getUsedGb(activeFilter),
-  });
-
-  const { data: resTime, isLoading: resTimeLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.RES_TIME, activeFilter],
-    queryFn: () => getResTime(activeFilter),
   });
 
   const { data: packages, isLoading: packagesLoading } = useQuery({
@@ -75,9 +70,15 @@ const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
         }
       />
       <StatisticsCard
-        title="Average Response Time"
+        title="Total Requests"
         Icon={ResponseTimeIcon}
-        desc={resTimeLoading ? <Loader /> : `${resTime?.res_time ?? 0} ms`}
+        desc={
+          usedGbLoading ? (
+            <Loader />
+          ) : (
+            `${usedGb?.total_requests.toLocaleString() ?? 0} Requests`
+          )
+        }
       />
     </div>
   );

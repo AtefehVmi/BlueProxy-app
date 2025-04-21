@@ -134,7 +134,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           className={cn(
             "relative flex items-center rounded px-3 gap-2",
             "focus-within:border-lightBlue focus-within:shadow-input-focus dark:focus-within:border-lightBlue dark:focus-within:shadow-input-focus",
-            disabled && "bg-[#FAFAFA]",
+            disabled && "bg-[#FAFAFA] dark:bg-dark-200",
             !borderLess &&
               "border border-solid border-borderColor dark:border-border-dark-300",
             borderLess && "border-none focus:ring-0"

@@ -11,11 +11,13 @@ import { PackageData } from "@/constants/types";
 interface PackageSelectionProps {
   selectedPackage: PackageData | null;
   onSelectPackage: (packageData: PackageData | null) => void;
+  className?: string;
 }
 
 const PackageSelection: React.FC<PackageSelectionProps> = ({
   selectedPackage,
   onSelectPackage,
+  className,
 }) => {
   const { data } = useQuery({
     queryKey: QUERY_KEYS.PREMIUM_RESI,
@@ -29,7 +31,7 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
   };
 
   return (
-    <div>
+    <div className={className}>
       <Packages
         onSelectPackage={handleSelectPackage}
         selectedPackage={selectedPackage}

@@ -105,7 +105,7 @@ const SidebarContent = () => {
                 href={"/invoices"}
               >
                 <InvoicesIcon />
-                <p>User Invoices</p>
+                <p>Invoices</p>
               </Link>
             </li>
           </ul>

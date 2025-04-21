@@ -15,11 +15,8 @@ import {
 import cn from "@/utils/cn";
 import { getDiscountNumber } from "@/utils/volumeDiscount";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import Image from "next/image";
-import BGImage from "public/order-summary-bg.png";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import BgImageDark from "public/order-summary-dark.png";
 import { useTheme } from "next-themes";
 
 interface OrderSummaryProps {
@@ -58,6 +55,8 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   const [discount, setDiscount] = useState(
     selectedPackage?.volumeDiscount ?? 0
   );
+
+  console.log(theme);
 
   const queryClient = useQueryClient();
 
@@ -149,11 +148,8 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         </Button>
       </div>
       <div className="mt-5 relative z-0">
-        <Image
-          src={theme === "dark" ? BgImageDark : BGImage}
-          alt=""
-          className="absolute -z-10 top-0 left-0 h-[274px] min-w-full"
-        />
+        <div className="bg-theme absolute -z-10 top-0 left-0 h-[274px] min-w-full bg-cover" />
+
         <div className="z-20 px-6 py-4 min-h-[250px]">
           {selectedPackage ? (
             <React.Fragment>

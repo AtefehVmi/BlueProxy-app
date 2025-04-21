@@ -16,15 +16,16 @@ const Order = () => {
   });
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[calc(100%_-_488px)_488px] mt-10 gap-6">
+    <div className="grid grid-cols-12 mt-10 gap-6">
       <PackageSelection
         selectedPackage={selectedPackage}
         onSelectPackage={setSelectedPackage}
+        className="col-span-12 xl:col-span-8"
       />
       <OrderSummary
         type="residential"
         selectedPackage={selectedPackage}
-        className="h-fit"
+        className="col-span-12 xl:col-span-4 h-fit"
       />
     </div>
   );

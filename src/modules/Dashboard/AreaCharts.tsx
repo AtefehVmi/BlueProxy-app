@@ -29,12 +29,26 @@ const AreaCharts: React.FC<AreaChartProps> = ({
   isLoading,
   span,
 }) => {
-  const formatToWeekday = (timestamp: string) =>
-    new Date(timestamp).toLocaleDateString("en-US", { weekday: "short" });
-
+  const CustomTooltip = (props: any) => {
+    const { active, payload, span } = props;
+    if (active && payload && payload.length) {
+      const data = payload[0].payload;
+      return (
+        <div className="rounded-md bg-white/80 dark:bg-dark-200 dark:border-border-dark-200 border border-[#E2E2E2] px-3 py-2 text-sm">
+          <p className="text-foreground">
+            Usage: {(+data.bytes / 1024 / 1024).toFixed(2)} MB
+          </p>
+          <p>Requests: {data.total_requests.toLocaleString()}</p>
+          <p className="text-sm text-[#B1B1B1]">
+            {span?.value === "day"
+              ? new Date(data.timestamp).toLocaleTimeString()
+              : new Date(data.timestamp).toLocaleDateString()}
+          </p>
+        </div>
+      );
+    }
+  };
   const formatXAxis = (value: string) => {
-    console.log(value);
-
     if (span === "day") {
       return new Date(value).toLocaleTimeString();
     } else if (span === "week" || span === "month") {
@@ -107,26 +121,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({
             fontWeight: 500,
           }}
         />
-        <Tooltip
-          content={({ payload, label }) => {
-            if (payload && payload.length > 0) {
-              return (
-                <div
-                  className="bg-white border border-gray-200 rounded-md p-1 text-left"
-                  style={{
-                    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
-                  }}
-                >
-                  <div className="text-foreground text-sm font-semibold">
-                    {payload[0].value}MB
-                  </div>
-                  <div className="text-gray-400 text-sm">{label}</div>
-                </div>
-              );
-            }
-            return null;
-          }}
-        />
+        <Tooltip content={<CustomTooltip span={span} />} />
 
         <Area
           type="monotone"

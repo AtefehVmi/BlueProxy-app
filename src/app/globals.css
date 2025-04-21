@@ -37,3 +37,10 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
+.bg-theme {
+  background-image: url("/order-summary-bg.png");
+}
+.dark .bg-theme {
+  background-image: url("/order-summary-dark.png");
+}

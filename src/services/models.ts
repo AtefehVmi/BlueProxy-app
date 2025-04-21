@@ -89,7 +89,7 @@ export interface ForgetPasswordResponse {
 }
 
 export interface ResTimeResponse {
-  res_time: number;
+  average_response_time: number;
 }
 
 export interface UsedGbResponse {
