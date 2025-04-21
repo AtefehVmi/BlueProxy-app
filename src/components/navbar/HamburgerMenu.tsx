@@ -59,18 +59,21 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
   }, [currentRoute, pathname, setCloseMenu]);
 
   return (
-    <div className="absolute transform h-screen overflow-y-auto z-50 top-0 left-0 bg-white w-screen pb-6">
+    <div className="absolute transform h-screen overflow-y-auto z-50 top-0 left-0 bg-white dark:bg-dark-200 w-screen pb-6">
       <div className="flex flex-col justify-between h-screen">
         <div>
           <header
             className={cn(
-              "h-[72px] border-b border-borderGrey",
+              "h-[72px] border-b border-borderGrey dark:border-dark-300",
               "flex items-center justify-between px-4"
             )}
           >
             <div className="flex items-center gap-3">
               <Image src={Logo} alt="logo" quality={100} />
-              <div className="bg-grey2 rounded" onClick={setCloseMenu}>
+              <div
+                className="bg-grey2 dark:bg-dark-300 rounded"
+                onClick={setCloseMenu}
+              >
                 <CrossIcon className="m-2" />
               </div>
             </div>
@@ -97,7 +100,9 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
                     <Link
                       className={cn(
                         "flex items-center gap-3 px-4 py-2.5 rounded cursor-pointer",
-                        isActive ? "text-white bg-activeBg" : "text-grey"
+                        isActive
+                          ? "text-white bg-activeBg dark:bg-darkActiveBg"
+                          : "text-grey"
                       )}
                       href={item.href}
                     >
@@ -117,7 +122,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
                   className={cn(
                     "flex gap-3 cursor-pointer items-center px-4 py-2.5 rounded",
                     pathname.includes("/invoices")
-                      ? "text-white bg-activeBg"
+                      ? "text-white bg-activeBg dark:bg-darkActiveBg"
                       : "text-grey"
                   )}
                   href={"/invoices"}

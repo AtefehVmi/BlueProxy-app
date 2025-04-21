@@ -16,7 +16,7 @@ const MobileNavbar = ({ className }: { className?: string }) => {
     <header
       className={cn(
         className,
-        "h-[72px] border-b border-borderGrey",
+        "h-[72px] border-b border-borderGrey dark:border-dark-300",
         "flex items-center justify-between px-4 py-4"
       )}
     >
@@ -24,7 +24,7 @@ const MobileNavbar = ({ className }: { className?: string }) => {
         <Image src={Logo} alt="logo" />
         <div
           onClick={() => setOpenMenu(!openMenu)}
-          className="bg-grey2 rounded"
+          className="bg-grey2 dark:bg-dark-300 rounded"
         >
           <BarIcon className="m-2" />
         </div>

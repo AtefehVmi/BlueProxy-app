@@ -14,7 +14,7 @@ const Balance = () => {
     queryFn: () => getUser(),
   });
   return (
-    <div className="bg-grey2 rounded-lg p-2.5 gap-1.5 flex items-center">
+    <div className="bg-grey2 dark:bg-dark rounded-lg p-2.5 gap-1.5 flex items-center">
       <div className="flex gap-1.5 items-center">
         <BalanceIcon />
         <TextXs className="text-textLightGrey">Balance</TextXs>
