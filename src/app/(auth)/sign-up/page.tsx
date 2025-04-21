@@ -17,6 +17,10 @@ import LoginWithGoogle from "@/components/LoginWithGoogle";
 import TextXs from "@/components/Typography/TextXs";
 import TextSm from "@/components/Typography/TextSm";
 import PasswordInput from "@/components/PasswordInput";
+import LogoIcon from "public/Logo-black.svg";
+import DarkLogoIcon from "public/auth-logo-dark.svg";
+import { useTheme } from "next-themes";
+import cn from "@/utils/cn";
 
 const registerSchema = z
   .object({
@@ -44,6 +48,8 @@ const SignUpPage = () => {
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   });
+
+  const { theme } = useTheme();
 
   const { fetch: registerFetch } = useFetch(registerUser, false, {
     toastOnError: true,
@@ -92,9 +98,16 @@ const SignUpPage = () => {
 
   return (
     <div>
+      <div className="flex items-center justify-center">
+        {theme === "dark" ? <DarkLogoIcon /> : <LogoIcon />}
+      </div>
+
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-white/75 backdrop-blur-20 shadow-auth-shadow p-3.5 rounded-[10px] border"
+        className={cn(
+          "bg-white/75 dark:bg-dark-200 p-3.5 rounded-[10px] border mt-11",
+          "backdrop-blur-20 shadow-auth-shadow dark:shadow-auth-dark-shadow dark:border-border-dark-300"
+        )}
       >
         <div className="flex flex-col gap-4">
           <div>
@@ -114,9 +127,9 @@ const SignUpPage = () => {
 
         <div className="mt-8">
           <div className="flex items-center gap-3">
-            <span className="bg-textLightGrey h-px w-full"></span>
+            <span className="bg-textLightGrey dark:bg-dark-300 h-px w-full"></span>
             <TextSm className="text-textLightGrey">OR</TextSm>
-            <span className="bg-textLightGrey h-px w-full"></span>
+            <span className="bg-textLightGrey dark:bg-dark-300 h-px w-full"></span>
           </div>
         </div>
 
@@ -189,7 +202,7 @@ const SignUpPage = () => {
         </Button>
       </form>
 
-      <TextXs className="text-center text-textLightGrey mt-3.5">
+      <TextXs className="text-center text-textLightGrey dark:text-[#b1b1b1] mt-3.5">
         Already have an account?{" "}
         <Link href={"/sign-in"} className="text-lightBlue">
           Sign In

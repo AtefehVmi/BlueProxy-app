@@ -12,6 +12,10 @@ import { forgetPassword } from "@/services/Api";
 import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
 import { useRouter } from "next/navigation";
+import LogoIcon from "public/Logo-black.svg";
+import DarkLogoIcon from "public/auth-logo-dark.svg";
+import { useTheme } from "next-themes";
+import cn from "@/utils/cn";
 
 const changePassSchema = z.object({
   email: z.string().email("Email must be a valid email address"),
@@ -25,6 +29,7 @@ const ForgotPass = () => {
   });
 
   const router = useRouter();
+  const { theme } = useTheme();
 
   const {
     watch,
@@ -59,9 +64,16 @@ const ForgotPass = () => {
 
   return (
     <div>
+      <div className="flex items-center justify-center">
+        {theme === "dark" ? <DarkLogoIcon /> : <LogoIcon />}
+      </div>
+
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-white/75 backdrop-blur-20 shadow-auth-shadow p-3.5 rounded-10 border"
+        className={cn(
+          "bg-white/75 dark:bg-dark-300 p-3.5 rounded-10 border mt-11",
+          "backdrop-blur-20 shadow-auth-shadow dark:shadow-auth-dark-shadow dark:border-border-dark-300"
+        )}
       >
         <div className="flex flex-col gap-4">
           <h1 className="text-base text-center leading-5 font-semibold">
@@ -92,7 +104,7 @@ const ForgotPass = () => {
         </div>
       </form>
 
-      <TextXs className="text-center text-textLightGrey mt-3.5">
+      <TextXs className="text-center text-textLightGrey dark:text-[#b1b1b1] mt-3.5">
         back to{" "}
         <Link href={"/sign-in"} className="text-lightBlue">
           Sign In

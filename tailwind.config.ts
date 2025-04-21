@@ -55,12 +55,14 @@ export default {
         Green2: "#0EC560",
         Green3: "#00C057",
         red: "#F80053",
+        red2: "#DE0000",
       },
       backgroundImage: {
         activeBg: "radial-gradient(circle at top, #283553 0%, #0D121B 100%)",
         darkActiveBg:
           "radial-gradient(circle at top, #1290FFEE 0%, #1290FF 100%)",
         "auth-bg": "url('/auth/auth-image.jpg')",
+        "auth-bg-dark": "url('/auth/auth-dark.jpg')",
         secondary: "linear-gradient(180deg, #EDEDED 0%, #EBEBEB 100%)",
       },
       maxWidth: {
@@ -74,6 +76,8 @@ export default {
         "checkbox-inset": "0px 4px 6.6px -3px rgba(144, 144, 144, 0.25) inset",
         "auth-shadow":
           "0px 11px 24px 0px #9999991A, 0px 43px 43px 0px #99999917, 0px 98px 59px 0px #9999990D, 0px 173px 69px 0px #99999903, 0px 271px 76px 0px #99999900",
+        "auth-dark-shadow":
+          "0px 11px 24px 0px #2626261A, 0px 43px 43px 0px #26262617, 0px 98px 59px 0px #2626260D, 0px 173px 69px 0px #26262603, 0px 271px 76px 0px #26262600",
         "input-focus":
           "0px 11px 9px -12px #C5C5C540, 0px 0px 0px 2px #1290FF4D, 0px 12px 7.2px -10px #1290FF40",
         "input-normal": "0px 11px 9px -12px #C5C5C540",
@@ -92,6 +96,8 @@ export default {
         "dark-button": "0px 8px 13px -6px #10141E4A,0px 1px 0px 0px #ffffff",
         "info-button": "0px 6px 5px -5px #B5B5B53B, 0px 1px 0px 0px #fff",
         "toggleBox-shadow": "0px 4px 9px 0px #57B0FF40",
+        error:
+          "0px 11px 9px -12px #05050540, 0px 0px 0px 2px #F8005342, 0px 12px 7.2px -10px #F8005330",
       },
       backdropBlur: {
         "20": "20px",

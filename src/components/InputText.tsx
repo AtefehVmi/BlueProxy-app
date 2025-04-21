@@ -67,24 +67,28 @@ const InputText = (props: InputTextProps) => {
       focus ? "text-foreground" : "text-grey",
       className
     ),
-    label: cn("text-base font-medium text-foreground"),
+    label: cn(
+      "text-base font-medium text-foreground",
+      error ? "text-red2" : ""
+    ),
     description: cn(
       "text-sm font-normal",
-      error && "text-red",
+      error && "text-red2",
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex items-center gap-3 dark:shadow-none",
+      "relative flex items-center gap-3 dark:shadow-none dark:bg-dark-300",
       searchBar
         ? "border-none border-0 shadow-none bg-transparent p-0 bg-grey2 dark:bg-dark-200"
         : paddingY,
       "rounded border border-solid border-borderGrey dark:border-border-dark-300",
       focus
-        ? "border-lightBlue shadow-input-focus"
-        : "border-borderGrey shadow-input-normal"
+        ? "border-lightBlue shadow-input-focus dark:border-lightBlue dark:shadow-input-focus"
+        : "border-borderGrey shadow-input-normal",
+      error ? "border-red2 dark:border-red2 shadow-error dark:shadow-error" : ""
     ),
     input: cn(
-      "px-2.5 w-full h-full font-medium text-sm leading-4 rounded-sm bg-transparent focus:outline-none text-foreground",
+      "px-2.5 w-full h-full font-medium text-sm leading-4 rounded-sm focus:outline-none bg-transparent text-foreground",
       startAdornmentClassName,
       endAdornment && "pr-3",
       startAdornment && "pl-0"
