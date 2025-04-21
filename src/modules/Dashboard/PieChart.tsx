@@ -3,7 +3,7 @@
 import TextSm from "@/components/Typography/TextSm";
 import cn from "@/utils/cn";
 import NoDataImage from "public/no-data.svg";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Pie,
   Cell,
@@ -11,6 +11,8 @@ import {
   PieChart as RechartsPieChart,
   Tooltip,
 } from "recharts";
+import DarkNoDataImage from "public/no-data-dark.svg";
+import { useTheme } from "next-themes";
 
 const COLORS = ["#1290FF", "#A1D3FF", "#FFB412"];
 
@@ -24,15 +26,31 @@ interface PieChartProps {
 }
 
 const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
+  const { theme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const currentTheme = resolvedTheme || theme;
+
   if (data.length <= 0)
     return (
       <div
         className={cn(
           "text-textLightGrey font-medium text-base text-center flex flex-col items-center justify-center",
-          "py-5 lg:py-10"
+          "py-5",
+          mounted ? (currentTheme === "dark" ? "lg:py-3" : "lg:py-10") : null
         )}
       >
-        <NoDataImage />
+        {mounted ? (
+          currentTheme === "dark" ? (
+            <DarkNoDataImage />
+          ) : (
+            <NoDataImage />
+          )
+        ) : null}
         No data to show
       </div>
     );

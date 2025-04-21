@@ -17,6 +17,7 @@ import DatacenterIcon from "public/sidebar/datacenter-icon.svg";
 import InvoicesIcon from "public/sidebar/invoices-icon.svg";
 import { logout } from "@/services/Api";
 import LogoutIcon from "public/icons/logout-sidebar-icon.svg";
+import ThemeToggle from "../ThemeToggle";
 
 interface HamburgerMenuProps {
   setCloseMenu: () => void;
@@ -135,16 +136,20 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
           </div>
         </div>
 
-        <button
-          className={cn(
-            "flex gap-3 cursor-pointer items-center px-8 rounded",
-            "text-grey text-sm leading-4 font-medium"
-          )}
-          onClick={() => logout()}
-        >
-          <LogoutIcon />
-          Logout
-        </button>
+        <div className="flex items-center justify-between px-8">
+          <button
+            className={cn(
+              "flex gap-3 cursor-pointer items-center rounded",
+              "text-grey text-sm leading-4 font-medium"
+            )}
+            onClick={() => logout()}
+          >
+            <LogoutIcon />
+            Logout
+          </button>
+
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   );

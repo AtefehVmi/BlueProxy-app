@@ -15,6 +15,7 @@ const LoginWithGoogle: React.FC<LoginWithGoogleProps> = ({
 }) => {
   return (
     <Button
+      type="button"
       onClick={onSubmit}
       loading={loading}
       variant="outlined"
