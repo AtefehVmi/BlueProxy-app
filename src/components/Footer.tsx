@@ -2,11 +2,7 @@ import cn from "@/utils/cn";
 import Link from "next/link";
 import React from "react";
 
-const FOOTER_ITEMS = [
-  { name: "Support", href: "" },
-  { name: "Documentation", href: "" },
-  { name: "API Status", href: "" },
-];
+const FOOTER_ITEMS = [{ name: "Support", href: "https://t.me/beyondproxys" }];
 
 interface FooterProps {
   className?: string;
@@ -20,7 +16,9 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
           key={item.name}
           className="text-sm font-medium text-textLightGrey cursor-pointer"
         >
-          <Link href={item.href}>{item.name}</Link>
+          <Link href={item.href} target="_blank">
+            {item.name}
+          </Link>
         </li>
       ))}
     </ul>
