@@ -86,7 +86,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({
           "flex flex-col items-center justify-center py-5 lg:py-10"
         )}
       >
-        <NoDataImage />
+        <NoDataImage className="scale-75" />
         No data to show
       </div>
     );

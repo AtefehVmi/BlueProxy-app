@@ -46,12 +46,12 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
       >
         {mounted ? (
           currentTheme === "dark" ? (
-            <DarkNoDataImage />
+            <DarkNoDataImage className="scale-75" />
           ) : (
-            <NoDataImage />
+            <NoDataImage className="scale-75" />
           )
         ) : null}
-        No data to show
+        <p className="-mt-2">No data to show</p>
       </div>
     );
   else

@@ -181,7 +181,11 @@ const PasswordInput = (props: InputTextProps) => {
         />
         <span className={classes.endAdornment}>
           <span className="select-none">
-            <EyeIcon className="cursor-pointer" onClick={onToggle} />
+            {isOpen ? (
+              <EyeIcon className="cursor-pointer" onClick={onToggle} />
+            ) : (
+              <EyeIcon className="cursor-pointer" onClick={onToggle} />
+            )}
           </span>
           {endAdornment && endAdornment}
         </span>

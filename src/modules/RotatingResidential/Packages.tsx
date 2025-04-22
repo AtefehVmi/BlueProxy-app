@@ -28,10 +28,12 @@ const Packages = ({
           Traffic
         </TextXs>
       ),
+      minSize: 200,
       cell: (info) => (
         <div className="flex items-center gap-1.5">
           <TextSm className="font-medium">{`${info.getValue()} GB`}</TextSm>
-          {info.getValue() === 5 ? (
+          {info.row.original.recommended &&
+          (selectedPackage?.traffic ?? 0) <= info.getValue() ? (
             <span
               className={cn(
                 "border border-primary-dark bg-primary-dark/20 rounded-full",

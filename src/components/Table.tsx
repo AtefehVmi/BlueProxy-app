@@ -72,7 +72,11 @@ const Table = <T extends object>({
                 )}
                 <tr>
                   {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="py-1 px-4">
+                    <td
+                      key={cell.id}
+                      className="py-1 px-4"
+                      style={{ minWidth: cell.column.getSize() }}
+                    >
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
