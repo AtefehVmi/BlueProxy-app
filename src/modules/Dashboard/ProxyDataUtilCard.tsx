@@ -1,8 +1,6 @@
 import TextXs from "@/components/Typography/TextXs";
 import DataUtilIcon from "public/icons/dataUtil-icon.svg";
-import TotalSpendIcon from "public/icons/spend-icon.svg";
 import PieChart from "./PieChart";
-import TextSm from "@/components/Typography/TextSm";
 import Card from "@/components/Card";
 
 const ProxyDataUtilCard = () => {
