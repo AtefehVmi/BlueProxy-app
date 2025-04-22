@@ -78,8 +78,8 @@ const SignUpPage = () => {
         confirm_password: data.confirm_password,
       };
 
-      await registerFetch(payload);
-      localStorage.removeItem("accessToken");
+      const response = await registerFetch(payload);
+      localStorage.setItem("accessToken", response.accessToken);
 
       toast.success("Account created successfully");
       router.replace("/");

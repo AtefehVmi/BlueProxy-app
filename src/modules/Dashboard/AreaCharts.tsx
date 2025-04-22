@@ -120,6 +120,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({
             fontSize: 12,
             fontWeight: 500,
           }}
+          tickFormatter={(value) => `${value} MB`}
         />
         <Tooltip content={<CustomTooltip span={span} />} />
 

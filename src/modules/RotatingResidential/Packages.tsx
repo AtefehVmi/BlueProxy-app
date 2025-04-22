@@ -29,7 +29,21 @@ const Packages = ({
         </TextXs>
       ),
       cell: (info) => (
-        <TextSm className="font-medium">{`${info.getValue()} GB`}</TextSm>
+        <div className="flex items-center gap-0.5">
+          <TextSm className="font-medium">{`${info.getValue()} GB`}</TextSm>
+          {info.getValue() === 5 ? (
+            <span
+              className={cn(
+                "border border-primary-dark bg-primary-dark/20 rounded-full",
+                "text-primary-dark text-[10px] px-2 py-1 leading-[10px]"
+              )}
+            >
+              Recommended
+            </span>
+          ) : (
+            ""
+          )}
+        </div>
       ),
     }),
     columnHelper.accessor("volumeDiscount", {
