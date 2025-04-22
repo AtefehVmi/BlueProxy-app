@@ -3,6 +3,7 @@
 import React, { Ref, useState, useEffect, useRef } from "react";
 import { Field, Input, Description, Label } from "@headlessui/react";
 import EyeIcon from "public/auth/eye-off.svg";
+import EyeOnIcon from "public/auth/eye.svg";
 import cn from "@/utils/cn";
 import Lines from "public/icons/lines-inputs.svg";
 import useDisclosure from "@/hooks/useDisclosure";
@@ -184,7 +185,7 @@ const PasswordInput = (props: InputTextProps) => {
             {isOpen ? (
               <EyeIcon className="cursor-pointer" onClick={onToggle} />
             ) : (
-              <EyeIcon className="cursor-pointer" onClick={onToggle} />
+              <EyeOnIcon className="cursor-pointer" onClick={onToggle} />
             )}
           </span>
           {endAdornment && endAdornment}
