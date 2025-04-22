@@ -28,7 +28,7 @@ const DataUsageCard: React.FC<Props> = ({
 
   return (
     <Card className="h-[23.94rem] w-full">
-      <div className="flex justify-between gap-2 items-start">
+      <div className="flex flex-col 1420:flex-row justify-between gap-2 items-start">
         <div className="flex gap-2.5 items-center">
           <DataUtilIcon />
           <TextXs className="text-textLightGrey whitespace-nowrap">

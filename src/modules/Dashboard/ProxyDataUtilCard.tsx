@@ -13,13 +13,6 @@ const ProxyDataUtilCard = () => {
           <DataUtilIcon />
           <TextXs className="text-textLightGrey">Proxy Data Utilization</TextXs>
         </div>
-        <div className="flex flex-col items-end gap-1.5">
-          <TextSm>$10,850</TextSm>
-          <div className="gap-1 flex items-center justify-end">
-            <TotalSpendIcon />
-            <TextXs className="text-grey3">Total Spend</TextXs>
-          </div>
-        </div>
       </div>
 
       <div className="h-px w-full bg-lightGrey mt-5"></div>

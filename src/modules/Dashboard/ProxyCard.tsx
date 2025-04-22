@@ -46,7 +46,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
 
       <div className="mt-2.5">
         <TextSm className="text-textLightGrey">Use Cases</TextSm>
-        <div className="flex flex-col md:flex-row md:justify-between items-baseline">
+        <div className="flex flex-col gap-4 1420:gap-0 1420:flex-row 1420:justify-between items-baseline">
           <div className="mt-2 flex flex-wrap gap-2 !text-xs 1700:text-sm">
             {usecases.map((item) => (
               <TextXs
