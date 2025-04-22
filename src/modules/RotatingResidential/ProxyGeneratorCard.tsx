@@ -9,7 +9,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import useFetch from "@/hooks/useFetch";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 const portOptions = [
@@ -131,7 +131,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     }
   );
 
-  const handleGenerateProxies = () => {
+  const handleGenerateProxies = (e: any, initial?: boolean) => {
     const data = {
       country: selectedCountry || "any",
       state: selectedState || undefined,
@@ -152,7 +152,9 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       submitData.ttl_time
     )
       .then((resp) => {
-        toast.success("Generated Successfully");
+        if (!initial) {
+          toast.success("Generated Successfully");
+        }
         setProxies(resp);
       })
       .catch((err) => {
@@ -160,6 +162,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       });
     setSubmitData(data);
   };
+
+  useEffect(() => {
+    handleGenerateProxies(undefined, true);
+  }, []);
 
   return (
     <Card className="p-3">
