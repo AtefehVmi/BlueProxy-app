@@ -25,7 +25,7 @@ const DashboardContent = () => {
             href={ROUTES.ROTATING_RESIDENTIAL}
             Icon={RotatingIcon}
             title="Rotating Residential Proxies"
-            desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
+            desc="Rotate through pools of real-home IPs to stay undetected and avoid blocks."
             usecases={[
               "Dedicated Private Pool",
               "API for Stats",
@@ -37,7 +37,7 @@ const DashboardContent = () => {
             href={ROUTES.ISP}
             Icon={IspIcon}
             title="ISP Proxies"
-            desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
+            desc="Assign static, ISP-backed IP addresses for stable, long-term connections."
             usecases={[
               "Static residential IP addresses",
               "Brand Protection",
@@ -49,7 +49,7 @@ const DashboardContent = () => {
             href={ROUTES.DATACENTER}
             Icon={DatacenterIcon}
             title="Datacenter Proxies"
-            desc="Residential proxies are IP addresses provided by Internet Service Providers to homeowners."
+            desc="Leverage high-speed, low-latency IPs hosted in Tier-1 datacenters."
             usecases={[
               "Fastest Datacenter IPs",
               "High capability proxies",

@@ -79,7 +79,11 @@ const InvoicesTable = ({ className }: { className?: string }) => {
         </TextXs>
       ),
       cell: (info) => {
-        const value = info.getValue();
+        const value =
+          info.getValue().toLowerCase() === "confirmed"
+            ? "Completed"
+            : info.getValue();
+
         return <StatusColumn value={value} />;
       },
     }),
