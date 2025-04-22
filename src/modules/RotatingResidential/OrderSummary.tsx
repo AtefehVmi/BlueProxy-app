@@ -148,7 +148,12 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         </Button>
       </div>
       <div className="mt-5 relative z-0">
-        <div className="bg-theme absolute -z-10 top-0 left-0 h-[274px] min-w-full bg-cover" />
+        <div
+          className={cn(
+            "bg-theme absolute -z-10 top-0 left-0 min-w-full bg-cover",
+            couponDiscount && selectedPackage ? "h-[300px]" : "h-[270px]"
+          )}
+        />
 
         <div className="z-20 px-6 py-4 min-h-[250px]">
           {selectedPackage ? (
@@ -167,21 +172,38 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 </TextSm>
               </div>
 
+              {discount > 0 && (
+                <div className="flex justify-between items-center mt-2.5">
+                  <TextSm className="font-medium text-lightBlue">
+                    Volume Discount
+                  </TextSm>
+                  <TextSm className="font-medium text-lightBlue">
+                    {discount}%
+                  </TextSm>
+                </div>
+              )}
+
+              {couponDiscount !== 0 && (
+                <div className="flex justify-between items-center mt-2.5">
+                  <TextSm className="font-medium text-lightBlue">Coupon</TextSm>
+                  <TextSm className="font-medium text-lightBlue">
+                    {couponDiscount}%
+                  </TextSm>
+                </div>
+              )}
+
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">Price Per GB</TextSm>
                 <TextSm className="font-medium">
-                  ${selectedPackage.pricePerGB.toFixed(2)}
+                  $
+                  {(
+                    selectedPackage.pricePerGB -
+                    (selectedPackage.pricePerGB * couponDiscount) / 100
+                  ).toFixed(2)}
                 </TextSm>
               </div>
 
-              <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 dark:border-border-dark-300 border-dashed">
-                <TextSm className="font-medium text-lightBlue">Discount</TextSm>
-                <TextSm className="font-medium text-lightBlue">
-                  {discount}%
-                </TextSm>
-              </div>
-
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
                   <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
@@ -214,21 +236,33 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 <TextSm className="font-medium">{pricing.plan}</TextSm>
               </div>
 
+              {couponDiscount !== 0 && (
+                <div className="flex justify-between items-center mt-2.5">
+                  <TextSm className="font-medium text-lightBlue">
+                    Discount
+                  </TextSm>
+                  <TextSm className="font-medium text-lightBlue">
+                    {couponDiscount ?? 0}%
+                  </TextSm>
+                </div>
+              )}
+
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">
                   Price Per Plan
                 </TextSm>
-                <TextSm className="font-medium">${pricing.price ?? 0}</TextSm>
-              </div>
-
-              <div className="flex justify-between items-center mt-2.5 pb-7 mb-6 border-b-2 border-grey7 dark:border-border-dark-300 border-dashed">
-                <TextSm className="font-medium text-lightBlue">Discount</TextSm>
-                <TextSm className="font-medium text-lightBlue">
-                  {discount ?? 0}%
+                <TextSm className="font-medium">
+                  $
+                  {pricing?.price
+                    ? (
+                        pricing.price -
+                        (pricing.price * couponDiscount) / 100
+                      ).toFixed(2)
+                    : "0.00"}
                 </TextSm>
               </div>
 
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
                   {discount > 0 && (
