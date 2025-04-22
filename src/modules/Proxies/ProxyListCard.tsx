@@ -100,7 +100,12 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "beyond-proxies.txt";
+      a.download =
+        type === "residential"
+          ? "beyondproxy-residential-export.txt"
+          : type === "isp"
+          ? "beyondproxy-isp-export.txt"
+          : "beyondproxy-datacenter-export.txt";
       a.click();
       URL.revokeObjectURL(url);
       setDownloadedAll(true);
