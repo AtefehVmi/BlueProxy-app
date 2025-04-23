@@ -60,7 +60,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
   }, [currentRoute, pathname, setCloseMenu]);
 
   return (
-    <div className="absolute transform h-full z-50 top-0 left-0 bg-white dark:bg-dark-200 w-screen pb-6">
+    <div className="fixed transform h-full z-50 top-0 left-0 bg-white dark:bg-dark-200 w-screen pb-6">
       <div className="flex flex-col justify-between h-screen">
         <div>
           <header

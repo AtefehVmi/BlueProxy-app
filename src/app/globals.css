@@ -9,6 +9,11 @@
 
 .dark {
   --foreground: #ffffff;
+  --background: #0b0b0b;
+}
+
+html {
+  background: var(--background);
 }
 
 body {
