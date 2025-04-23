@@ -186,13 +186,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
           </div>
         ))}
       </div>
-      <div className="absolute bottom-0 left-0 right-0 w-full">
-        <Image
-          src={theme === "dark" ? DarkFadeEffect : FadeEffect}
-          alt=""
-          className="w-full"
-        />
-      </div>
 
       {AutoCompleteDisplay && (
         <div className="p-3 flex items-end justify-end w-full gap-3 z-10">

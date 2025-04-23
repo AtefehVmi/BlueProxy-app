@@ -77,30 +77,6 @@ const HeadingDropdown = () => {
               Logout
             </TextXs>
           </button>
-
-          <button
-            onClick={() => setActiveButton(2)}
-            className={cn(
-              "flex items-center gap-1.5 px-1.5 py-1 w-full mt-1.5 rounded hover:bg-grey2",
-              "dark:bg-dark-200 dark:hover:bg-dark-200/10",
-              activeButton === 2
-                ? "border border-borderGrey5 shadow-menu-dropdown"
-                : ""
-            )}
-          >
-            <SettingsIcon
-              className={cn(
-                activeButton === 2 ? "text-lightBlue" : "text-textLightGrey"
-              )}
-            />
-            <TextXs
-              className={cn(
-                activeButton === 2 ? "text-foreground" : "text-textLightGrey"
-              )}
-            >
-              Settings
-            </TextXs>
-          </button>
         </div>
       )}
     </div>

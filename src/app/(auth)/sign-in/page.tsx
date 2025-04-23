@@ -95,7 +95,7 @@ const SignInPage = () => {
 
   const values = watch();
   return (
-    <div>
+    <div className="pb-10">
       <div className="flex items-center justify-center">
         {mounted ? (
           currentTheme === "dark" ? (
@@ -164,7 +164,6 @@ const SignInPage = () => {
               Forgot password?
             </Link>
           }
-          type="password"
           {...register("password")}
           onChange={({ target: { value } }) => {
             setValue("password", value);

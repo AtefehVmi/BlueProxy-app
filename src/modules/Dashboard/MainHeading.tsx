@@ -38,6 +38,8 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
     <Loader />
   ) : data?.user?.last_login_at ? (
     formatLastLoginDate(data.user.last_login_at)
+  ) : data?.user?.created_at ? (
+    formatLastLoginDate(data?.user.created_at)
   ) : (
     ""
   );

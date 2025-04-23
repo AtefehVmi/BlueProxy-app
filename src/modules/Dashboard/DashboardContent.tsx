@@ -26,11 +26,7 @@ const DashboardContent = () => {
             Icon={RotatingIcon}
             title="Rotating Residential Proxies"
             desc="Rotate through pools of real-home IPs to stay undetected and avoid blocks."
-            usecases={[
-              "Dedicated Private Pool",
-              "API for Stats",
-              "Gather any Data",
-            ]}
+            usecases={["Data Scraping", "Ad Verification", "Live Monitoring"]}
           />
           <ProxyCard
             className="mt-5 1700:mt-10"
@@ -39,9 +35,9 @@ const DashboardContent = () => {
             title="ISP Proxies"
             desc="Assign static, ISP-backed IP addresses for stable, long-term connections."
             usecases={[
-              "Static residential IP addresses",
+              "Account Management",
               "Brand Protection",
-              "SERP Scraping",
+              "Bypass Geo-Blocking",
             ]}
           />
           <ProxyCard
@@ -51,9 +47,9 @@ const DashboardContent = () => {
             title="Datacenter Proxies"
             desc="Leverage high-speed, low-latency IPs hosted in Tier-1 datacenters."
             usecases={[
-              "Fastest Datacenter IPs",
-              "High capability proxies",
-              "99.9% network uptime guarantee",
+              "High Volume Scraping",
+              "Low-Latency Bots",
+              "Market Research",
             ]}
           />
         </div>

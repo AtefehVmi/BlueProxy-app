@@ -104,7 +104,7 @@ const SignUpPage = () => {
   const values = watch();
 
   return (
-    <div>
+    <div className="pb-10">
       <div className="flex items-center justify-center">
         {mounted ? (
           currentTheme === "dark" ? (

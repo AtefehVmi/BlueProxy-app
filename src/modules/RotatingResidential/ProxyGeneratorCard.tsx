@@ -9,7 +9,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import useFetch from "@/hooks/useFetch";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { toast } from "react-toastify";
 
 const portOptions = [
@@ -47,6 +47,8 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<string>("");
   const [isLoactionEnabled, setIsLocationEnabled] = useState<boolean>(false);
+
+  const inputId = useId();
 
   const [selectedPort, setSelectedPort] = useState<string>(
     portOptions[0].value
@@ -140,7 +142,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       rotation: selectedRotation,
       format: Number(selectedFormat),
       qty: quantity,
-      type: "rotating",
+      type: selectedRotation,
     };
 
     refetch(
@@ -166,6 +168,14 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   useEffect(() => {
     handleGenerateProxies(undefined, true);
   }, []);
+
+  useEffect(() => {
+    if (!isLoactionEnabled) {
+      setSelectedCountry("any");
+      setSelectedState("");
+      setSelectedCity("");
+    }
+  }, [isLoactionEnabled]);
 
   return (
     <Card className="p-3">
@@ -204,6 +214,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           className="lg:col-span-2"
           value={quantity}
           type="number"
+          min={0}
           onChange={(e) => setQuantity(Number(e.target.value))}
           paddingY="py-1.5"
         />
@@ -239,6 +250,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           fullWidth
+          name={`country_${inputId}`}
           autoComplete="off"
           nextToStartAdronment={true}
           startAdornment="Select Country"
@@ -255,6 +267,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           nextToStartAdronment={true}
+          name={`state_${inputId}`}
           autoComplete="off"
           startAdornment="State"
           label="State"
@@ -269,6 +282,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           nextToStartAdronment={true}
+          name={`city_${inputId}`}
           autoComplete="off"
           startAdornment="City"
           label="City"

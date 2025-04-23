@@ -190,7 +190,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           transition
           className={cn(
             "dark:text-dark-800",
-            "border-x border-b border-solid border-borderColor dark:border-dark-500 bg-white dark:bg-dark-300",
+            "border-x border-b border-solid border-borderGrey2 bg-white dark:bg-dark-300",
             "dark:border-dark-300",
             "z-40 w-[calc(var(--input-width)+26px)] rounded-b-[4px] text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
             "origin-top transition duration-200 ease-out empty:invisible data-[closed]:scale-95 data-[closed]:opacity-0",
@@ -200,7 +200,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           {({ option }) => (
             <ComboboxOption
               value={option}
-              className="flex gap-2 justify-start items-center px-2 py-3 w-full cursor-pointer hover:bg-grey/10 border-b border-[#2b2b2b]"
+              className="flex gap-2 justify-start items-center px-2 py-3 w-full cursor-pointer hover:bg-grey/10 border-b dark:border-[#2b2b2b]"
             >
               {option.icon && option.icon}
               {option.label}

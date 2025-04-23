@@ -32,8 +32,7 @@ const Packages = ({
       cell: (info) => (
         <div className="flex items-center gap-1.5">
           <TextSm className="font-medium">{`${info.getValue()} GB`}</TextSm>
-          {info.row.original.recommended &&
-          (selectedPackage?.traffic ?? 0) <= info.getValue() ? (
+          {info.row.original.recommended ? (
             <span
               className={cn(
                 "border border-primary-dark bg-primary-dark/20 rounded-full",
@@ -116,7 +115,7 @@ const Packages = ({
   return (
     <Card className={cn("rounded-10 pt-4 pb-6 px-0", className)}>
       <h4 className="text-lg px-4 leading-5 font-medium">
-        Choose your package
+        Choose Your Package
       </h4>
       <Table columns={columns} data={data} />
     </Card>
