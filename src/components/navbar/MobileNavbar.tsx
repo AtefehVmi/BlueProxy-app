@@ -24,7 +24,7 @@ const MobileNavbar = ({ className }: { className?: string }) => {
     >
       <div className="flex items-center gap-3">
         <Link href={ROUTES.DASHBOARD}>
-          <Image src={Logo} alt="logo" />
+          <Image src={Logo} alt="logo" quality={100} />
         </Link>
         <div
           onClick={() => setOpenMenu(!openMenu)}
