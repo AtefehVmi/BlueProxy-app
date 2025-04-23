@@ -4,12 +4,12 @@ import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import InputText from "@/components/InputText";
-import TextXs from "@/components/Typography/TextXs";
+import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
 import useFetch from "@/hooks/useFetch";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
-import React, { useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { toast } from "react-toastify";
 
 const portOptions = [
@@ -47,6 +47,8 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedCity, setSelectedCity] = useState<string>("");
   const [isLoactionEnabled, setIsLocationEnabled] = useState<boolean>(false);
+
+  const inputId = useId();
 
   const [selectedPort, setSelectedPort] = useState<string>(
     portOptions[0].value
@@ -131,7 +133,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     }
   );
 
-  const handleGenerateProxies = () => {
+  const handleGenerateProxies = (e: any, initial?: boolean) => {
     const data = {
       country: selectedCountry || "any",
       state: selectedState || undefined,
@@ -140,7 +142,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       rotation: selectedRotation,
       format: Number(selectedFormat),
       qty: quantity,
-      type: "rotating",
+      type: selectedRotation,
     };
 
     refetch(
@@ -152,7 +154,9 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       submitData.ttl_time
     )
       .then((resp) => {
-        toast.success("Generated Successfully");
+        if (!initial) {
+          toast.success("Generated Successfully");
+        }
         setProxies(resp);
       })
       .catch((err) => {
@@ -161,11 +165,23 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     setSubmitData(data);
   };
 
+  useEffect(() => {
+    handleGenerateProxies(undefined, true);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoactionEnabled) {
+      setSelectedCountry("any");
+      setSelectedState("");
+      setSelectedCity("");
+    }
+  }, [isLoactionEnabled]);
+
   return (
     <Card className="p-3">
-      <TextXs className="border-b-2 border-dashed border-grey7 pb-4">
+      <TextSm responsive className="pb-2">
         Proxy Generator
-      </TextXs>
+      </TextSm>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 mt-4 gap-4">
         <input
@@ -198,6 +214,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           className="lg:col-span-2"
           value={quantity}
           type="number"
+          min={0}
           onChange={(e) => setQuantity(Number(e.target.value))}
           paddingY="py-1.5"
         />
@@ -233,6 +250,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           fullWidth
+          name={`country_${inputId}`}
           autoComplete="off"
           nextToStartAdronment={true}
           startAdornment="Select Country"
@@ -249,6 +267,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           nextToStartAdronment={true}
+          name={`state_${inputId}`}
           autoComplete="off"
           startAdornment="State"
           label="State"
@@ -263,6 +282,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Autocomplete
           searchable
           nextToStartAdronment={true}
+          name={`city_${inputId}`}
           autoComplete="off"
           startAdornment="City"
           label="City"

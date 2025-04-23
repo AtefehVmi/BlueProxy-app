@@ -3,6 +3,7 @@ export type PackageData = {
   volumeDiscount: number;
   pricePerGB: number;
   totalPrice: number;
+  recommended?: boolean;
   action: string;
 };
 

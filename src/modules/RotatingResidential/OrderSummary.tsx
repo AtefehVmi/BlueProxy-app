@@ -26,6 +26,7 @@ interface OrderSummaryProps {
   pricing?: any;
   type: "residential" | "static";
   setCouponCode?: any;
+  quantity?: number;
   submitLoading?: boolean;
   planOnSubmit?: (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
@@ -39,6 +40,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   setCouponCode,
   submitLoading,
   type,
+  quantity,
   pricing,
   planOnSubmit,
 }) => {
@@ -178,7 +180,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                     Volume Discount
                   </TextSm>
                   <TextSm className="font-medium text-lightBlue">
-                    {discount}%
+                    {selectedPackage?.volumeDiscount}%
                   </TextSm>
                 </div>
               )}
@@ -206,9 +208,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
-                  <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
-                    ${(selectedPackage.traffic * pricePerGB).toFixed(2)}
-                  </p>
+                  {discount > 0 && (
+                    <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
+                      ${(selectedPackage.traffic * pricePerGB).toFixed(2)}
+                    </p>
+                  )}
                   <TextSm className="font-medium text-lightBlue mt-1 text-right">
                     ${priceAfterDiscount?.toFixed(2)}
                   </TextSm>
@@ -234,6 +238,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
               <div className="flex justify-between items-center mt-2.5">
                 <TextSm className="font-medium text-grey3">Plan</TextSm>
                 <TextSm className="font-medium">{pricing.plan}</TextSm>
+              </div>
+
+              <div className="flex justify-between items-center mt-2.5">
+                <TextSm className="font-medium text-grey3">Quantity</TextSm>
+                <TextSm className="font-medium">{quantity}</TextSm>
               </div>
 
               {discount > 0 && (

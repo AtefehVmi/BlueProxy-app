@@ -5,13 +5,13 @@ import InvoicesTable from "./InvoicesTable";
 
 const InvoicesFunctionalTable = () => {
   return (
-    <div>
+    <div className="h-full flex flex-col">
       <DashboardHeading
         className="hidden lg:flex"
         title="Invoices"
         showLastLogin
       />
-      <InvoicesTable className="mt-16" />
+      <InvoicesTable className="flex-1 mt-16" />
     </div>
   );
 };

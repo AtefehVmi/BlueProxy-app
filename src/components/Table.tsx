@@ -10,12 +10,14 @@ import {
 } from "@tanstack/react-table";
 import DarkNoDataImage from "public/no-data-dark.svg";
 import { useTheme } from "next-themes";
+import cn from "@/utils/cn";
 
 interface TableProps<T extends object> {
   data: T[];
   columns: ColumnDef<T, any>[];
   isLoading?: boolean;
   noDataMessage?: React.ReactNode;
+  className?: string;
 }
 
 const Table = <T extends object>({
@@ -23,6 +25,7 @@ const Table = <T extends object>({
   columns,
   isLoading,
   noDataMessage,
+  className,
 }: TableProps<T>) => {
   const table = useReactTable({
     data,
@@ -32,7 +35,12 @@ const Table = <T extends object>({
   const { theme } = useTheme();
 
   return (
-    <div className="mt-5 overflow-auto scrollbar-hide whitespace-nowrap">
+    <div
+      className={cn(
+        "mt-5 overflow-auto scrollbar-hide whitespace-nowrap",
+        className
+      )}
+    >
       <table className="w-full text-left">
         <thead className="bg-grey5 dark:bg-dark-200">
           {table.getHeaderGroups().map((headerGroup) => (
@@ -72,7 +80,11 @@ const Table = <T extends object>({
                 )}
                 <tr>
                   {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="py-1 px-4">
+                    <td
+                      key={cell.id}
+                      className="py-1 px-4"
+                      style={{ minWidth: cell.column.getSize() }}
+                    >
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()

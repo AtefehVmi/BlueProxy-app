@@ -58,6 +58,7 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
           <InputText
             label="Amount"
             className="w-full"
+            max={100000}
             value={amount}
             onChange={handleAmountChange}
             type="number"

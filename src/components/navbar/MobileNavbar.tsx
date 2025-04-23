@@ -8,6 +8,8 @@ import ProfileIcon from "public/icons/profile.svg";
 import Balance from "./Balance";
 import { useState } from "react";
 import HamburgerMenu from "./HamburgerMenu";
+import Link from "next/link";
+import { ROUTES } from "@/constants/routes";
 
 const MobileNavbar = ({ className }: { className?: string }) => {
   const [openMenu, setOpenMenu] = useState(false);
@@ -21,7 +23,9 @@ const MobileNavbar = ({ className }: { className?: string }) => {
       )}
     >
       <div className="flex items-center gap-3">
-        <Image src={Logo} alt="logo" />
+        <Link href={ROUTES.DASHBOARD}>
+          <Image src={Logo} alt="logo" />
+        </Link>
         <div
           onClick={() => setOpenMenu(!openMenu)}
           className="bg-grey2 dark:bg-dark-300 rounded"

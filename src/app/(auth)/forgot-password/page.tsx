@@ -25,7 +25,7 @@ const changePassSchema = z.object({
 type ForgetEmailData = z.infer<typeof changePassSchema>;
 
 const ForgotPass = () => {
-  const { fetch: forgetPassFetch } = useFetch(forgetPassword, false, {
+  const { fetch: forgetPassFetch, loading } = useFetch(forgetPassword, false, {
     toastOnError: true,
   });
 
@@ -111,7 +111,7 @@ const ForgotPass = () => {
               className="mt-5"
             />
 
-            <Button variant="primaryBig" className="w-full">
+            <Button variant="primaryBig" className="w-full" loading={loading}>
               Reset password
             </Button>
           </div>

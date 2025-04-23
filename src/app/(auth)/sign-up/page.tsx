@@ -53,7 +53,7 @@ const SignUpPage = () => {
 
   const { theme, resolvedTheme } = useTheme();
 
-  const { fetch: registerFetch } = useFetch(registerUser, false, {
+  const { fetch: registerFetch, loading } = useFetch(registerUser, false, {
     toastOnError: true,
   });
 
@@ -104,7 +104,7 @@ const SignUpPage = () => {
   const values = watch();
 
   return (
-    <div>
+    <div className="pb-10">
       <div className="flex items-center justify-center">
         {mounted ? (
           currentTheme === "dark" ? (
@@ -210,7 +210,12 @@ const SignUpPage = () => {
           </label>
         </div>
 
-        <Button variant="primaryBig" type="submit" className="w-full mt-5">
+        <Button
+          variant="primaryBig"
+          type="submit"
+          className="w-full mt-5"
+          loading={loading}
+        >
           Sign Up
         </Button>
       </form>

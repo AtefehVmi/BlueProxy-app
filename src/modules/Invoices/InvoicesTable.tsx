@@ -79,7 +79,11 @@ const InvoicesTable = ({ className }: { className?: string }) => {
         </TextXs>
       ),
       cell: (info) => {
-        const value = info.getValue();
+        const value =
+          info.getValue().toLowerCase() === "confirmed"
+            ? "Completed"
+            : info.getValue();
+
         return <StatusColumn value={value} />;
       },
     }),
@@ -112,7 +116,7 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   ];
 
   return (
-    <Card className={cn("rounded-10 pt-0 pb-6 px-0", className)}>
+    <Card className={cn("rounded-10 pt-0 pb-6 px-0 flex flex-col", className)}>
       <InvoicesTableHeading
         activeCategory={invoicesDetail}
         setActiveCategory={setInvoicesDetail}
@@ -122,7 +126,12 @@ const InvoicesTable = ({ className }: { className?: string }) => {
           "dark:bg-dark-200 pt-2"
         )}
       />
-      <Table isLoading={isLoading} columns={columns} data={filteredData} />
+      <Table
+        isLoading={isLoading}
+        columns={columns}
+        data={filteredData}
+        className="flex-1"
+      />
       <div className="my-5"></div>
       <Pagination
         limit={limit}

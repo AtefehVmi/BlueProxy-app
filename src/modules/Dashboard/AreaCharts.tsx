@@ -50,7 +50,10 @@ const AreaCharts: React.FC<AreaChartProps> = ({
   };
   const formatXAxis = (value: string) => {
     if (span === "day") {
-      return new Date(value).toLocaleTimeString();
+      return new Date(value).toLocaleString("en-US", {
+        hour: "numeric",
+        hour12: true,
+      });
     } else if (span === "week" || span === "month") {
       const date = new Date(value);
       const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -86,7 +89,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({
           "flex flex-col items-center justify-center py-5 lg:py-10"
         )}
       >
-        <NoDataImage />
+        <NoDataImage className="scale-75" />
         No data to show
       </div>
     );

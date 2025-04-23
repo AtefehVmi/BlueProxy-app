@@ -51,10 +51,10 @@ const Heading = ({ className }: { className?: string }) => {
           />
         ) : (
           <div className="bg-darkBlue w-10 h-10 rounded-full flex items-center justify-center">
-            <TextXs className="text-white">{`${data?.user.first_name
+            <TextXs className="text-white">{`${data?.user.email
               .charAt(0)
-              .toUpperCase()}${data?.user.last_name
-              .charAt(0)
+              .toUpperCase()}${data?.user.email
+              .charAt(1)
               .toUpperCase()}`}</TextXs>
           </div>
         )}
