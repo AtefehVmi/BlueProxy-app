@@ -77,7 +77,7 @@ const RotatingHeading: React.FC<Props> = ({
       )}
     >
       <div className="mb-5 1420:mb-0">
-        <div className="flex gap-2 items-center">
+        <div className="lg:flex gap-2 items-center hidden">
           <h1 className="whitespace-nowrap">{title}</h1>
           {type === "premium_residential" && (
             <div
@@ -95,13 +95,13 @@ const RotatingHeading: React.FC<Props> = ({
           )}
         </div>
         <TabGroup
-          className="mt-5"
+          className="lg:mt-5"
           activeTab={activeTab}
           onTabChange={setActiveTab}
           tabs={tabs}
         />
       </div>
-      <Heading />
+      <Heading className="hidden lg:flex" />
     </div>
   );
 };

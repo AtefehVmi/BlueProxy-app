@@ -60,7 +60,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
   }, [currentRoute, pathname, setCloseMenu]);
 
   return (
-    <div className="absolute transform h-screen overflow-y-auto z-50 top-0 left-0 bg-white dark:bg-dark-200 w-screen pb-6">
+    <div className="absolute transform h-full z-50 top-0 left-0 bg-white dark:bg-dark-200 w-screen pb-6">
       <div className="flex flex-col justify-between h-screen">
         <div>
           <header
@@ -136,7 +136,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-8">
+        <div className="flex items-center justify-between px-8 pb-6">
           <button
             className={cn(
               "flex gap-3 cursor-pointer items-center rounded",

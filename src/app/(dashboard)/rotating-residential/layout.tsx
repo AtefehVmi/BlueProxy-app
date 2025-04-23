@@ -7,7 +7,7 @@ const RotatingLayout: React.FC<{ children?: React.ReactNode }> = async ({
   return (
     <div>
       <RotatingHeading
-        className="hidden lg:flex"
+        className=""
         type="premium_residential"
         title="Rotating Residential"
         purchaseUrl="/rotating-residential/purchase"

@@ -7,7 +7,7 @@ const IspLayout: React.FC<{ children?: React.ReactNode }> = async ({
   return (
     <div className="h-full flex flex-col">
       <RotatingHeading
-        className="hidden lg:flex"
+        className=""
         type="isp"
         title="ISP Proxies"
         purchaseUrl="/isp-proxies/purchase"

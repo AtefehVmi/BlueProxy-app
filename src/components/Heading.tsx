@@ -17,8 +17,9 @@ import Image from "next/image";
 import HeadingDropdown from "./HeadingDropdown";
 import useDisclosure from "@/hooks/useDisclosure";
 import TopUpModal from "@/modules/TopUpModal";
+import cn from "@/utils/cn";
 
-const Heading = () => {
+const Heading = ({ className }: { className?: string }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
@@ -26,7 +27,7 @@ const Heading = () => {
   });
 
   return (
-    <div className="flex flex-wrap items-center gap-5">
+    <div className={cn("flex flex-wrap items-center gap-5", className)}>
       <div className="flex gap-2">
         <Link
           className="rounded-lg bg-grey2 dark:bg-dark dark:hover:bg-dark/70 hover:bg-gray-200 p-3"

@@ -7,7 +7,7 @@ const DatacenterLayout: React.FC<{ children?: React.ReactNode }> = async ({
   return (
     <div>
       <RotatingHeading
-        className="hidden lg:flex"
+        className=""
         type="datacenter"
         title="Datacenter Proxies"
         purchaseUrl="/datacenter-proxies/purchase"
