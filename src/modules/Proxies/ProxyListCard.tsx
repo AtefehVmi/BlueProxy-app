@@ -5,9 +5,6 @@ import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import React, { useEffect, useState } from "react";
-import FadeEffect from "public/Fade.png";
-import DarkFadeEffect from "public/fade-dark.png";
-import Image from "next/image";
 import Autocomplete from "@/components/Autocomplete";
 
 import CopyIcon from "public/icons/proxy-list-icon.svg";
@@ -20,7 +17,6 @@ import { useSearchParams } from "next/navigation";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
 import cn from "@/utils/cn";
-import { useTheme } from "next-themes";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
@@ -46,7 +42,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [proxies, setProxies] = useState<string[]>(initialProxies);
 
   const searchParams = useSearchParams();
-  const { theme } = useTheme();
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);

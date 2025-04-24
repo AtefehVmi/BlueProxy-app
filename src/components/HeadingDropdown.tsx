@@ -1,7 +1,6 @@
 "use client";
 
 import ChevronSelectorIcon from "public/icons/chevron-selector-vertical.svg";
-import SettingsIcon from "public/icons/settings-icon.svg";
 import ChevronDownIcon from "public/icons/chevron-down-icon.svg";
 import LogoutIcon from "public/icons/logout-icon.svg";
 import { useEffect, useRef, useState } from "react";

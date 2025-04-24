@@ -1,7 +1,6 @@
 "use client";
 
 import Card from "@/components/Card";
-import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import cn from "@/utils/cn";
 import PlanCard from "./PlanCard";
