@@ -9,7 +9,7 @@ import { InvoicesData } from "@/constants/types";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
 import InvoicesTableHeading from "./InvoicesTableHeading";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Pagination from "@/components/Pagination/Pagination";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
@@ -19,19 +19,34 @@ import StatusColumn from "@/components/Cells/StatusColumn";
 
 const columnHelper = createColumnHelper<InvoicesData>();
 
-const InvoicesTable = ({ className }: { className?: string }) => {
+const InvoicesTable = ({
+  tab,
+  className,
+}: {
+  tab?: string;
+  className?: string;
+}) => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [invoicesDetail, setInvoicesDetail] = useState("residential");
+  const [activeType, setActiveType] = useState(tab ?? "residential");
 
   const params = useSearchParams();
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
+  const router = useRouter();
+
+  const changeTab = (name: string) => {
+    const urlParams = new URLSearchParams();
+    urlParams.set("tab", name);
+    router.replace(`?${urlParams.toString()}`);
+    setActiveType(name);
+  };
+
   const { data: invoices, isLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.INVOICES, limit, offset, invoicesDetail],
+    queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
     queryFn: () => getInvoicesData(false, limit, offset),
     select: (data: any) => {
-      return data?.[invoicesDetail] || [];
+      return data?.[activeType] || [];
     },
   });
 
@@ -118,8 +133,8 @@ const InvoicesTable = ({ className }: { className?: string }) => {
   return (
     <Card className={cn("rounded-10 pt-0 pb-6 px-0 flex flex-col", className)}>
       <InvoicesTableHeading
-        activeCategory={invoicesDetail}
-        setActiveCategory={setInvoicesDetail}
+        activeCategory={activeType}
+        setActiveCategory={changeTab}
         setSearchTerm={setSearchTerm}
         className={cn(
           "px-1.5 pb-2 border-b border-borderGrey dark:border-border-dark-300",

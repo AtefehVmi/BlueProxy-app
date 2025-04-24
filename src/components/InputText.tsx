@@ -149,7 +149,6 @@ const InputText = (props: InputTextProps) => {
           />
         ) : (
           <Input
-            type="text"
             className={classes.input}
             disabled={disabled}
             onFocus={handleFocusChange}

@@ -9,6 +9,7 @@ import { PackageData } from "@/constants/types";
 import cn from "@/utils/cn";
 import { getDiscountNumber } from "@/utils/volumeDiscount";
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 interface CustomPlanProps {
   className?: string;
@@ -27,6 +28,10 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
     e?.preventDefault();
     const gb = parseFloat(gbAmount);
     if (!isNaN(gb) && gb > 0) {
+      if (gb > 2000) {
+        setGbAmount("2000");
+        return toast.error("Can't purchase more than 2,000 Gigabytes.");
+      }
       const discount = getDiscountNumber(gb);
       const discountedPricePerGB = pricePerGB * (1 - discount / 100);
       const calculatedTotal = gb * discountedPricePerGB;
@@ -54,10 +59,14 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
           <InputText
             placeholder="Enter GB Amount"
             endAdornment="GB"
+            max={2000}
+            maxLength={5}
             className="w-full"
             type="number"
             value={gbAmount}
-            onChange={(e) => setGbAmount(e.target.value)}
+            onChange={(e) => {
+              setGbAmount(e.target.value);
+            }}
           />
           <Button onClick={handleCalculate} className="px-8">
             Calculate

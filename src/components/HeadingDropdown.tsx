@@ -34,14 +34,10 @@ const HeadingDropdown = () => {
   return (
     <div
       ref={dropdownRef}
-      className="relative"
+      className="relative px-1 cursor-pointer"
       onClick={() => setIsOpen(!isOpen)}
     >
-      {!isOpen ? (
-        <ChevronSelectorIcon className="cursor-pointer" />
-      ) : (
-        <ChevronDownIcon className="cursor-pointer" />
-      )}
+      {!isOpen ? <ChevronSelectorIcon /> : <ChevronDownIcon />}
 
       {isOpen && (
         <div

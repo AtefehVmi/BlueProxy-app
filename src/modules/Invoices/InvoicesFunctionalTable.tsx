@@ -3,7 +3,7 @@
 import DashboardHeading from "../Dashboard/MainHeading";
 import InvoicesTable from "./InvoicesTable";
 
-const InvoicesFunctionalTable = () => {
+const InvoicesFunctionalTable = ({ tab }: { tab?: string }) => {
   return (
     <div className="h-full flex flex-col">
       <DashboardHeading
@@ -11,7 +11,7 @@ const InvoicesFunctionalTable = () => {
         title="Invoices"
         showLastLogin
       />
-      <InvoicesTable className="flex-1 mt-16" />
+      <InvoicesTable className="flex-1 mt-16" tab={tab} />
     </div>
   );
 };

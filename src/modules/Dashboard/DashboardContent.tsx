@@ -16,10 +16,10 @@ const DashboardContent = () => {
   const [activeFilter, setActiveFilter] = useState<string>(filterData[2]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 1700:grid-cols-9 mt-60 1420:mt-10 1700:mt-60 gap-4 1420:gap-5 1700:gap-12">
+    <div className="grid grid-cols-1 lg:grid-cols-12 1700:grid-cols-9 mt-60 1420:mt-8 1700:mt-10 gap-4 1420:gap-5 1700:gap-12">
       <div className="flex flex-col lg:col-span-7 1700:col-span-5">
         <Statistics activeFilter={activeFilter} />
-        <div className="mt-5 1420:mt-6 1700:mt-12">
+        <div className="mt-5 1420:mt-6 1700:mt-8">
           <ProxyCard
             bookmark
             href={ROUTES.ROTATING_RESIDENTIAL}
@@ -29,7 +29,7 @@ const DashboardContent = () => {
             usecases={["Data Scraping", "Ad Verification", "Live Monitoring"]}
           />
           <ProxyCard
-            className="mt-5 1700:mt-10"
+            className="mt-5 1700:mt-8"
             href={ROUTES.ISP}
             Icon={IspIcon}
             title="ISP Proxies"
@@ -41,7 +41,7 @@ const DashboardContent = () => {
             ]}
           />
           <ProxyCard
-            className="mt-5 1700:mt-10"
+            className="mt-5 1700:mt-8"
             href={ROUTES.DATACENTER}
             Icon={DatacenterIcon}
             title="Datacenter Proxies"

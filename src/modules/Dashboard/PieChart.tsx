@@ -41,7 +41,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
         className={cn(
           "text-textLightGrey font-medium text-base text-center flex flex-col items-center justify-center",
           "py-5",
-          mounted ? (currentTheme === "dark" ? "lg:py-3" : "lg:py-10") : null
+          mounted ? (currentTheme === "dark" ? "lg:py-10" : "lg:py-10") : null
         )}
       >
         {mounted ? (

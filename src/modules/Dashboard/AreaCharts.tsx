@@ -30,9 +30,10 @@ const AreaCharts: React.FC<AreaChartProps> = ({
   span,
 }) => {
   const CustomTooltip = (props: any) => {
-    const { active, payload, span } = props;
+    const { active, payload } = props;
     if (active && payload && payload.length) {
       const data = payload[0].payload;
+
       return (
         <div className="rounded-md bg-white/80 dark:bg-dark-200 dark:border-border-dark-200 border border-[#E2E2E2] px-3 py-2 text-sm">
           <p className="text-foreground">
@@ -40,8 +41,13 @@ const AreaCharts: React.FC<AreaChartProps> = ({
           </p>
           <p>Requests: {data.total_requests.toLocaleString()}</p>
           <p className="text-sm text-[#B1B1B1]">
-            {span?.value === "day"
-              ? new Date(data.timestamp).toLocaleTimeString()
+            {span === "day"
+              ? `${new Date(data.timestamp).toLocaleDateString()}, ${new Date(
+                  data.timestamp
+                ).toLocaleString("en-US", {
+                  hour: "numeric",
+                  hour12: true,
+                })}`
               : new Date(data.timestamp).toLocaleDateString()}
           </p>
         </div>

@@ -31,7 +31,7 @@ export default function RootLayout({
       <body className={`${instrumentSans.variable} antialiased`}>
         <Providers>
           <ToastContainer
-            position="bottom-center"
+            position="top-right"
             toastStyle={{
               borderRadius: "5px",
             }}

@@ -81,7 +81,8 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     }
   }, [selectedPackage]);
 
-  const handleCouponCheck = () => {
+  const handleCouponCheck = (e: React.SyntheticEvent) => {
+    e.preventDefault();
     fetchCheckCoupon(coupon)
       .then((resp) => {
         if (setCouponCode) {
@@ -119,6 +120,9 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.USER,
+      });
       toast.success("Order completed successfully!");
     } catch (error) {
       console.log("Order creation failed:", error);
@@ -133,7 +137,10 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   return (
     <Card className={cn("rounded-10 pt-4 pb-7", className)}>
       <h4 className="text-lg leading-5 font-medium">Order Summary</h4>
-      <div className="mt-5 flex gap-3 items-center">
+      <form
+        className="mt-5 flex gap-3 items-center"
+        onSubmit={handleCouponCheck}
+      >
         <InputText
           placeholder="Discount code"
           value={coupon}
@@ -144,11 +151,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           variant="secondary"
           className="whitespace-nowrap"
           loading={checkLoading}
-          onClick={handleCouponCheck}
+          type="submit"
         >
           Apply Code
         </Button>
-      </div>
+      </form>
       <div className="mt-5 relative z-0">
         <div
           className={cn(
