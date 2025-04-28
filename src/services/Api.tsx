@@ -26,6 +26,7 @@ if (typeof process.env.NEXT_PUBLIC_API_BASEURL === "undefined") {
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
+  withCredentials: true,
 });
 
 instance.interceptors.request.use(
