@@ -1,6 +1,7 @@
 import DesktopSidebar from "@/components/DesktopSidebar";
 import Footer from "@/components/Footer";
 import MobileNavbar from "@/components/navbar/MobileNavbar";
+import ConfirmationModal from "@/modules/ConfirmationModal";
 import cn from "@/utils/cn";
 import React from "react";
 
@@ -10,6 +11,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
   return (
     <div className="lg:bg-[#F4F4F5] dark:bg-dark w-full h-screen text-foreground">
       <div className="lg:flex lg:overflow-hidden h-full">
+        <ConfirmationModal />
         <DesktopSidebar className="hidden lg:block" />
         <div
           className={cn(

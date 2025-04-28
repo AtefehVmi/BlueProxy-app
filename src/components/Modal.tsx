@@ -13,7 +13,13 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
-const Modal = ({ className, isOpen, handleClose, children }: ModalProps) => {
+const Modal = ({
+  className,
+  isOpen,
+  handleClose,
+  hasCloseButton = true,
+  children,
+}: ModalProps) => {
   return (
     <Dialog
       open={isOpen}
@@ -29,12 +35,14 @@ const Modal = ({ className, isOpen, handleClose, children }: ModalProps) => {
         )}
       >
         {children}
-        <button
-          className="absolute right-5 top-4 md:top-9 w-[18px] h-[18px]"
-          onClick={handleClose}
-        >
-          <CrossIcon />
-        </button>
+        {hasCloseButton && (
+          <button
+            className="absolute right-5 top-4 md:top-9 w-[18px] h-[18px]"
+            onClick={handleClose}
+          >
+            <CrossIcon />
+          </button>
+        )}
       </DialogPanel>
     </Dialog>
   );

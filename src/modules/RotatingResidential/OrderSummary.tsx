@@ -58,8 +58,6 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     selectedPackage?.volumeDiscount ?? 0
   );
 
-  console.log(theme);
-
   const queryClient = useQueryClient();
 
   const { data } = useQuery({

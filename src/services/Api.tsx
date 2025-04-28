@@ -9,6 +9,7 @@ import {
   Locations,
   PremiumResiPrice,
   ResTimeResponse,
+  TrialStatusResponse,
   UsageChange,
   UsedGbResponse,
   User,
@@ -233,4 +234,8 @@ export async function getResTime(span: string): Promise<ResTimeResponse> {
   return await instance.get("proxy/premium-resi/response-time", {
     params: { span },
   });
+}
+
+export async function getTrialDetails(): Promise<TrialStatusResponse> {
+  return await instance.get("trial/details");
 }

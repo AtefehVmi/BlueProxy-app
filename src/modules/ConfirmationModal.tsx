@@ -1,0 +1,71 @@
+"use client";
+import Modal from "@/components/Modal";
+import useDisclosure from "@/hooks/useDisclosure";
+import React, { useEffect } from "react";
+
+import ConfirmationImage from "public/images/conf-icons.png";
+import Image from "next/image";
+import Button from "@/components/Button";
+import useFetch from "@/hooks/useFetch";
+import { getTrialDetails } from "@/services/Api";
+
+const ConfirmationModal = () => {
+  const { isOpen, onClose, onOpen } = useDisclosure(false);
+
+  const { data: trialDetails } = useFetch(getTrialDetails, true, {
+    toastOnError: false,
+  });
+
+  useEffect(() => {
+    if (trialDetails && trialDetails.used_trial) {
+      onOpen();
+    }
+  }, []);
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      handleClose={onClose}
+      hasCloseButton={false}
+      className="!p-4 max-w-sm"
+    >
+      <div>
+        <div
+          className="bg-primary-dark/10 flex justify-center items-center py-10 rounded-xl"
+          style={{
+            backgroundImage: "url(/images/conf-bg.png)",
+          }}
+        >
+          <Image src={ConfirmationImage} alt="" unoptimized />
+        </div>
+      </div>
+      <div className="flex flex-col gap-4 mt-2">
+        <p className="font-bold">Cofirm Your Email to Claim 1GB Trial!</p>
+        <p className="text-sm">
+          You have registered with a trial code <br />
+          To claim the 1GB trial, you must verify your email.
+        </p>
+        <div className="flex gap-1 cursor-pointer">
+          <input
+            type="checkbox"
+            id="hide"
+            name="hide"
+            className="cursor-pointer"
+          />
+          <label
+            htmlFor="hide"
+            className="text-xs text-black/50 cursor-pointer"
+          >
+            Don’t show this again.
+          </label>
+        </div>
+      </div>
+      <div className="flex gap-2 w-full *:flex-1">
+        <Button variant="secondary">Close</Button>
+        <Button variant="primary">Resend</Button>
+      </div>
+    </Modal>
+  );
+};
+
+export default ConfirmationModal;

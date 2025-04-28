@@ -46,6 +46,12 @@ type Location = {
   updated_at: string;
 };
 
+export type TrialStatusResponse = {
+  used_trial: boolean;
+  is_redeemed: boolean;
+  trial_code: string | null;
+};
+
 export type Locations = Location[];
 
 export interface InvoicesProps {
