@@ -84,11 +84,20 @@ const ConfirmationModal = () => {
           </label>
         </div>
       </div>
-      <div className="flex gap-2 w-full *:flex-1">
-        <Button variant="secondary" onClick={handleClose}>
+      <div className="flex gap-2 w-full">
+        <Button
+          variant="secondary"
+          onClick={handleClose}
+          className="flex-1 basis-1/2"
+        >
           Close
         </Button>
-        <Button variant="primary" onClick={handleResendEmail} loading={loading}>
+        <Button
+          variant="primary"
+          onClick={handleResendEmail}
+          loading={loading}
+          className="flex-1 basis-1/2"
+        >
           Resend
         </Button>
       </div>
