@@ -1,7 +1,7 @@
 "use client";
 import Modal from "@/components/Modal";
 import useDisclosure from "@/hooks/useDisclosure";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import ConfirmationImage from "public/images/conf-icons.png";
 import Image from "next/image";
@@ -10,9 +10,13 @@ import useFetch from "@/hooks/useFetch";
 import { getTrialDetails, resendVerification } from "@/services/Api";
 import { toast } from "react-toastify";
 import { useSearchParams } from "next/navigation";
+import Cookies from "js-cookie";
+
+const COOKIE_KEY = "hide_confirmation_modal";
 
 const ConfirmationModal = () => {
   const { isOpen, onClose, onOpen } = useDisclosure(false);
+  const [dontShow, setDontShow] = useState(false);
   const searchParams = useSearchParams();
 
   const { data: trialDetails } = useFetch(getTrialDetails, true, {
@@ -29,7 +33,15 @@ const ConfirmationModal = () => {
     });
   };
 
+  const handleClose = () => {
+    if (dontShow) {
+      Cookies.set(COOKIE_KEY, "1", { expires: 7 });
+    }
+    onClose();
+  };
+
   useEffect(() => {
+    if (Cookies.get(COOKIE_KEY)) return;
     if (trialDetails && trialDetails.used_trial) {
       const hasCode = searchParams.get("code");
       if (!trialDetails.is_redeemed && !hasCode) {
@@ -62,6 +74,7 @@ const ConfirmationModal = () => {
             id="hide"
             name="hide"
             className="cursor-pointer"
+            onChange={(e) => setDontShow(e.target.checked)}
           />
           <label
             htmlFor="hide"
@@ -72,7 +85,7 @@ const ConfirmationModal = () => {
         </div>
       </div>
       <div className="flex gap-2 w-full *:flex-1">
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" onClick={handleClose}>
           Close
         </Button>
         <Button variant="primary" onClick={handleResendEmail} loading={loading}>
