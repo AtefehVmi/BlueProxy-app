@@ -26,7 +26,6 @@ if (typeof process.env.NEXT_PUBLIC_API_BASEURL === "undefined") {
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
-  withCredentials: true,
 });
 
 instance.interceptors.request.use(
@@ -239,4 +238,12 @@ export async function getResTime(span: string): Promise<ResTimeResponse> {
 
 export async function getTrialDetails(): Promise<TrialStatusResponse> {
   return await instance.get("trial/details");
+}
+
+export async function confirmEmail(code: string): Promise<object> {
+  return await instance.post(`auth/verify`, { code });
+}
+
+export async function resendVerification(): Promise<object> {
+  return await instance.post(`auth/resend-verification`);
 }

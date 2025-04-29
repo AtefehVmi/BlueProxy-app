@@ -17,7 +17,7 @@ import { getDiscountNumber } from "@/utils/volumeDiscount";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { useTheme } from "next-themes";
+// import { useTheme } from "next-themes";
 
 interface OrderSummaryProps {
   selectedPackage?: PackageData | null;
@@ -51,7 +51,6 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       toastOnError: true,
     }
   );
-  const { theme } = useTheme();
   const [coupon, setCoupon] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [discount, setDiscount] = useState(

@@ -25,7 +25,7 @@ const Modal = ({
       open={isOpen}
       onClose={handleClose}
       transition
-      className="z-10 fixed inset-0 flex w-screen items-center justify-center bg-black/40 md:p-4 transition duration-300 ease-out data-[closed]:opacity-0"
+      className="z-10 fixed inset-0 outline-none flex w-screen items-center justify-center bg-black/40 md:p-4 transition duration-300 ease-out data-[closed]:opacity-0"
     >
       <DialogPanel
         className={cn(

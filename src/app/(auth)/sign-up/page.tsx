@@ -3,6 +3,7 @@
 import InputText from "@/components/InputText";
 import EmailIcon from "public/auth/mail-icon.svg";
 import LockIcon from "public/auth/lock-icon.svg";
+import Cookies from "js-cookie";
 import Button from "@/components/Button";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -72,10 +73,12 @@ const SignUpPage = () => {
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
     try {
+      const trialCode = Cookies.get("trial");
       const payload = {
         email: data.email,
         password: data.password,
         confirm_password: data.confirm_password,
+        trial: trialCode,
       };
 
       const response = await registerFetch(payload);

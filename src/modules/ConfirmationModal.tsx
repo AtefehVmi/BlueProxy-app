@@ -7,7 +7,8 @@ import ConfirmationImage from "public/images/conf-icons.png";
 import Image from "next/image";
 import Button from "@/components/Button";
 import useFetch from "@/hooks/useFetch";
-import { getTrialDetails } from "@/services/Api";
+import { getTrialDetails, resendVerification } from "@/services/Api";
+import { toast } from "react-toastify";
 
 const ConfirmationModal = () => {
   const { isOpen, onClose, onOpen } = useDisclosure(false);
@@ -16,11 +17,21 @@ const ConfirmationModal = () => {
     toastOnError: false,
   });
 
+  const { fetch, loading } = useFetch(resendVerification, false, {
+    toastOnError: true,
+  });
+
+  const handleResendEmail = () => {
+    fetch().then(() => {
+      toast.success("Email was resent. Please check your inbox.");
+    });
+  };
+
   useEffect(() => {
     if (trialDetails && trialDetails.used_trial) {
       onOpen();
     }
-  }, []);
+  }, [trialDetails]);
 
   return (
     <Modal
@@ -31,7 +42,7 @@ const ConfirmationModal = () => {
     >
       <div>
         <div
-          className="bg-primary-dark/10 flex justify-center items-center py-10 rounded-xl"
+          className="bg-primary-dark/10 dark:bg-dark-200 flex justify-center items-center py-10 rounded-xl"
           style={{
             backgroundImage: "url(/images/conf-bg.png)",
           }}
@@ -54,15 +65,19 @@ const ConfirmationModal = () => {
           />
           <label
             htmlFor="hide"
-            className="text-xs text-black/50 cursor-pointer"
+            className="text-xs text-foreground/50 cursor-pointer"
           >
             Don’t show this again.
           </label>
         </div>
       </div>
       <div className="flex gap-2 w-full *:flex-1">
-        <Button variant="secondary">Close</Button>
-        <Button variant="primary">Resend</Button>
+        <Button variant="secondary" onClick={onClose}>
+          Close
+        </Button>
+        <Button variant="primary" onClick={handleResendEmail} loading={loading}>
+          Resend
+        </Button>
       </div>
     </Modal>
   );
