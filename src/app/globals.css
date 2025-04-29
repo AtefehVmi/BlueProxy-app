@@ -49,3 +49,11 @@ input[type="number"] {
 .dark .bg-theme {
   background-image: url("/order-summary-dark.png");
 }
+
+.conf-bg {
+  background-image: url(/images/conf-bg.png);
+}
+
+.dark .conf-bg {
+  background-image: url(/images/conf-bg-dark.png);
+}

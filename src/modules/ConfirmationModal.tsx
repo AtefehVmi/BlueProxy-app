@@ -41,12 +41,7 @@ const ConfirmationModal = () => {
       className="!p-4 max-w-sm"
     >
       <div>
-        <div
-          className="bg-primary-dark/10 dark:bg-dark-200 flex justify-center items-center py-10 rounded-xl"
-          style={{
-            backgroundImage: "url(/images/conf-bg.png)",
-          }}
-        >
+        <div className="bg-primary-dark/10 dark:bg-dark-200 flex justify-center items-center py-10 rounded-xl conf-bg">
           <Image src={ConfirmationImage} alt="" unoptimized />
         </div>
       </div>
