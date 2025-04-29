@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import useFetch from "@/hooks/useFetch";
 import { confirmEmail } from "@/services/Api";
 import useDisclosure from "@/hooks/useDisclosure";
@@ -16,9 +16,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 
 const EmailConfirm = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure(true);
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const searchParams = useSearchParams();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const code = searchParams.get("code");
 
@@ -34,6 +35,7 @@ const EmailConfirm = () => {
           queryClient.invalidateQueries({
             queryKey: QUERY_KEYS.PACKAGES,
           });
+          router.replace("");
         })
         .catch(() => {
           onClose();
