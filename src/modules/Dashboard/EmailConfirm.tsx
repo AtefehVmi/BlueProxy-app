@@ -16,7 +16,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 
 const EmailConfirm = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
+  const { isOpen, onOpen, onClose } = useDisclosure(true);
 
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
@@ -61,7 +61,7 @@ const EmailConfirm = () => {
       className="!p-4 max-w-sm"
     >
       <div>
-        <div className="bg-primary-dark/10 flex justify-center items-center py-10 rounded-xl conf-bg">
+        <div className="bg-primary-dark/10 dark:bg-dark-200 flex justify-center items-center py-10 rounded-xl conf-bg">
           <Image src={ConfirmationImage} alt="" unoptimized />
         </div>
       </div>
