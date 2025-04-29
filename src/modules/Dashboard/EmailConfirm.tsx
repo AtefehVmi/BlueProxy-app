@@ -12,11 +12,14 @@ import Button from "@/components/Button";
 import ConfirmationImage from "public/images/conf-icons.png";
 import Loader from "@/components/Loader";
 import { Dialog } from "@headlessui/react";
+import { useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const EmailConfirm = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   const searchParams = useSearchParams();
+  const queryClient = useQueryClient();
   const code = searchParams.get("code");
 
   const { fetch, loading } = useFetch(confirmEmail, false, {
@@ -28,6 +31,9 @@ const EmailConfirm = () => {
       fetch(code)
         .then(() => {
           onOpen();
+          queryClient.invalidateQueries({
+            queryKey: QUERY_KEYS.PACKAGES,
+          });
         })
         .catch(() => {
           onClose();
@@ -55,12 +61,7 @@ const EmailConfirm = () => {
       className="!p-4 max-w-sm"
     >
       <div>
-        <div
-          className="bg-primary-dark/10 flex justify-center items-center py-10 rounded-xl"
-          style={{
-            backgroundImage: "url(/images/conf-bg.png)",
-          }}
-        >
+        <div className="bg-primary-dark/10 flex justify-center items-center py-10 rounded-xl conf-bg">
           <Image src={ConfirmationImage} alt="" unoptimized />
         </div>
       </div>

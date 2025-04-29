@@ -24,7 +24,7 @@ const TrialNoticeModal = ({ code, open }: { code?: string; open: boolean }) => {
     >
       <div>
         <div className="bg-primary-dark/10 dark:bg-dark-200 flex justify-center items-center py-10 rounded-xl conf-bg">
-          <Image src={ConfirmationImage} alt="" unoptimized />
+          <Image src={ConfirmationImage} alt="" quality={100} />
         </div>
       </div>
       <div className="flex flex-col gap-4 mt-2">

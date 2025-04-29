@@ -9,9 +9,11 @@ import Button from "@/components/Button";
 import useFetch from "@/hooks/useFetch";
 import { getTrialDetails, resendVerification } from "@/services/Api";
 import { toast } from "react-toastify";
+import { useSearchParams } from "next/navigation";
 
 const ConfirmationModal = () => {
   const { isOpen, onClose, onOpen } = useDisclosure(false);
+  const searchParams = useSearchParams();
 
   const { data: trialDetails } = useFetch(getTrialDetails, true, {
     toastOnError: false,
@@ -29,7 +31,10 @@ const ConfirmationModal = () => {
 
   useEffect(() => {
     if (trialDetails && trialDetails.used_trial) {
-      onOpen();
+      const hasCode = searchParams.get("code");
+      if (!hasCode) {
+        onOpen();
+      }
     }
   }, [trialDetails]);
 
