@@ -32,7 +32,7 @@ const ConfirmationModal = () => {
   useEffect(() => {
     if (trialDetails && trialDetails.used_trial) {
       const hasCode = searchParams.get("code");
-      if (!hasCode) {
+      if (!trialDetails.is_redeemed && !hasCode) {
         onOpen();
       }
     }
