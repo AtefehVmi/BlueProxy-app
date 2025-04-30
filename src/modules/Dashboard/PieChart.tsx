@@ -95,6 +95,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
               outerRadius={90}
               dataKey="value"
               paddingAngle={0}
+              stroke="none"
             >
               {data.map((entry, index) => (
                 <Cell
