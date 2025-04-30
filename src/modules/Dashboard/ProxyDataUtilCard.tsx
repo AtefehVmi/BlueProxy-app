@@ -1,9 +1,25 @@
+"use client";
 import TextXs from "@/components/Typography/TextXs";
 import DataUtilIcon from "public/icons/dataUtil-icon.svg";
 import PieChart from "./PieChart";
 import Card from "@/components/Card";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getInvoicesData } from "@/services/Api";
+import { useQuery } from "@tanstack/react-query";
 
 const ProxyDataUtilCard = () => {
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.INVOICES,
+    queryFn: () => getInvoicesData(false),
+    select: (data) => {
+      const { sneaker, ...filtered } = data;
+      return Object.entries(filtered).map(([type, items]) => ({
+        name: type === "isp" ? "ISP" : type,
+        value: items.reduce((sum: number, item: any) => sum + item.amount, 0),
+      }));
+    },
+  });
+
   return (
     <Card className="w-full h-[21.06rem]">
       <div className="flex justify-between items-center">
@@ -16,7 +32,7 @@ const ProxyDataUtilCard = () => {
       <div className="h-px w-full bg-lightGrey mt-5"></div>
 
       <div className="mt-4">
-        <PieChart data={[]} />
+        <PieChart data={data} />
       </div>
     </Card>
   );

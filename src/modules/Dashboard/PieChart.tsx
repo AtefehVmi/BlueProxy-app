@@ -57,7 +57,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
   else
     return (
       <div className="flex flex-row-reverse justify-between">
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-4 px-5 1700:px-20">
           {data.map((item, index) => {
             const total = data.reduce((sum, curr) => sum + curr.value, 0);
             const percentage = ((item.value / total) * 100).toFixed(0);
@@ -68,7 +68,9 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
                 key={item.name}
                 className="flex flex-col gap-1.5 items-start"
               >
-                <p className="text-base font-medium leading-5">{item.name}</p>
+                <p className="text-sm font-medium leading-5 capitalize">
+                  {item.name}
+                </p>
                 <div className="flex gap-1 items-center">
                   <span
                     className="h-2.5 w-2.5 rounded-sm"
@@ -115,6 +117,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
                 paddingRight: "12px",
                 paddingLeft: "12px",
                 cursor: "pointer",
+                textTransform: "capitalize",
               }}
             />
           </RechartsPieChart>
