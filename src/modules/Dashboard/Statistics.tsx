@@ -17,15 +17,15 @@ interface StatisticsProps {
   activeFilter: string;
 }
 
-const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
+const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
     queryFn: () => getUser(),
   });
 
   const { data: usedGb, isLoading: usedGbLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.USED_GB, activeFilter],
-    queryFn: () => getUsedGb(activeFilter),
+    queryKey: [...QUERY_KEYS.USED_GB],
+    queryFn: () => getUsedGb(),
   });
 
   const { data: packages, isLoading: packagesLoading } = useQuery({
@@ -53,7 +53,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className, activeFilter }) => {
           usedGbLoading ? (
             <Loader />
           ) : (
-            `${((usedGb?.total_bytes ?? 0) / 1024 ** 3).toFixed(2)} GB`
+            `${packages?.premium_residential.used_gb.toFixed(2)} GB`
           )
         }
         tag={usedGbLoading ? <Loader /> : usedGb?.change ?? 0}

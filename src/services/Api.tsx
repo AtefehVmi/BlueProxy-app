@@ -221,7 +221,7 @@ export async function getOrderData(
   });
 }
 
-export async function getUsedGb(span: string): Promise<UsedGbResponse> {
+export async function getUsedGb(span?: string): Promise<UsedGbResponse> {
   return await instance.get("proxy/premium-resi/usage", {
     params: { span },
   });
@@ -233,7 +233,7 @@ export async function getUsageChange(span: string): Promise<UsageChange> {
   });
 }
 
-export async function getResTime(span: string): Promise<ResTimeResponse> {
+export async function getResTime(span?: string): Promise<ResTimeResponse> {
   return await instance.get("proxy/premium-resi/response-time", {
     params: { span },
   });

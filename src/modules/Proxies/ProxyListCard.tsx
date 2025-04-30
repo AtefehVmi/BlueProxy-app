@@ -141,7 +141,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
           >
             {downloadedAll ? (
-              <TickIcon className="w-4 h-[19px]" />
+              <TickIcon className="w-4 h-4" />
             ) : (
               <DownloadIcon />
             )}

@@ -26,11 +26,12 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
 
   const handleCalculate = (e: React.SyntheticEvent) => {
     e?.preventDefault();
-    const gb = parseFloat(gbAmount);
+    let gb = parseFloat(gbAmount);
     if (!isNaN(gb) && gb > 0) {
       if (gb > 2000) {
         setGbAmount("2000");
-        return toast.error("Can't purchase more than 2,000 Gigabytes.");
+        gb = 2000;
+        toast.error("Can't purchase more than 2,000 Gigabytes.");
       }
       const discount = getDiscountNumber(gb);
       const discountedPricePerGB = pricePerGB * (1 - discount / 100);

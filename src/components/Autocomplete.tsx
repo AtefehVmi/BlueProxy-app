@@ -93,7 +93,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
   const classes = {
     root: cn("flex flex-col gap-2", fullWidth && "w-full", className),
     label: cn(
-      "font-medium text-base",
+      "font-medium text-base w-fit",
       focus && "dark:text-foreground",
       error && "text-red2",
       success && ""
