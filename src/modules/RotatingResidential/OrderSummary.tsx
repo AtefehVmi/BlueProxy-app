@@ -93,6 +93,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           setCouponDiscount(resp.discount);
           setDiscount(resp.discount + volumeDiscount);
         } else {
+          setCouponDiscount(resp.discount);
           setDiscount(resp.discount);
         }
       })
@@ -154,14 +155,10 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         </Button>
       </form>
       <div className="mt-5 relative z-0">
-        <div
-          className={cn(
-            "bg-theme absolute -z-10 top-0 left-0 min-w-full bg-cover",
-            couponDiscount && selectedPackage ? "h-[300px]" : "h-[270px]"
-          )}
-        />
+        <div className="z-20 px-6 py-4 pb-8 min-h-[250px] bg-[#F7F7F8] dark:bg-dark-200 text-foreground rounded relative overflow-hidden">
+          <div className="absolute top-1/2 -left-3 w-6 h-6 bg-white dark:bg-dark-300 rounded-full -translate-y-1/2" />
+          <div className="absolute top-1/2 -right-3 w-6 h-6 bg-white dark:bg-dark-300 rounded-full -translate-y-1/2" />
 
-        <div className="z-20 px-6 py-4 min-h-[250px]">
           {selectedPackage ? (
             <React.Fragment>
               <div className="flex justify-between items-center">
@@ -304,6 +301,15 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           ) : (
             <p>No package selected</p>
           )}
+          <div className="absolute bottom-0 left-0 w-full flex gap-2 justify-between px-5 overflow-visible">
+            {Array.from({ length: 13 }).map((_, i) => (
+              <div
+                key={i}
+                className="w-5 h-5 bg-white dark:bg-dark-300 rounded-full"
+                style={{ transform: "translateY(50%)" }}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </Card>
