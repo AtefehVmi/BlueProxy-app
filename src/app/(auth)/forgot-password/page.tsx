@@ -85,7 +85,7 @@ const ForgotPass = () => {
       <form
         onSubmit={handleSubmit(onSubmit)}
         className={cn(
-          "bg-white/75 dark:bg-dark-300 p-3.5 rounded-10 border mt-11",
+          "bg-white/75 dark:bg-dark-200 p-3.5 rounded-10 border mt-11",
           "backdrop-blur-20 shadow-auth-shadow dark:shadow-auth-dark-shadow dark:border-border-dark-300"
         )}
       >
