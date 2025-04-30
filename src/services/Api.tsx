@@ -19,13 +19,16 @@ import { ProductsData } from "@/constants/types";
 if (typeof process.env.NEXT_PUBLIC_API_BASEURL === "undefined") {
   throw new Error("Base URL is NOT configured, please configure it.");
 } else {
-  console.log(
-    `[SERVICES] Using ${process.env.NEXT_PUBLIC_API_BASEURL} as base URL`
-  );
+  if (isServer()) {
+    console.log(
+      `[SERVICES] Using ${process.env.NEXT_PUBLIC_API_BASEURL} as base URL`
+    );
+  }
 }
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
+  withCredentials: true,
 });
 
 instance.interceptors.request.use(
