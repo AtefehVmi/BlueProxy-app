@@ -8,10 +8,11 @@ import { getInvoicesData } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
 
 const ProxyDataUtilCard = () => {
-  const { data, isLoading } = useQuery({
+  const { data } = useQuery({
     queryKey: QUERY_KEYS.INVOICES,
     queryFn: () => getInvoicesData(false),
     select: (data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { sneaker, ...filtered } = data;
       return Object.entries(filtered).map(([type, items]) => ({
         name: type === "isp" ? "ISP" : type,
