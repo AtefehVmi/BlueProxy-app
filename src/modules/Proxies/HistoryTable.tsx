@@ -51,7 +51,7 @@ const HistoryTable = ({
 
   const columns = [
     columnHelper.accessor("id", {
-      size: 100,
+      size: 80,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           ID
@@ -62,7 +62,7 @@ const HistoryTable = ({
       ),
     }),
     columnHelper.accessor("amount", {
-      size: 100,
+      size: 90,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Price
@@ -73,7 +73,7 @@ const HistoryTable = ({
       ),
     }),
     columnHelper.accessor("days", {
-      size: 120,
+      size: 110,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Duration
@@ -107,16 +107,7 @@ const HistoryTable = ({
       cell: (info) => {
         const formatDate = (timestamp: string): string => {
           const date = new Date(timestamp);
-          return date
-            .toLocaleString("en-GB", {
-              day: "2-digit",
-              month: "2-digit",
-              year: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: false,
-            })
-            .replace(",", "");
+          return date.toLocaleDateString();
         };
 
         return (
@@ -125,6 +116,7 @@ const HistoryTable = ({
       },
     }),
     columnHelper.accessor("expire_at", {
+      size: 120,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Expire

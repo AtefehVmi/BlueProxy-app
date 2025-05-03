@@ -57,7 +57,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
   else
     return (
       <div className="flex flex-row-reverse justify-between">
-        <div className="flex flex-col gap-4 px-5 1700:px-20">
+        <div className="flex flex-col gap-4 px-5 xl:px-10 py-5 1700:px-20">
           {data.map((item, index) => {
             const total = data.reduce((sum, curr) => sum + curr.value, 0);
             const percentage = ((item.value / total) * 100).toFixed(0);
@@ -85,14 +85,14 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
           })}
         </div>
 
-        <ResponsiveContainer height={224} width={224}>
+        <ResponsiveContainer height={275} width={275}>
           <RechartsPieChart>
             <Pie
               data={data}
               cx="50%"
               cy="40%"
-              innerRadius={57}
-              outerRadius={90}
+              innerRadius={70}
+              outerRadius={105}
               dataKey="value"
               paddingAngle={0}
               stroke="none"

@@ -108,8 +108,9 @@ export async function getProducts(): Promise<ProductsData> {
 }
 
 export async function logout() {
+  const resp = await instance.post("auth/logout");
   localStorage.removeItem("accessToken");
-  return await instance.post("auth/logout");
+  return resp;
 }
 
 export async function getTopUpLink(payload: {

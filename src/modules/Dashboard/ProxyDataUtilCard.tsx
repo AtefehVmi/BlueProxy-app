@@ -14,10 +14,15 @@ const ProxyDataUtilCard = () => {
     select: (data) => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { sneaker, ...filtered } = data;
-      return Object.entries(filtered).map(([type, items]) => ({
+      const isEmpty = Object.values(filtered).every(
+        (items) => items.length === 0
+      );
+
+      const result = Object.entries(filtered).map(([type, items]) => ({
         name: type === "isp" ? "ISP" : type,
         value: items.reduce((sum: number, item: any) => sum + item.amount, 0),
       }));
+      return isEmpty ? [] : result;
     },
   });
 
@@ -33,7 +38,7 @@ const ProxyDataUtilCard = () => {
       <div className="h-px w-full bg-lightGrey mt-5"></div>
 
       <div className="mt-4">
-        <PieChart data={data} />
+        <PieChart data={data ?? []} />
       </div>
     </Card>
   );
