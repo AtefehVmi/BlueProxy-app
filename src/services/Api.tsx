@@ -107,11 +107,9 @@ export async function getProducts(): Promise<ProductsData> {
   return await instance.get("dashboard");
 }
 
-export function logout() {
+export async function logout() {
   localStorage.removeItem("accessToken");
-  document.cookie =
-    "accessToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-  window.location.href = "/";
+  return await instance.post("auth/logout");
 }
 
 export async function getTopUpLink(payload: {

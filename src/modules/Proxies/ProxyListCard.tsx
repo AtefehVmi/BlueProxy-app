@@ -150,7 +150,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             onClick={copyAllToClipboard}
             className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
           >
-            {copiedAll ? <TickIcon className="w-4 h-[19px]" /> : <CopyIcon />}
+            {copiedAll ? <TickIcon className="w-4 h-[18px]" /> : <CopyIcon />}
           </p>
         </div>
       </div>

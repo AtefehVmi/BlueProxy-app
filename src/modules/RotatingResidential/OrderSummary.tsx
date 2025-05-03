@@ -121,6 +121,9 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.USER,
       });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.PACKAGES,
+      });
       toast.success("Order completed successfully!");
     } catch (error) {
       console.log("Order creation failed:", error);

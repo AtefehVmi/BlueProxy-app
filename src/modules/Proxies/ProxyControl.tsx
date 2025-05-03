@@ -82,6 +82,12 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.PACKAGES,
+      });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.USER,
+      });
       toast.success("Order created successfully!");
     } catch (error) {
       console.error("Order creation failed:", error);
