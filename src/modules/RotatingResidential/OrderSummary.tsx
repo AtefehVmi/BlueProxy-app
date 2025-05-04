@@ -5,6 +5,7 @@ import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
+import { ROUTES } from "@/constants/routes";
 import { PackageData } from "@/constants/types";
 import useFetch from "@/hooks/useFetch";
 import {
@@ -15,6 +16,7 @@ import {
 import cn from "@/utils/cn";
 import { getDiscountNumber } from "@/utils/volumeDiscount";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 // import { useTheme } from "next-themes";
@@ -58,6 +60,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   );
 
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const { data } = useQuery({
     queryKey: QUERY_KEYS.PREMIUM_RESI,
@@ -124,7 +127,8 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.PACKAGES,
       });
-      toast.success("Order completed successfully!");
+      toast.success("Order completed, you are being redirected...");
+      router.push(ROUTES.ROTATING_RESIDENTIAL_PROXIES);
     } catch (error) {
       console.log("Order creation failed:", error);
     }
@@ -158,55 +162,61 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         </Button>
       </form>
       <div className="mt-5 relative z-0">
-        <div className="z-20 px-6 py-4 pb-8 min-h-[250px] bg-[#F7F7F8] dark:bg-dark-200 text-foreground rounded relative overflow-hidden">
+        <div className="z-20 flex flex-col px-6 py-4 pb-8 min-h-[250px] bg-[#F7F7F8] dark:bg-dark-200 text-foreground rounded relative overflow-hidden">
           <div className="absolute top-1/2 -left-3 w-6 h-6 bg-white dark:bg-dark-300 rounded-full -translate-y-1/2" />
           <div className="absolute top-1/2 -right-3 w-6 h-6 bg-white dark:bg-dark-300 rounded-full -translate-y-1/2" />
 
           {selectedPackage ? (
             <React.Fragment>
-              <div className="flex justify-between items-center">
-                <TextSm className="font-medium text-grey3">Price</TextSm>
-                <TextSm className="font-medium">
-                  ${selectedPackage.totalPrice}
-                </TextSm>
-              </div>
-
-              <div className="flex justify-between items-center mt-2.5">
-                <TextSm className="font-medium text-grey3">Traffic</TextSm>
-                <TextSm className="font-medium">
-                  {selectedPackage.traffic} GB
-                </TextSm>
-              </div>
-
-              {discount > 0 && (
-                <div className="flex justify-between items-center mt-2.5">
-                  <TextSm className="font-medium text-lightBlue">
-                    Volume Discount
-                  </TextSm>
-                  <TextSm className="font-medium text-lightBlue">
-                    {selectedPackage?.volumeDiscount}%
+              <div className="flex-1">
+                <div className="flex justify-between items-center">
+                  <TextSm className="font-medium text-grey3">Price</TextSm>
+                  <TextSm className="font-medium">
+                    ${selectedPackage.totalPrice}
                   </TextSm>
                 </div>
-              )}
 
-              {couponDiscount > 0 && (
                 <div className="flex justify-between items-center mt-2.5">
-                  <TextSm className="font-medium text-lightBlue">Coupon</TextSm>
-                  <TextSm className="font-medium text-lightBlue">
-                    {couponDiscount}%
+                  <TextSm className="font-medium text-grey3">Traffic</TextSm>
+                  <TextSm className="font-medium">
+                    {selectedPackage.traffic} GB
                   </TextSm>
                 </div>
-              )}
 
-              <div className="flex justify-between items-center mt-2.5">
-                <TextSm className="font-medium text-grey3">Price Per GB</TextSm>
-                <TextSm className="font-medium">
-                  $
-                  {(
-                    selectedPackage.pricePerGB -
-                    (selectedPackage.pricePerGB * couponDiscount) / 100
-                  ).toFixed(2)}
-                </TextSm>
+                {discount > 0 && (
+                  <div className="flex justify-between items-center mt-2.5">
+                    <TextSm className="font-medium text-lightBlue">
+                      Volume Discount
+                    </TextSm>
+                    <TextSm className="font-medium text-lightBlue">
+                      {selectedPackage?.volumeDiscount}%
+                    </TextSm>
+                  </div>
+                )}
+
+                {couponDiscount > 0 && (
+                  <div className="flex justify-between items-center mt-2.5">
+                    <TextSm className="font-medium text-lightBlue">
+                      Coupon
+                    </TextSm>
+                    <TextSm className="font-medium text-lightBlue">
+                      {couponDiscount}%
+                    </TextSm>
+                  </div>
+                )}
+
+                <div className="flex justify-between items-center mt-2.5">
+                  <TextSm className="font-medium text-grey3">
+                    Price Per GB
+                  </TextSm>
+                  <TextSm className="font-medium">
+                    $
+                    {(
+                      selectedPackage.pricePerGB -
+                      (selectedPackage.pricePerGB * couponDiscount) / 100
+                    ).toFixed(2)}
+                  </TextSm>
+                </div>
               </div>
 
               <div className="flex justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
@@ -234,45 +244,47 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
             </React.Fragment>
           ) : totalPrice ? (
             <React.Fragment>
-              <div className="flex justify-between items-center">
-                <TextSm className="font-medium text-grey3">Price</TextSm>
-                <TextSm className="font-medium">${totalPrice}</TextSm>
-              </div>
+              <div className="flex-1">
+                <div className="flex justify-between items-center">
+                  <TextSm className="font-medium text-grey3">Price</TextSm>
+                  <TextSm className="font-medium">${totalPrice}</TextSm>
+                </div>
 
-              <div className="flex justify-between items-center mt-2.5">
-                <TextSm className="font-medium text-grey3">Plan</TextSm>
-                <TextSm className="font-medium">{pricing.plan}</TextSm>
-              </div>
-
-              <div className="flex justify-between items-center mt-2.5">
-                <TextSm className="font-medium text-grey3">Quantity</TextSm>
-                <TextSm className="font-medium">{quantity}</TextSm>
-              </div>
-
-              {discount > 0 && (
                 <div className="flex justify-between items-center mt-2.5">
-                  <TextSm className="font-medium text-lightBlue">
-                    Discount
+                  <TextSm className="font-medium text-grey3">Plan</TextSm>
+                  <TextSm className="font-medium">{pricing.plan}</TextSm>
+                </div>
+
+                <div className="flex justify-between items-center mt-2.5">
+                  <TextSm className="font-medium text-grey3">Quantity</TextSm>
+                  <TextSm className="font-medium">{quantity}</TextSm>
+                </div>
+
+                {discount > 0 && (
+                  <div className="flex justify-between items-center mt-2.5">
+                    <TextSm className="font-medium text-lightBlue">
+                      Discount
+                    </TextSm>
+                    <TextSm className="font-medium text-lightBlue">
+                      {discount ?? 0}%
+                    </TextSm>
+                  </div>
+                )}
+
+                <div className="flex justify-between items-center mt-2.5">
+                  <TextSm className="font-medium text-grey3">
+                    Price Per Plan
                   </TextSm>
-                  <TextSm className="font-medium text-lightBlue">
-                    {discount ?? 0}%
+                  <TextSm className="font-medium">
+                    $
+                    {pricing?.price
+                      ? (
+                          pricing.price -
+                          (pricing.price * couponDiscount) / 100
+                        ).toFixed(2)
+                      : "0.00"}
                   </TextSm>
                 </div>
-              )}
-
-              <div className="flex justify-between items-center mt-2.5">
-                <TextSm className="font-medium text-grey3">
-                  Price Per Plan
-                </TextSm>
-                <TextSm className="font-medium">
-                  $
-                  {pricing?.price
-                    ? (
-                        pricing.price -
-                        (pricing.price * couponDiscount) / 100
-                      ).toFixed(2)
-                    : "0.00"}
-                </TextSm>
               </div>
 
               <div className="flex justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
