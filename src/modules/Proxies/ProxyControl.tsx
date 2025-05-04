@@ -3,7 +3,7 @@
 import { QUERY_KEYS } from "@/constants/keys";
 import PlanCalculateCard from "./PlanCalculateCard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { getCountries, getCountriesNew } from "@/services/Api";
+import { getCountriesNew } from "@/services/Api";
 import OrderSummary from "../RotatingResidential/OrderSummary";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
