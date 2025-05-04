@@ -110,6 +110,7 @@ export async function getProducts(): Promise<ProductsData> {
 export async function logout() {
   const resp = await instance.post("auth/logout");
   localStorage.removeItem("accessToken");
+  window.location.href = "/";
   return resp;
 }
 
