@@ -31,7 +31,7 @@ const ProxyDataUtilCard = () => {
       <div className="flex justify-between items-center">
         <div className="flex gap-2.5 items-center">
           <DataUtilIcon />
-          <TextXs className="text-textLightGrey">Proxy Data Utilization</TextXs>
+          <TextXs className="text-textLightGrey">Purchase Distribution</TextXs>
         </div>
       </div>
 
