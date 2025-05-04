@@ -134,8 +134,18 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   );
 
   const handleGenerateProxies = (e: any, initial?: boolean) => {
+    let location = "any";
+    if (selectedCountry) {
+      location = selectedCountry;
+      if (selectedState) {
+        location = `${location}_${selectedState.toLowerCase()}`;
+        if (selectedCity) {
+          location = `${location}_${selectedCity}`;
+        }
+      }
+    }
     const data = {
-      country: selectedCountry || "any",
+      country: location,
       state: selectedState || undefined,
       city: selectedCity || undefined,
       port: selectedPort,
@@ -146,7 +156,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     };
 
     refetch(
-      selectedCountry,
+      location,
       selectedRotation,
       selectedPort,
       Number(selectedFormat),
