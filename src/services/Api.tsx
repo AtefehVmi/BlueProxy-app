@@ -168,6 +168,10 @@ export async function getCountries(): Promise<Locations> {
   });
 }
 
+export async function getCountriesNew(product: number): Promise<Locations> {
+  return await instance.get(`${product}/countries`);
+}
+
 export async function getResidentialCountries(): Promise<Country[]> {
   return await instance.get("proxy/premium-resi/countries", {
     params: {

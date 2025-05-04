@@ -22,6 +22,7 @@ const Order = ({ type }: { type: "isp" | "datacenter" }) => {
     <ProxyControl
       createProxyOrder={isIspRoute ? createIspOrder : createDatacenterOrder}
       pricing={pricing}
+      productId={isIspRoute ? 9 : 3}
       min={isIspRoute ? 1 : 5}
     />
   );

@@ -43,6 +43,7 @@ type Location = {
   iproyal_id: number;
   name: string;
   proxy_type_id: number;
+  out_of_stock: boolean;
   updated_at: string;
 };
 

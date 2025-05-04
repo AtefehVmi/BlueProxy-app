@@ -3,19 +3,25 @@
 import { QUERY_KEYS } from "@/constants/keys";
 import PlanCalculateCard from "./PlanCalculateCard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { getCountries } from "@/services/Api";
+import { getCountries, getCountriesNew } from "@/services/Api";
 import OrderSummary from "../RotatingResidential/OrderSummary";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
 
 type Props = {
+  productId: number;
   min: number;
   pricing: any;
   createProxyOrder: (data: any) => Promise<any>;
 };
 
-const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
+const ProxyControl: React.FC<Props> = ({
+  productId,
+  pricing,
+  min,
+  createProxyOrder,
+}) => {
   const { fetch: createOrderFetch, loading: createLoading } = useFetch(
     createProxyOrder,
     false,
@@ -31,8 +37,8 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
   const [quantity, setQuantity] = useState<number>(min);
 
   const { data: locations } = useQuery({
-    queryKey: QUERY_KEYS.LOCATIONS,
-    queryFn: () => getCountries(),
+    queryKey: [...QUERY_KEYS.LOCATIONS, productId],
+    queryFn: () => getCountriesNew(productId),
   });
 
   useEffect(() => {
@@ -45,10 +51,12 @@ const ProxyControl: React.FC<Props> = ({ pricing, min, createProxyOrder }) => {
   const queryClient = useQueryClient();
 
   const locationOptions =
-    locations?.map((location) => ({
-      label: location.name,
-      value: location.iproyal_id,
-    })) || [];
+    locations
+      ?.filter((location) => !location.out_of_stock)
+      .map((location) => ({
+        label: location.name,
+        value: location.id,
+      })) || [];
 
   useEffect(() => {
     const plan = pricing?.find((plan: any) => plan.plan_id === selectedPlanID);
