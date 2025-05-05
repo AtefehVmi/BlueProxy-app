@@ -50,13 +50,13 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         title="Total GB consumed"
         Icon={ConsumedGBIcon}
         desc={
-          usedGbLoading ? (
+          packagesLoading ? (
             <Loader />
           ) : (
             `${packages?.premium_residential.used_gb.toFixed(2)} GB`
           )
         }
-        tag={usedGbLoading ? <Loader /> : usedGb?.change ?? 0}
+        tag={packagesLoading ? <Loader /> : usedGb?.change ?? 0}
       />
       <StatisticsCard
         title="Total GB left"

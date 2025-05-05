@@ -16,6 +16,7 @@ import cn from "@/utils/cn";
 interface ChartData {
   timestamp: string;
   out: number;
+  in: number;
 }
 
 interface AreaChartProps {
@@ -72,6 +73,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({
   const formattedData = data.map((item) => ({
     ...item,
     out: item.out / 1024 ** 2,
+    in: item.in / 1024 ** 2,
     timestamp: item.timestamp,
   }));
 
@@ -135,7 +137,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({
 
         <Area
           type="monotone"
-          dataKey="out"
+          dataKey="in"
           stroke="#1A72F4"
           strokeWidth={2}
           fill="url(#colorUv)"
