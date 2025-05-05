@@ -107,8 +107,6 @@ export interface UsedGbResponse {
 
 type Usage = {
   bytes: number;
-  in: number;
-  out: number;
   total_requests: number;
   timestamp: string;
 };
