@@ -37,9 +37,7 @@ const AreaCharts: React.FC<AreaChartProps> = ({
 
       return (
         <div className="rounded-md bg-white/80 dark:bg-dark-200 dark:border-border-dark-200 border border-[#E2E2E2] px-3 py-2 text-sm">
-          <p className="text-foreground">
-            Usage: {(+data.bytes / 1024 / 1024).toFixed(2)} MB
-          </p>
+          <p className="text-foreground">Usage: {(+data.in).toFixed(2)} MB</p>
           <p>Requests: {data.total_requests.toLocaleString()}</p>
           <p className="text-sm text-[#B1B1B1]">
             {span === "day"
