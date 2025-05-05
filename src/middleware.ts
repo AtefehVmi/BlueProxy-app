@@ -8,6 +8,9 @@ export async function middleware(request: NextRequest) {
   if (process.env.NODE_ENV === "development") {
     return;
   }
+  if (process.env.SKIP_MIDDLEWARE) {
+    return;
+  }
   const { pathname } = request.nextUrl;
 
   const PUBLIC_ROUTES = [ROUTES.SIGN_IN, ROUTES.SIGN_UP] as string[];

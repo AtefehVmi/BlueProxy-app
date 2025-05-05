@@ -101,7 +101,14 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         }
       })
       .catch(() => {
-        setDiscount(0);
+        let volumeDiscount = 0;
+        if (type === "residential") {
+          if (selectedPackage) {
+            volumeDiscount = getDiscountNumber(selectedPackage?.traffic);
+          }
+        }
+        setDiscount(volumeDiscount);
+        setCouponDiscount(0);
       });
   };
 
