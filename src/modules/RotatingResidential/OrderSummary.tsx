@@ -183,7 +183,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                   </TextSm>
                 </div>
 
-                {discount > 0 && (
+                {selectedPackage?.volumeDiscount > 0 && (
                   <div className="flex justify-between items-center mt-2.5">
                     <TextSm className="font-medium text-lightBlue">
                       Volume Discount
