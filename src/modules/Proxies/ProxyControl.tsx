@@ -9,7 +9,6 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
 import { useRouter } from "next/navigation";
-import { ROUTES } from "@/constants/routes";
 
 type Props = {
   productId: number;
@@ -90,7 +89,7 @@ const ProxyControl: React.FC<Props> = ({
     };
 
     try {
-      // await createOrderFetch(data);
+      await createOrderFetch(data);
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
