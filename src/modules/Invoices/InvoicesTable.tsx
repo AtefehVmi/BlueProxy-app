@@ -138,7 +138,7 @@ const InvoicesTable = ({
         setSearchTerm={setSearchTerm}
         className={cn(
           "px-1.5 pb-2 border-b border-borderGrey dark:border-border-dark-300",
-          "dark:bg-dark-200 pt-2"
+          "dark:bg-dark-200 pt-2 rounded-lg"
         )}
       />
       <Table

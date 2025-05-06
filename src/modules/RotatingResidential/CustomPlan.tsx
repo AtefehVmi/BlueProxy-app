@@ -34,6 +34,8 @@ const CustomPlan: React.FC<CustomPlanProps> = ({
         toast.error("Can't purchase more than 2,000 Gigabytes.");
       }
       const discount = getDiscountNumber(gb);
+      console.log(pricePerGB, discount);
+
       const discountedPricePerGB = pricePerGB * (1 - discount / 100);
       const calculatedTotal = gb * discountedPricePerGB;
 

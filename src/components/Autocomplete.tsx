@@ -189,9 +189,8 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           anchor="bottom"
           transition
           className={cn(
-            "dark:text-dark-800",
-            "border-x border-b border-solid border-borderGrey2 bg-white dark:bg-dark-300",
-            "dark:border-dark-300",
+            "md:!max-h-80 dark:text-dark-800 bg-white dark:bg-dark-300",
+            "border border-solid border-borderGrey2 dark:border-dark-300",
             "z-40 w-[calc(var(--input-width)+26px)] rounded-b-[4px] text-sm font-normal [--anchor-gap:0.1rem] empty:invisible",
             "origin-top transition duration-200 ease-out empty:invisible data-[closed]:scale-95 data-[closed]:opacity-0",
             "data-[open]:border-lightBlue dark:data-[open]:border-lightBlue"

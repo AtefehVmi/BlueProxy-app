@@ -8,6 +8,8 @@ import OrderSummary from "../RotatingResidential/OrderSummary";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
+import { useRouter } from "next/navigation";
+import { ROUTES } from "@/constants/routes";
 
 type Props = {
   productId: number;
@@ -35,6 +37,8 @@ const ProxyControl: React.FC<Props> = ({
   const [locationID, setLocationID] = useState<number | null>(null);
   const [coupon, setCoupon] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
+
+  const router = useRouter();
 
   const { data: locations } = useQuery({
     queryKey: [...QUERY_KEYS.LOCATIONS, productId],
@@ -86,7 +90,7 @@ const ProxyControl: React.FC<Props> = ({
     };
 
     try {
-      await createOrderFetch(data);
+      // await createOrderFetch(data);
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
@@ -96,7 +100,8 @@ const ProxyControl: React.FC<Props> = ({
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.USER,
       });
-      toast.success("Order created successfully!");
+      toast.success("Order created! You are being redirected...");
+      router.push("./proxies");
     } catch (error) {
       console.error("Order creation failed:", error);
     }
