@@ -78,7 +78,7 @@ const RotatingHeading: React.FC<Props> = ({
     >
       <div className="mb-5 1420:mb-0 w-full lg:w-auto">
         <div className="lg:flex gap-2 items-center hidden">
-          <h1 className="whitespace-nowrap">{title}</h1>
+          <h1 className="whitespace-nowrap text-sm">{title}</h1>
           {type === "premium_residential" && (
             <div
               className={cn(

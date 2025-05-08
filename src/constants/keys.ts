@@ -13,4 +13,5 @@ export const QUERY_KEYS = {
   USED_PERCENT: ["used-percent"],
   RES_TIME: ["res-time"],
   USAGE_CHANGE: ["usage-change"],
+  TRIAL_DETAILS: ["trial_details"],
 };

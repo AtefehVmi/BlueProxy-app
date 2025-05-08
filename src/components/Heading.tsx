@@ -3,6 +3,7 @@
 import React from "react";
 import TelegramIcon from "public/icons/telegram-icon.svg";
 import BalanceIcon from "public/icons/balance-icon.svg";
+import GiftIcon from "public/icons/gift.svg";
 import Lines from "public/icons/lines.svg";
 import AddIcon from "public/icons/add-icon.svg";
 import Link from "next/link";
@@ -11,23 +12,53 @@ import TextXs from "./Typography/TextXs";
 import TextSm from "./Typography/TextSm";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getUser } from "@/services/Api";
+import { getTrialDetails, getUser } from "@/services/Api";
 import Loader from "./Loader";
 import Image from "next/image";
 import HeadingDropdown from "./HeadingDropdown";
 import useDisclosure from "@/hooks/useDisclosure";
 import TopUpModal from "@/modules/TopUpModal";
 import cn from "@/utils/cn";
+import ConfirmationModal from "@/modules/ConfirmationModal";
 
 const Heading = ({ className }: { className?: string }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const {
+    isOpen: trialOpen,
+    onOpen: trialOnOpen,
+    onClose: trialClose,
+  } = useDisclosure();
+
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USER,
     queryFn: () => getUser(),
   });
 
+  const { data: trialDetails } = useQuery({
+    queryKey: QUERY_KEYS.TRIAL_DETAILS,
+    queryFn: getTrialDetails,
+  });
+
   return (
-    <div className={cn("flex flex-wrap items-center gap-5", className)}>
+    <div
+      className={cn("flex flex-wrap items-center gap-4 1700:gap-5", className)}
+    >
+      {trialDetails?.used_trial && !trialDetails.is_redeemed && (
+        <div>
+          <Button
+            Icon={GiftIcon}
+            className="!gap-2 py-2.5 !px-2.5"
+            onClick={trialOnOpen}
+          >
+            Unclaimed Free Trial
+          </Button>
+          <ConfirmationModal
+            controllable
+            shouldOpen={trialOpen}
+            afterClose={trialClose}
+          />
+        </div>
+      )}
       <div className="flex gap-2">
         <Link
           className="rounded-lg bg-grey2 dark:bg-dark dark:hover:bg-dark/70 hover:bg-gray-200 p-3"

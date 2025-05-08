@@ -11,16 +11,27 @@ import { getTrialDetails, resendVerification } from "@/services/Api";
 import { toast } from "react-toastify";
 import { useSearchParams } from "next/navigation";
 import Cookies from "js-cookie";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const COOKIE_KEY = "hide_confirmation_modal";
 
-const ConfirmationModal = () => {
+const ConfirmationModal = ({
+  controllable = false,
+  shouldOpen = false,
+  afterClose,
+}: {
+  controllable?: boolean;
+  shouldOpen?: boolean;
+  afterClose?: () => void;
+}) => {
   const { isOpen, onClose, onOpen } = useDisclosure(false);
   const [dontShow, setDontShow] = useState(false);
   const searchParams = useSearchParams();
 
-  const { data: trialDetails } = useFetch(getTrialDetails, true, {
-    toastOnError: false,
+  const { data: trialDetails } = useQuery({
+    queryKey: QUERY_KEYS.TRIAL_DETAILS,
+    queryFn: getTrialDetails,
   });
 
   const { fetch, loading } = useFetch(resendVerification, false, {
@@ -33,14 +44,24 @@ const ConfirmationModal = () => {
     });
   };
 
+  useEffect(() => {
+    if (shouldOpen) {
+      onOpen();
+    }
+  }, [shouldOpen]);
+
   const handleClose = () => {
     if (dontShow) {
       Cookies.set(COOKIE_KEY, "1", { expires: 7 });
     }
     onClose();
+    if (afterClose) {
+      afterClose();
+    }
   };
 
   useEffect(() => {
+    if (controllable) return;
     if (Cookies.get(COOKIE_KEY)) return;
     if (trialDetails && trialDetails.used_trial) {
       const hasCode = searchParams.get("code");
@@ -53,7 +74,7 @@ const ConfirmationModal = () => {
   return (
     <Modal
       isOpen={isOpen}
-      handleClose={onClose}
+      handleClose={handleClose}
       hasCloseButton={false}
       className="!p-4 max-w-sm"
     >

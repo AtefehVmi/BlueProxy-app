@@ -109,7 +109,7 @@ const ProxyCredentials = ({
         <Card
           key={detail.title}
           className={cn(
-            "bg-grey5 dark:bg-dark-200 flex flex-col gap-7",
+            "!bg-grey2 dark:!bg-dark-200 flex flex-col gap-7",
             styles.card
           )}
         >
