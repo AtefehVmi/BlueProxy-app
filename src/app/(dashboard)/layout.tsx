@@ -20,7 +20,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = async ({
           )}
         >
           <MobileNavbar className="block lg:hidden" />
-          <main className="grow mt-8 1420:mt-6 1700:mt-8 mx-5 lg:mx-6 1700:mx-12">
+          <main className="grow mt-8 1420:mt-6 1700:mt-8 mx-3 lg:mx-6 1700:mx-12">
             {children}
           </main>
           <Footer className="flex justify-end mx-11 mt-16 mb-3.5" />

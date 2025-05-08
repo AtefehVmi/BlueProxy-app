@@ -116,7 +116,7 @@ const ProxyCredentials = ({
             {detail.icon}
             {detail.title}
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between">
             {isLoading ? (
               <Loader />
             ) : (
