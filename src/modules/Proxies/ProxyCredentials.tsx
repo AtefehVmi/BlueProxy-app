@@ -1,0 +1,136 @@
+"use client";
+import Card from "@/components/Card";
+import React, { useEffect, useState } from "react";
+
+import HostIcon from "public/icons/network.svg";
+import PortIcon from "public/icons/port.svg";
+import UserIcon from "public/icons/user.svg";
+import PasswordIcon from "public/icons/password.svg";
+
+import styles from "./ProxyCredentials.module.css";
+import cn from "@/utils/cn";
+import Button from "@/components/Button";
+import CopyButton from "@/components/CopyButton";
+import Loader from "@/components/Loader";
+
+interface ProxyCredentialsProps {
+  format?: string;
+  proxies?: string[];
+  isLoading: boolean;
+}
+
+const ProxyCredentials = ({
+  format,
+  proxies,
+  isLoading,
+}: ProxyCredentialsProps) => {
+  const [hostname, setHostname] = useState("");
+  const [port, setPort] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const credentialDetails = [
+    {
+      icon: <HostIcon />,
+      title: "Hostname",
+      value: hostname,
+    },
+    {
+      icon: <PortIcon />,
+      title: "Port",
+      value: port,
+    },
+    {
+      icon: <UserIcon />,
+      title: "Username",
+      value: username,
+    },
+    {
+      icon: <PasswordIcon />,
+      title: "Password",
+      value: password,
+      canChange: true,
+    },
+  ];
+  const extract = () => {
+    if (!Array.isArray(proxies) || proxies.length === 0) {
+      return;
+    }
+    let parts;
+    const input = proxies[0];
+    switch (format) {
+      case "1":
+        parts = input.split(":");
+        setHostname(parts[0]);
+        setPort(parts[1]);
+        setUsername(parts[2]);
+        setPassword(parts[3]);
+        break;
+      case "2":
+        parts = [
+          ...input.split("@")[0].split(":"),
+          ...input.split("@")[1].split(":"),
+        ];
+        setHostname(parts[0]);
+        setPort(parts[1]);
+        setUsername(parts[2]);
+        setPassword(parts[3]);
+        break;
+      case "3":
+        parts = input.split(":");
+        setUsername(parts[0]);
+        setPassword(parts[1]);
+        setHostname(parts[2]);
+        setPort(parts[3]);
+        break;
+      case "4":
+        parts = [
+          ...input.split("@")[0].split(":"),
+          ...input.split("@")[1].split(":"),
+        ];
+        setUsername(parts[0]);
+        setPassword(parts[1]);
+        setHostname(parts[2]);
+        setPort(parts[3]);
+        break;
+      default:
+        break;
+    }
+  };
+
+  useEffect(() => {
+    extract();
+  }, [proxies, format]);
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {credentialDetails.map((detail) => (
+        <Card
+          key={detail.title}
+          className={cn(
+            "bg-grey5 dark:bg-dark-200 flex flex-col gap-8",
+            styles.card
+          )}
+        >
+          <div className="flex gap-2.5 font-semibold text-[#B1B1B1] dark:text-white/50 items-center text-xs">
+            {detail.icon}
+            {detail.title}
+          </div>
+          <div className="flex justify-between">
+            {isLoading ? (
+              <Loader />
+            ) : (
+              <div className="flex gap-1">
+                <p className="text-xl font-semibold">{detail.value}</p>
+                <CopyButton value={detail.value} className="text-[#B1B1B1]" />
+              </div>
+            )}
+            {detail.canChange && <Button>Change</Button>}
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+};
+
+export default ProxyCredentials;

@@ -38,10 +38,14 @@ const formatOptions = [
 
 interface ProxyGeneratorCardProps {
   setProxies: (proxies: string[]) => void;
+  changeFormat: (format: string) => void;
+  setLoading: (value: boolean) => void;
 }
 
 const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   setProxies,
+  changeFormat,
+  setLoading,
 }) => {
   const [selectedCountry, setSelectedCountry] = useState<string>("any");
   const [selectedState, setSelectedState] = useState<string>("");
@@ -73,6 +77,11 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     queryKey: QUERY_KEYS.RESIDENTIAL_COUNTRIES,
     queryFn: () => getResidentialCountries(),
   });
+
+  const handleFormatChange = (value: string) => {
+    setSelectedFormat(value);
+    changeFormat(value);
+  };
 
   const countryOptions =
     countries?.map((country) => ({
@@ -132,6 +141,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       toastOnError: true,
     }
   );
+
+  useEffect(() => {
+    setLoading(isLoading);
+  }, [isLoading]);
 
   const handleGenerateProxies = (e: any, initial?: boolean) => {
     let location = "any";
@@ -236,7 +249,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           className="lg:col-span-2"
           value={selectedFormat}
           options={formatOptions}
-          onChange={({ value }) => setSelectedFormat(value)}
+          onChange={({ value }) => handleFormatChange(value)}
         />
       </div>
 
