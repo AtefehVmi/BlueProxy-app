@@ -58,6 +58,7 @@ const ProxyCredentials = ({
     }
     let parts;
     const input = proxies[0];
+
     switch (format) {
       case "1":
         parts = input.split(":");
@@ -100,7 +101,7 @@ const ProxyCredentials = ({
 
   useEffect(() => {
     extract();
-  }, [proxies, format]);
+  }, [proxies]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
