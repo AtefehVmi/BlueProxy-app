@@ -24,7 +24,11 @@ const CopyButton = ({
 
   return (
     <button onClick={handleCopy} className={className}>
-      {copied ? <TickIcon className="w-[15px] h-[15px]" /> : <CopyIcon />}
+      {copied ? (
+        <TickIcon className="w-4 h-4" />
+      ) : (
+        <CopyIcon className="w-4 h-4" />
+      )}
     </button>
   );
 };

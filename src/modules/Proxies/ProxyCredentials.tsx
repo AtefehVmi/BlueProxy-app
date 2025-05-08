@@ -109,13 +109,19 @@ const ProxyCredentials = ({
         <Card
           key={detail.title}
           className={cn(
-            "bg-grey5 dark:bg-dark-200 flex flex-col gap-8",
+            "bg-grey5 dark:bg-dark-200 flex flex-col gap-7",
             styles.card
           )}
         >
-          <div className="flex gap-2.5 font-semibold text-[#B1B1B1] dark:text-white/50 items-center text-xs">
-            {detail.icon}
-            {detail.title}
+          <div className="flex justify-between">
+            <div className="flex gap-2.5 font-semibold text-[#B1B1B1] dark:text-white/50 items-center text-xs">
+              {detail.icon}
+              {detail.title}
+            </div>
+            <CopyButton
+              value={detail.value}
+              className="text-[#B1B1B1] rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2 py-2 cursor-pointer"
+            />
           </div>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between">
             {isLoading ? (
@@ -123,7 +129,6 @@ const ProxyCredentials = ({
             ) : (
               <div className="flex gap-1">
                 <p className="text-xl font-semibold">{detail.value}</p>
-                <CopyButton value={detail.value} className="text-[#B1B1B1]" />
               </div>
             )}
             {detail.canChange && <Button>Change</Button>}
