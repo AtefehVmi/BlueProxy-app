@@ -111,7 +111,7 @@ const ProxyCredentials = ({
   }, [proxies]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 1420:gap-4">
       {credentialDetails.map((detail) => (
         <Card
           key={detail.title}
@@ -130,18 +130,20 @@ const ProxyCredentials = ({
               className="text-[#B1B1B1] rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2 py-2 cursor-pointer"
             />
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-0 1420:gap-1.5 1700:gap-0 justify-between">
             {isLoading ? (
               <Loader />
             ) : (
               <div className="flex gap-1">
-                <p className="text-xl font-semibold">
+                <p className="text-xl font-semibold break">
                   {!isLoading && proxies?.length === 0 ? "N/A" : detail.value}
                 </p>
               </div>
             )}
             {detail.canChange && hasProxies && (
-              <Button onClick={onOpen}>Change</Button>
+              <Button onClick={onOpen} className="1420:w-full 1700:w-auto">
+                Change
+              </Button>
             )}
           </div>
         </Card>

@@ -201,7 +201,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   }, [isLoactionEnabled]);
 
   return (
-    <Card className="p-3">
+    <Card className="p-3 md:col-span-2">
       <TextSm responsive className="pb-2">
         Proxy Generator
       </TextSm>

@@ -20,13 +20,13 @@ const ProxyControlPanel = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 1700:grid-cols-3">
+    <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 1700:grid-cols-3">
       <ProxyGeneratorCard
         setProxies={setProxies}
         changeFormat={handleFormatChange}
         setLoading={handleLoadingChange}
       />
-      <Card className="col-span-1 1700:col-span-2 flex flex-col gap-4">
+      <Card className="col-span-1 xl:col-span-3 1700:col-span-2 flex flex-col gap-4">
         <ProxyCredentials
           proxies={proxies}
           format={format}

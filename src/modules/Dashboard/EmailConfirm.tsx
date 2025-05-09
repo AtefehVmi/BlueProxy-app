@@ -35,9 +35,13 @@ const EmailConfirm = () => {
           queryClient.invalidateQueries({
             queryKey: QUERY_KEYS.PACKAGES,
           });
+          queryClient.invalidateQueries({
+            queryKey: QUERY_KEYS.TRIAL_DETAILS,
+          });
           router.replace("");
         })
         .catch(() => {
+          router.replace("");
           onClose();
         });
     }
@@ -70,7 +74,8 @@ const EmailConfirm = () => {
       <div className="flex flex-col gap-4 mt-2">
         <p className="font-bold">Email Confirmed!</p>
         <p className="text-sm">
-          You have received 1GB rotating residential trial.
+          You have received 1GB of rotating residential traffic, it will expire
+          in 24 hours.
         </p>
       </div>
       <div className="flex gap-2 w-full *:flex-1">
