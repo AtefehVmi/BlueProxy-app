@@ -215,6 +215,12 @@ export async function residentialGenerator(
   });
 }
 
+export async function changeResidentialCredentials(password: string) {
+  return await instance.post("/proxy/premium-resi/change-credentials", {
+    password: password,
+  });
+}
+
 export async function getOrderData(
   type: "isp" | "datacenter",
   id: string,

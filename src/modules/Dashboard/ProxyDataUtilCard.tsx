@@ -13,7 +13,7 @@ const ProxyDataUtilCard = () => {
     queryFn: () => getInvoicesData(false),
     select: (data) => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { sneaker, ...filtered } = data;
+      const { sneaker, topup, ...filtered } = data;
       const isEmpty = Object.values(filtered).every(
         (items) => items.length === 0
       );

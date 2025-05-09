@@ -12,6 +12,8 @@ import cn from "@/utils/cn";
 import Button from "@/components/Button";
 import CopyButton from "@/components/CopyButton";
 import Loader from "@/components/Loader";
+import useDisclosure from "@/hooks/useDisclosure";
+import CredentialChangeModal from "./CredentialChangeModal";
 
 interface ProxyCredentialsProps {
   format?: string;
@@ -28,6 +30,8 @@ const ProxyCredentials = ({
   const [port, setPort] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const credentialDetails = [
     {
@@ -52,6 +56,9 @@ const ProxyCredentials = ({
       canChange: true,
     },
   ];
+
+  const hasProxies = !isLoading && (proxies?.length ?? 0) > 0;
+
   const extract = () => {
     if (!Array.isArray(proxies) || proxies.length === 0) {
       return;
@@ -128,13 +135,22 @@ const ProxyCredentials = ({
               <Loader />
             ) : (
               <div className="flex gap-1">
-                <p className="text-xl font-semibold">{detail.value}</p>
+                <p className="text-xl font-semibold">
+                  {!isLoading && proxies?.length === 0 ? "N/A" : detail.value}
+                </p>
               </div>
             )}
-            {detail.canChange && <Button>Change</Button>}
+            {detail.canChange && hasProxies && (
+              <Button onClick={onOpen}>Change</Button>
+            )}
           </div>
         </Card>
       ))}
+      <CredentialChangeModal
+        isOpen={isOpen}
+        handleClose={onClose}
+        data={{ password: password }}
+      />
     </div>
   );
 };

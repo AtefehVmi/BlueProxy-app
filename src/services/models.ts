@@ -73,6 +73,7 @@ export interface Invoices {
   datacenter: InvoicesProps[];
   isp: InvoicesProps[];
   sneaker: InvoicesProps[];
+  topup: InvoicesProps[];
 }
 
 export interface CityOption {

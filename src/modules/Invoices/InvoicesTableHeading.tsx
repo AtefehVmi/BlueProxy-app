@@ -8,7 +8,7 @@ import SearchIcon from "public/icons/search-md.svg";
 const tabs = [
   { id: "residential", header: "Residential" },
   { id: "isp", header: "ISP" },
-  { id: "balance_top_up", header: "Balance Top Up" },
+  { id: "topup", header: "Balance Top Up" },
 ];
 
 interface InvoicesTableHeadingProps {

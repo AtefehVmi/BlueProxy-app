@@ -56,79 +56,107 @@ const InvoicesTable = ({
       invoice.id.toString().includes(searchTerm)
   );
 
-  const columns = [
-    columnHelper.accessor("id", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          ID
-        </TextXs>
-      ),
-      cell: (info) => (
-        <TextSm className="font-medium">{info.getValue()}</TextSm>
-      ),
-    }),
-    columnHelper.accessor("amount", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Amount
-        </TextXs>
-      ),
-      cell: (info) => (
-        <TextSm className="font-medium">${info.getValue()}</TextSm>
-      ),
-    }),
-    columnHelper.accessor("days", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Plan
-        </TextXs>
-      ),
-      cell: (info) => (
-        <TextSm className="font-medium">{info.getValue()}</TextSm>
-      ),
-    }),
-    columnHelper.accessor("status", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Status
-        </TextXs>
-      ),
-      cell: (info) => {
-        const value =
-          info.getValue().toLowerCase() === "confirmed"
-            ? "Completed"
-            : info.getValue();
+  const getColumns = (type: string) => {
+    const baseColumns = [
+      columnHelper.accessor("id", {
+        header: () => (
+          <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+            ID
+          </TextXs>
+        ),
+        cell: (info) => (
+          <TextSm className="font-medium">{info.getValue()}</TextSm>
+        ),
+      }),
+      columnHelper.accessor("amount", {
+        header: () => (
+          <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+            Amount
+          </TextXs>
+        ),
+        cell: (info) => (
+          <TextSm className="font-medium">${info.getValue()}</TextSm>
+        ),
+      }),
+      columnHelper.accessor("status", {
+        header: () => (
+          <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+            Status
+          </TextXs>
+        ),
+        cell: (info) => {
+          const value =
+            info.getValue().toLowerCase() === "confirmed"
+              ? "Completed"
+              : info.getValue();
+          return <StatusColumn value={value} />;
+        },
+      }),
+      columnHelper.accessor("created_at", {
+        header: () => (
+          <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+            Date
+          </TextXs>
+        ),
+        cell: (info) => {
+          const formatDate = (timestamp: string) => {
+            const date = new Date(timestamp);
+            return date
+              .toLocaleString("en-GB", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false,
+              })
+              .replace(",", "");
+          };
+          return (
+            <TextSm className="font-medium">
+              {formatDate(info.getValue())}
+            </TextSm>
+          );
+        },
+      }),
+    ];
 
-        return <StatusColumn value={value} />;
-      },
-    }),
-    columnHelper.accessor("created_at", {
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Date
-        </TextXs>
-      ),
-      cell: (info) => {
-        const formatDate = (timestamp: string): string => {
-          const date = new Date(timestamp);
-          return date
-            .toLocaleString("en-GB", {
-              day: "2-digit",
-              month: "2-digit",
-              year: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: false,
-            })
-            .replace(",", "");
-        };
+    if (type === "residential") {
+      return [
+        ...baseColumns.slice(0, 2),
+        columnHelper.accessor("qty", {
+          header: () => (
+            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+              Quantity
+            </TextXs>
+          ),
+          cell: (info) => (
+            <TextSm className="font-medium">{info.getValue()}</TextSm>
+          ),
+        }),
+        ...baseColumns.slice(2),
+      ];
+    } else if (type === "isp") {
+      return [
+        ...baseColumns.slice(0, 2),
+        columnHelper.accessor("qty", {
+          header: () => (
+            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+              Quantity
+            </TextXs>
+          ),
+          cell: (info) => (
+            <TextSm className="font-medium">{info.getValue()}</TextSm>
+          ),
+        }),
+        ...baseColumns.slice(2),
+      ];
+    }
 
-        return (
-          <TextSm className="font-medium">{formatDate(info.getValue())}</TextSm>
-        );
-      },
-    }),
-  ];
+    return baseColumns;
+  };
+
+  const columns = getColumns(activeType);
 
   return (
     <Card className={cn("rounded-10 pt-0 pb-6 px-0 flex flex-col", className)}>
