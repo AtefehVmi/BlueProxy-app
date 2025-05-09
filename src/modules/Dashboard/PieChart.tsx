@@ -76,7 +76,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
                     className="h-2.5 w-2.5 rounded-sm"
                     style={{ backgroundColor: color }}
                   ></span>
-                  <TextSm>${item.value}</TextSm>
+                  <TextSm>${item.value.toFixed(2)}</TextSm>
                   <span className="rounded-full h-0.5 w-0.5 bg-grey4"></span>
                   <TextSm className="text-grey3">{percentage}%</TextSm>
                 </div>
