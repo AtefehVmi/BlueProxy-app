@@ -7,6 +7,7 @@ import PasswordInput from "@/components/PasswordInput";
 import StrengthMeter from "@/components/StrengthMeter";
 import useFetch from "@/hooks/useFetch";
 import { changeResidentialCredentials } from "@/services/Api";
+import cn from "@/utils/cn";
 
 interface ModalProps {
   isOpen: boolean;
@@ -89,7 +90,7 @@ const CredentialChangeModal = ({
     <Modal
       isOpen={isOpen}
       handleClose={handleClose}
-      className="!p-4 max-w-lg"
+      className={cn("!p-4 max-w-lg", className)}
       hasCloseButton={false}
     >
       <div className="flex flex-col gap-4">
