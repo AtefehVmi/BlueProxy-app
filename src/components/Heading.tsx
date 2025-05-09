@@ -50,7 +50,8 @@ const Heading = ({ className }: { className?: string }) => {
             className="!gap-2 py-2.5 !px-2.5"
             onClick={trialOnOpen}
           >
-            Unclaimed Free Trial
+            <span className="block 1700:hidden">Free Trial</span>
+            <span className="hidden 1700:block">Unclaimed Free Trial</span>
           </Button>
           <ConfirmationModal
             controllable
