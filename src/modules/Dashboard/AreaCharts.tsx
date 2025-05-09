@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import NoDataImage from "public/no-data.svg";
+import DarkNoDataImage from "public/no-data-dark.svg";
 import {
   Area,
   AreaChart,
@@ -12,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import cn from "@/utils/cn";
+import { useTheme } from "next-themes";
 
 interface ChartData {
   timestamp: string;
@@ -29,6 +31,14 @@ const AreaCharts: React.FC<AreaChartProps> = ({
   isLoading,
   span,
 }) => {
+  const { theme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const currentTheme = resolvedTheme || theme;
+
   const CustomTooltip = (props: any) => {
     const { active, payload } = props;
     if (active && payload && payload.length) {
@@ -95,7 +105,13 @@ const AreaCharts: React.FC<AreaChartProps> = ({
           "flex flex-col items-center justify-center py-5 lg:py-10"
         )}
       >
-        <NoDataImage className="scale-75" />
+        {mounted ? (
+          currentTheme === "dark" ? (
+            <DarkNoDataImage className="scale-75" />
+          ) : (
+            <NoDataImage className="scale-75" />
+          )
+        ) : null}
         No data to show
       </div>
     );
