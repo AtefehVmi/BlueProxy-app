@@ -7,7 +7,6 @@ import TextXs from "@/components/Typography/TextXs";
 import React, { useEffect, useState } from "react";
 import Autocomplete from "@/components/Autocomplete";
 
-import CopyIcon from "public/icons/proxy-list-icon.svg";
 import DownloadIcon from "public/icons/download.svg";
 import TickIcon from "public/icons/tick-icon.svg";
 
@@ -17,6 +16,7 @@ import { useSearchParams } from "next/navigation";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
 import cn from "@/utils/cn";
+import CopyButton from "@/components/CopyButton";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
@@ -36,7 +36,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const [copiedAll, setCopiedAll] = useState(false);
 
   const [downloadedAll, setDownloadedAll] = useState(false);
   const [proxies, setProxies] = useState<string[]>(initialProxies);
@@ -108,14 +107,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     }
   };
 
-  const copyAllToClipboard = () => {
-    if (proxies && proxies.length > 0) {
-      navigator.clipboard.writeText(proxies.join("\n"));
-      setCopiedAll(true);
-      setTimeout(() => setCopiedAll(false), 1000);
-    }
-  };
-
   return (
     <Card
       className={cn(
@@ -146,12 +137,10 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               <DownloadIcon />
             )}
           </p>
-          <p
-            onClick={copyAllToClipboard}
-            className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
-          >
-            {copiedAll ? <TickIcon className="w-4 h-[18px]" /> : <CopyIcon />}
-          </p>
+          <CopyButton
+            value={proxies.join("\n")}
+            className="bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 rounded-lg"
+          />
         </div>
       </div>
 

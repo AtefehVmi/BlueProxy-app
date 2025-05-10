@@ -127,7 +127,10 @@ const ProxyCredentials = ({
             </div>
             <CopyButton
               value={detail.value}
-              className="text-[#B1B1B1] rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2 py-2 cursor-pointer"
+              className={cn(
+                "text-[#B1B1B1] rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2 py-2 cursor-pointer",
+                "border border-borderGrey dark:border-border-dark-300"
+              )}
             />
           </div>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-0 1420:gap-1.5 1700:gap-0 justify-between">

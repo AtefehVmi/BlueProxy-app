@@ -170,23 +170,20 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       </form>
       <div className="mt-5 relative z-0">
         <div className="z-20 flex flex-col px-6 py-4 pb-8 min-h-[250px] bg-[#F7F7F8] dark:bg-dark-200 text-foreground rounded relative overflow-hidden">
-          <div className="absolute top-1/2 -left-3 w-6 h-6 bg-white dark:bg-dark-300 rounded-full -translate-y-1/2" />
-          <div className="absolute top-1/2 -right-3 w-6 h-6 bg-white dark:bg-dark-300 rounded-full -translate-y-1/2" />
-
           {selectedPackage ? (
             <React.Fragment>
               <div className="flex-1">
                 <div className="flex justify-between items-center">
-                  <TextSm className="font-medium text-grey3">Price</TextSm>
+                  <TextSm className="font-medium text-grey3">Traffic</TextSm>
                   <TextSm className="font-medium">
-                    ${selectedPackage.totalPrice}
+                    {selectedPackage.traffic} GB
                   </TextSm>
                 </div>
 
                 <div className="flex justify-between items-center mt-2.5">
-                  <TextSm className="font-medium text-grey3">Traffic</TextSm>
+                  <TextSm className="font-medium text-grey3">Price</TextSm>
                   <TextSm className="font-medium">
-                    {selectedPackage.traffic} GB
+                    ${selectedPackage.totalPrice}
                   </TextSm>
                 </div>
 
@@ -225,29 +222,32 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                   </TextSm>
                 </div>
               </div>
-
-              <div className="flex justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
-                <TextSm className="font-medium">Total</TextSm>
-                <div>
-                  {discount > 0 && (
-                    <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
-                      ${(selectedPackage.traffic * pricePerGB).toFixed(2)}
-                    </p>
-                  )}
-                  <TextSm className="font-medium text-lightBlue mt-1 text-right">
-                    ${priceAfterDiscount?.toFixed(2)}
-                  </TextSm>
+              <div>
+                <div className="flex relative justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
+                  <div className="absolute -top-3 -left-9 w-6 h-6 bg-white dark:bg-dark-300 rounded-full" />
+                  <div className="absolute -top-3 -right-9 w-6 h-6 bg-white dark:bg-dark-300 rounded-full" />
+                  <TextSm className="font-medium">Total</TextSm>
+                  <div>
+                    {discount > 0 && (
+                      <p className="text-[10px] leading-3 font-medium text-grey3 text-right line-through">
+                        ${(selectedPackage.traffic * pricePerGB).toFixed(2)}
+                      </p>
+                    )}
+                    <TextSm className="font-medium text-lightBlue mt-1 text-right">
+                      ${priceAfterDiscount?.toFixed(2)}
+                    </TextSm>
+                  </div>
                 </div>
-              </div>
 
-              <Button
-                onClick={onSubmit}
-                loading={loading}
-                className="mt-3 w-full"
-                variant="primaryBig"
-              >
-                Complete Order
-              </Button>
+                <Button
+                  onClick={onSubmit}
+                  loading={loading}
+                  className="mt-3 w-full"
+                  variant="primaryBig"
+                >
+                  Complete Order
+                </Button>
+              </div>
             </React.Fragment>
           ) : totalPrice ? (
             <React.Fragment>
@@ -294,7 +294,9 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 </div>
               </div>
 
-              <div className="flex justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
+              <div className="flex relative justify-between items-center pt-6 mt-7 border-t-2 border-grey7 dark:border-border-dark-300 border-dashed">
+                <div className="absolute -top-3 -left-9 w-6 h-6 bg-white dark:bg-dark-300 rounded-full" />
+                <div className="absolute -top-3 -right-9 w-6 h-6 bg-white dark:bg-dark-300 rounded-full" />
                 <TextSm className="font-medium">Total</TextSm>
                 <div>
                   {discount > 0 && (
