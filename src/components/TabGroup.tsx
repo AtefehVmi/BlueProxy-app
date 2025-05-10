@@ -45,10 +45,11 @@ const TabGroup = ({
         const isActive = activeTab.id === tab.id;
 
         return (
-          <TextXs
+          <button
             key={index}
             className={cn(
               "px-3 py-2 rounded-md cursor-pointer font-medium shadow-filter dark:shadow-none",
+              "text-sm font-medium",
               "flex justify-center lg:justify-start items-center gap-3",
               "flex-1 lg:flex-auto",
               isActive
@@ -61,7 +62,7 @@ const TabGroup = ({
               <tab.icon className={cn(isActive ? "text-lightBlue" : "")} />
             )}
             {tab.header}
-          </TextXs>
+          </button>
         );
       })}
     </div>
