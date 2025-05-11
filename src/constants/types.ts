@@ -41,6 +41,7 @@ export type InvoicesData = {
   qty: number | null;
   days?: string;
   gbs?: number;
+  coupon: string | null;
   status: string;
   created_at: string;
 };

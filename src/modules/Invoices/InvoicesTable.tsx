@@ -134,6 +134,16 @@ const InvoicesTable = ({
             <TextSm className="font-medium">{info.getValue()}</TextSm>
           ),
         }),
+        columnHelper.accessor("coupon", {
+          header: () => (
+            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+              Coupon
+            </TextXs>
+          ),
+          cell: (info) => (
+            <TextSm className="font-medium">{info.getValue() ?? "N/A"}</TextSm>
+          ),
+        }),
         ...baseColumns.slice(2),
       ];
     } else if (type === "isp") {
@@ -157,6 +167,16 @@ const InvoicesTable = ({
           ),
           cell: (info) => (
             <TextSm className="font-medium">{info.getValue()}</TextSm>
+          ),
+        }),
+        columnHelper.accessor("coupon", {
+          header: () => (
+            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+              Coupon
+            </TextXs>
+          ),
+          cell: (info) => (
+            <TextSm className="font-medium">{info.getValue() ?? "N/A"}</TextSm>
           ),
         }),
         ...baseColumns.slice(2),

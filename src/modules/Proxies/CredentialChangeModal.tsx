@@ -40,6 +40,7 @@ const CredentialChangeModal = ({
   useEffect(() => {
     if (data?.password) {
       setPassword(data?.password);
+      checkCriteria(data?.password);
     }
   }, [data]);
 
@@ -51,9 +52,7 @@ const CredentialChangeModal = ({
     noSpecialChars: "No special characters",
   };
 
-  const handlePasswordChange = (value: string) => {
-    setPassword(value);
-
+  const checkCriteria = (value: string) => {
     setCriteria({
       length: value.length >= 15,
       number: /[0-9]/.test(value),
@@ -61,6 +60,11 @@ const CredentialChangeModal = ({
       lowercase: /[a-z]/.test(value),
       noSpecialChars: /^[a-zA-Z0-9]*$/.test(value),
     });
+  };
+
+  const handlePasswordChange = (value: string) => {
+    setPassword(value);
+    checkCriteria(value);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -81,7 +85,7 @@ const CredentialChangeModal = ({
       return;
     }
     fetch(password).then(() => {
-      toast.success("Password Changed!");
+      toast.success("Password Changed, it will take a while to take affect.");
       handleClose();
     });
   };
@@ -121,11 +125,13 @@ const CredentialChangeModal = ({
               <div key={key} className="flex items-center gap-2">
                 <div
                   className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                    criteria[key] ? "border-primary" : "border-foreground/50"
+                    criteria[key]
+                      ? "border-borderGrey4 dark:border-white/30"
+                      : "border-foreground/50"
                   }`}
                 >
                   {criteria[key] && (
-                    <div className="h-2 w-2 rounded-full bg-primary"></div>
+                    <div className="h-2 w-2 rounded-full bg-primary-dark"></div>
                   )}
                 </div>
                 <p

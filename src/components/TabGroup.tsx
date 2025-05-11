@@ -53,7 +53,7 @@ const TabGroup = ({
               "flex-1 lg:flex-auto",
               isActive
                 ? "bg-white dark:bg-dark-300 text-foreground"
-                : "bg-transparent text-grey3"
+                : "bg-transparent text-grey3 hover:bg-white/70 dark:hover:bg-dark-300/70"
             )}
             onClick={() => handleChange(tab)}
           >
