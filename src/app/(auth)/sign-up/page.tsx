@@ -162,7 +162,7 @@ const SignUpPage = () => {
           startAdornment={<EmailIcon />}
           label="Email"
           placeholder="Your email"
-          className="mt-5"
+          className="mt-2"
         />
 
         <PasswordInput
@@ -178,7 +178,7 @@ const SignUpPage = () => {
           startAdornment={<LockIcon />}
           label="Password"
           placeholder="Enter your password"
-          className="mt-5"
+          className="mt-2"
         />
 
         <PasswordInput
@@ -194,10 +194,10 @@ const SignUpPage = () => {
           startAdornment={<LockIcon />}
           label="Confirm Password"
           placeholder="Confirm your password"
-          className="mt-5"
+          className="mt-2"
         />
 
-        <div className="flex items-center mt-5 gap-2.5">
+        <div className="flex items-center mt-2 gap-2.5">
           {/* TODO: Customize checkbox to match design */}
           <input
             id="remember"
@@ -216,7 +216,7 @@ const SignUpPage = () => {
         <Button
           variant="primaryBig"
           type="submit"
-          className="w-full mt-5"
+          className="w-full mt-1"
           loading={loading}
         >
           Sign Up

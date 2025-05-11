@@ -149,6 +149,16 @@ const InvoicesTable = ({
             <TextSm className="font-medium">{info.getValue()}</TextSm>
           ),
         }),
+        columnHelper.accessor("days", {
+          header: () => (
+            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+              Plan
+            </TextXs>
+          ),
+          cell: (info) => (
+            <TextSm className="font-medium">{info.getValue()}</TextSm>
+          ),
+        }),
         ...baseColumns.slice(2),
       ];
     }

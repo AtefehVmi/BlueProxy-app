@@ -110,7 +110,7 @@ const SignInPage = () => {
         onSubmit={handleSubmit(onSubmit)}
         className={cn(
           "bg-white/75 dark:bg-dark-200 p-3.5 rounded-10 border mt-11",
-          " backdrop-blur-20 shadow-auth-shadow dark:shadow-auth-dark-shadow dark:border-border-dark-300"
+          "backdrop-blur-20 shadow-auth-shadow dark:shadow-auth-dark-shadow dark:border-border-dark-300"
         )}
       >
         <div className="flex flex-col gap-4">
@@ -151,7 +151,7 @@ const SignInPage = () => {
           startAdornment={<EmailIcon />}
           label="Email"
           placeholder="Enter your email"
-          className="mt-5"
+          className="mt-3"
         />
 
         <PasswordInput
@@ -172,7 +172,7 @@ const SignInPage = () => {
           startAdornment={<LockIcon />}
           label="Password"
           placeholder="Enter your password"
-          className="mt-5"
+          className="mt-3"
         />
 
         <div className="flex items-center mt-5 gap-2.5">
@@ -193,7 +193,7 @@ const SignInPage = () => {
 
         <Button
           variant="primaryBig"
-          className="w-full mt-5"
+          className="w-full mt-3"
           type="submit"
           loading={loading}
         >
