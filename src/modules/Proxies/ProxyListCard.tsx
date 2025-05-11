@@ -162,44 +162,50 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             />
           </div>
         </div>
-        <div className="flex gap-3">
-          <StatusColumn
-            value={
-              new Date() < new Date(orderData?.expire_at ?? "")
-                ? "active"
-                : "expired"
-            }
-          />
-          <Pill value={orderData?.location ?? "N/A"} isLoading={loading} />
-          <Pill
-            value={`${orderData?.qty} proxy${
-              orderData?.qty === 1 ? "" : "ies"
-            }`}
-            isLoading={loading}
-          />
-          <Pill
-            value={`${getDateDistance(
-              new Date(),
-              orderData?.expire_at ?? new Date()
-            )} Remaining`}
-            isLoading={loading}
-          />
-        </div>
-        <Autocomplete
-          nextToStartAdronment={true}
-          startAdornment="Port"
-          options={portOptions}
-          value={selectedPort}
-          onChange={({ value }) => setSelectedPort(value)}
-        />
+        {orderData ? (
+          <div className="flex flex-col gap-3">
+            <div className="flex gap-3">
+              <StatusColumn
+                value={
+                  new Date() < new Date(orderData?.expire_at ?? "")
+                    ? "active"
+                    : "expired"
+                }
+              />
+              <Pill value={orderData?.location ?? "N/A"} isLoading={loading} />
+              <Pill
+                value={`${orderData?.qty} proxy${
+                  orderData?.qty === 1 ? "" : "ies"
+                }`}
+                isLoading={loading}
+              />
+              <Pill
+                value={`${getDateDistance(
+                  new Date(),
+                  orderData?.expire_at ?? new Date()
+                )} Remaining`}
+                isLoading={loading}
+              />
+            </div>
+            <Autocomplete
+              nextToStartAdronment={true}
+              startAdornment="Port"
+              options={portOptions}
+              value={selectedPort}
+              onChange={({ value }) => setSelectedPort(value)}
+            />
 
-        <Autocomplete
-          nextToStartAdronment={true}
-          startAdornment="Structure"
-          value={selectedFormat}
-          options={formatOptions}
-          onChange={({ value }) => handleFormatChange(value)}
-        />
+            <Autocomplete
+              nextToStartAdronment={true}
+              startAdornment="Structure"
+              value={selectedFormat}
+              options={formatOptions}
+              onChange={({ value }) => handleFormatChange(value)}
+            />
+          </div>
+        ) : (
+          <></>
+        )}
       </div>
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}
