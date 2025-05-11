@@ -4,7 +4,10 @@ import TextXs from "../Typography/TextXs";
 
 const StatusColumn = ({ value }: { value: string }) => {
   const lowerCased = value.toLowerCase();
-  const isSuccess = lowerCased === "completed" || lowerCased === "confirmed";
+  const isSuccess =
+    lowerCased === "completed" ||
+    lowerCased === "active" ||
+    lowerCased === "confirmed";
   const isError = lowerCased === "expired" || lowerCased === "failed";
 
   const containerClass = cn(

@@ -6,34 +6,16 @@ import Card from "@/components/Card";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
+import { formatOptions, portOptions } from "@/constants/options";
 import useFetch from "@/hooks/useFetch";
 import { getResidentialCountries, residentialGenerator } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
 import React, { useEffect, useId, useState } from "react";
 import { toast } from "react-toastify";
 
-const portOptions = [
-  { label: "HTTPS", value: "https" },
-  { label: "SOCKS5", value: "socks5" },
-];
 const rotationOptions = [
   { label: "Rotating", value: "rotating" },
   { label: "Sticky", value: "sticky" },
-];
-const formatOptions = [
-  { label: "hostname:port:username:password", value: "1" },
-  {
-    label: "hostname:port@username:password",
-    value: "2",
-  },
-  {
-    label: "username:password:hostname:port",
-    value: "3",
-  },
-  {
-    label: "username:password@hostname:port",
-    value: "4",
-  },
 ];
 
 interface ProxyGeneratorCardProps {

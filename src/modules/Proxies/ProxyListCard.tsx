@@ -17,6 +17,11 @@ import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
 import cn from "@/utils/cn";
 import CopyButton from "@/components/CopyButton";
+import { formatOptions, portOptions } from "@/constants/options";
+import { InvoicesProps } from "@/services/models";
+import StatusColumn from "@/components/Cells/StatusColumn";
+import Pill from "@/components/Cells/Pill";
+import { getDateDistance } from "@/utils/DateDistance";
 
 const protocolOptions = [{ label: "HTTPS", value: "https" }];
 
@@ -37,8 +42,20 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [selectedProtocol, setSelectedProtocol] = useState<string>("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
+  const [selectedPort, setSelectedPort] = useState<string>(
+    portOptions[0].value
+  );
+  const [selectedFormat, setSelectedFormat] = useState<string>(
+    formatOptions[0].value
+  );
+
   const [downloadedAll, setDownloadedAll] = useState(false);
   const [proxies, setProxies] = useState<string[]>(initialProxies);
+  const [orderData, setOrderData] = useState<InvoicesProps>();
+
+  const handleFormatChange = (value: string) => {
+    setSelectedFormat(value);
+  };
 
   const searchParams = useSearchParams();
 
@@ -64,6 +81,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     if (id && order_id) {
       fetch(type, id, order_id)
         .then((resp) => {
+          setOrderData(resp.order);
           const totalProxies = new Array<string>();
           if (resp.data?.length > 0) {
             resp.data.map((proxyDetails: any) => {
@@ -110,38 +128,78 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   return (
     <Card
       className={cn(
-        "p-0.5 w-full flex flex-col relative pb-1 max-h-[560px]",
+        "p-0.5 w-full flex flex-col relative pb-1 max-h-[560px] lg:max-h-none flex-1 grow",
         className
       )}
     >
       <div
         className={cn(
-          "p-3 border-b border-borderGrey bg-white flex items-center justify-between overflow-hidden",
+          "p-3 border-b flex flex-col gap-3 border-borderGrey bg-white overflow-hidden",
           "dark:bg-dark-200 dark:border-dark-200"
         )}
       >
-        <div className="flex items-center gap-5">
-          <TextXs>Proxy List</TextXs>
-          <TextXs className="py-1 px-2 border border-borderGrey4 dark:bg-dark-300 dark:border-dark-300 rounded text-lightBlue">
-            {proxies?.length ?? 0}
-          </TextXs>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-5">
+            <TextXs>Proxy List</TextXs>
+            <TextXs className="py-1 px-2 border border-borderGrey4 dark:bg-dark-300 dark:border-dark-300 rounded text-lightBlue">
+              {proxies?.length ?? 0}
+            </TextXs>
+          </div>
+          <div className="flex gap-2 text-[#B1B1B1]">
+            <p
+              onClick={downloadAll}
+              className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
+            >
+              {downloadedAll ? (
+                <TickIcon className="w-4 h-4" />
+              ) : (
+                <DownloadIcon />
+              )}
+            </p>
+            <CopyButton
+              value={proxies.join("\n")}
+              className="bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 rounded-lg"
+            />
+          </div>
         </div>
-        <div className="flex gap-2 text-[#B1B1B1]">
-          <p
-            onClick={downloadAll}
-            className="rounded-lg bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 cursor-pointer"
-          >
-            {downloadedAll ? (
-              <TickIcon className="w-4 h-4" />
-            ) : (
-              <DownloadIcon />
-            )}
-          </p>
-          <CopyButton
-            value={proxies.join("\n")}
-            className="bg-grey2 hover:bg-gray-200 dark:bg-dark-300 dark:hover:bg-dark-300/70 px-2.5 py-2 rounded-lg"
+        <div className="flex gap-3">
+          <StatusColumn
+            value={
+              new Date() < new Date(orderData?.expire_at ?? "")
+                ? "active"
+                : "expired"
+            }
+          />
+          <Pill value={orderData?.location ?? "N/A"} isLoading={loading} />
+          <Pill
+            value={`${orderData?.qty} proxy${
+              orderData?.qty === 1 ? "" : "ies"
+            }`}
+            isLoading={loading}
+          />
+          <Pill
+            value={`${getDateDistance(
+              new Date(),
+              orderData?.expire_at ?? new Date()
+            )} Remaining`}
+            isLoading={loading}
           />
         </div>
+        <Autocomplete
+          nextToStartAdronment={true}
+          startAdornment="Port"
+          options={portOptions}
+          value={selectedPort}
+          onChange={({ value }) => setSelectedPort(value)}
+        />
+
+        <Autocomplete
+          nextToStartAdronment={true}
+          startAdornment="Structure"
+          value={selectedFormat}
+          options={formatOptions}
+          onChange={({ value }) => handleFormatChange(value)}
+        />
       </div>
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}

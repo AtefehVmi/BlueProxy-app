@@ -63,9 +63,10 @@ export interface InvoicesProps {
   amount: number;
   status: string;
   created_at: string;
+  location?: string;
   expire_at: string;
   days?: string;
-  qty?: string;
+  qty?: number;
 }
 
 export interface Invoices {
