@@ -34,6 +34,9 @@ const ProxyControl: React.FC<Props> = ({
   const [selectedPlanID, setSelectedPlanID] = useState<number | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
   const [locationID, setLocationID] = useState<number | null>(null);
+  const [payloadData, setPayloadData] = useState<{
+    location_name?: string | null;
+  }>({});
   const [coupon, setCoupon] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<number>(min);
 
@@ -74,6 +77,10 @@ const ProxyControl: React.FC<Props> = ({
     }
   }, [quantity, selectedPlan]);
 
+  const updatePayload = (key: string, value?: string | number | null) => {
+    setPayloadData((prev) => ({ ...prev, [key]: value }));
+  };
+
   const onSubmit = async () => {
     if (!locationID || !selectedPlan) {
       toast.error("Please select both a location and a plan.");
@@ -86,6 +93,7 @@ const ProxyControl: React.FC<Props> = ({
       qty: quantity,
       coupon: coupon,
       click: true,
+      ...payloadData,
     };
 
     try {
@@ -115,6 +123,7 @@ const ProxyControl: React.FC<Props> = ({
           quantity={quantity}
           setQuantity={setQuantity}
           locationID={locationID}
+          setData={updatePayload}
           setLocationID={setLocationID}
           selectedPlanID={selectedPlanID}
           setSelectedPlanID={setSelectedPlanID}

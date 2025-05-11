@@ -20,6 +20,7 @@ type Props = {
   setSelectedPlanID: (id: number | null) => void;
   setLocationID: (location: number | null) => void;
   locationID: number | null;
+  setData: (key: string, value?: string | number | null) => void;
   quantity: number;
   setQuantity: (q: number) => void;
   locationOptions: LocationOption[];
@@ -32,6 +33,7 @@ const PlanCalculateCard: React.FC<Props> = ({
   setSelectedPlanID,
   setLocationID,
   locationID,
+  setData,
   quantity,
   setQuantity,
   locationOptions,
@@ -62,8 +64,9 @@ const PlanCalculateCard: React.FC<Props> = ({
 
         <div className="mt-5 grid grid-cols-1 xl:grid-cols-3 gap-4">
           <Autocomplete
-            onChange={({ value }) => {
+            onChange={({ option, value }) => {
               setLocationID(value);
+              setData("location_name", option?.label);
             }}
             options={locationOptions}
             label="Select Region"

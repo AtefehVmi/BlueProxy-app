@@ -141,6 +141,7 @@ export async function createIspOrder(payload: {
   click: boolean;
   plan_name: string;
   location_id: string;
+  location_name: string;
   qty: number;
   coupon: string;
 }) {
@@ -155,6 +156,7 @@ export async function createDatacenterOrder(payload: {
   click: boolean;
   plan_name: string;
   location_id: string;
+  location_name: string;
   qty: number;
   coupon: string;
 }) {
