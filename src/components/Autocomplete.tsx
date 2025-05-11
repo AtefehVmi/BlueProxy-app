@@ -72,6 +72,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
   const [query, setQuery] = useState("");
   const [focus, setFocus] = useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const buttonRef = React.useRef<HTMLButtonElement>(null);
 
   const handleFocusChange = (event: React.FocusEvent<HTMLInputElement>) => {
     setFocus(true);
@@ -159,6 +160,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             ref={inputRef}
             autoComplete="off"
             aria-label="Assignee"
+            readOnly={!searchable}
             className={cn(
               "flex-1 min-w-0 font-semibold text-xs focus:outline-none py-[7.15px]",
               "dark:bg-transparent",
@@ -168,7 +170,7 @@ const Autocomplete = <A extends string | number | null, B extends any>(
             )}
             // @ts-expect-error ddd
             displayValue={(option) => option?.label}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => searchable && setQuery(event.target.value)}
             onFocus={handleFocusChange}
             onBlur={handleBlurChange}
             disabled={disabled}
@@ -177,7 +179,11 @@ const Autocomplete = <A extends string | number | null, B extends any>(
           {endAdornment && (
             <span className="absolute right-3">{endAdornment}</span>
           )}
-          <ComboboxButton className="group absolute inset-y-0 right-0 px-2.5">
+          <ComboboxButton
+            ref={buttonRef}
+            data-open={focus}
+            className="group absolute inset-y-0 right-0 px-2.5"
+          >
             {loading ? (
               <Loader />
             ) : (
