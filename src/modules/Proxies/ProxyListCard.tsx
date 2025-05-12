@@ -4,7 +4,7 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Autocomplete from "@/components/Autocomplete";
 
 import DownloadIcon from "public/icons/download.svg";
@@ -55,6 +55,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
   const handleFormatChange = (value: string) => {
     setSelectedFormat(value);
+    formatProxies([orderData], value);
   };
 
   const searchParams = useSearchParams();
@@ -74,6 +75,42 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     }
   }, [initialProxies]);
 
+  const formatProxy = (proxy: any, format?: string) => {
+    const { ip_address, port, username, password } = proxy;
+    let finalFormat = format || selectedFormat;
+
+    switch (finalFormat) {
+      case "1":
+        return `${ip_address}:${port}:${username}:${password}`;
+      case "2":
+        return `${ip_address}:${port}@${username}:${password}`;
+      case "3":
+        return `${username}:${password}:${ip_address}:${port}`;
+      case "4":
+        return `${username}:${password}@${ip_address}:${port}`;
+      default:
+        return `${ip_address}:${port}:${username}:${password}`;
+    }
+  };
+
+  const formatProxies = (data: any, format: string) => {
+    if (!data?.length) return "";
+
+    const totalProxies = new Array<string>();
+
+    data.forEach((proxyDetails: any) => {
+      if (proxyDetails?.credentials) {
+        totalProxies.push(proxyDetails.credentials);
+      } else if (proxyDetails.proxies?.length > 0) {
+        proxyDetails.proxies.forEach((proxy: any) => {
+          totalProxies.push(formatProxy(proxy, format));
+        });
+      }
+    });
+
+    setProxies(totalProxies);
+  };
+
   useEffect(() => {
     const id = searchParams.get("id");
     const order_id = searchParams.get("order_id");
@@ -81,22 +118,8 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     if (id && order_id) {
       fetch(type, id, order_id)
         .then((resp) => {
-          setOrderData(resp.order);
-          const totalProxies = new Array<string>();
-          if (resp.data?.length > 0) {
-            resp.data.map((proxyDetails: any) => {
-              if (proxyDetails?.credentials) {
-                totalProxies.push(proxyDetails.credentials);
-              } else if (proxyDetails.proxies?.length > 0) {
-                proxyDetails.proxies.map((proxy: any) => {
-                  totalProxies.push(
-                    `${proxy.ip_address}:${proxy.port}:${proxy.username}:${proxy.password}`
-                  );
-                });
-              }
-              setProxies(totalProxies);
-            });
-          }
+          setOrderData({ ...resp.order, proxies: resp.proxies });
+          formatProxies(resp.data, selectedFormat);
         })
         .catch((err) => {
           if (err.text) {
@@ -172,7 +195,12 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
                     : "expired"
                 }
               />
-              <Pill value={orderData?.location ?? "N/A"} isLoading={loading} />
+              {orderData?.location && (
+                <Pill
+                  value={orderData?.location ?? "N/A"}
+                  isLoading={loading}
+                />
+              )}
               <Pill
                 value={`${orderData?.qty} proxy${
                   orderData?.qty === 1 ? "" : "ies"
@@ -234,25 +262,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
           </div>
         ))}
       </div>
-
-      {AutoCompleteDisplay && (
-        <div className="p-3 flex items-end justify-end w-full gap-3 z-10">
-          <Autocomplete
-            className="w-1/5"
-            startAdornment="HTTPS"
-            options={protocolOptions}
-            value={selectedProtocol}
-            onChange={(value) => setSelectedProtocol(value?.value || "")}
-          />
-          <Autocomplete
-            startAdornment="Format"
-            className="w-1/5"
-            options={protocolOptions}
-            value={selectedProtocol}
-            onChange={(value) => setSelectedProtocol(value?.value || "")}
-          />
-        </div>
-      )}
     </Card>
   );
 };

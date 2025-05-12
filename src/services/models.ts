@@ -67,6 +67,7 @@ export interface InvoicesProps {
   expire_at: string;
   days?: string;
   qty?: number;
+  proxies?: any[];
 }
 
 export interface Invoices {
