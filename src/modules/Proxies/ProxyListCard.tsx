@@ -4,7 +4,7 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Autocomplete from "@/components/Autocomplete";
 
 import DownloadIcon from "public/icons/download.svg";
@@ -23,8 +23,6 @@ import StatusColumn from "@/components/Cells/StatusColumn";
 import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
 
-const protocolOptions = [{ label: "HTTPS", value: "https" }];
-
 interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
   type: "isp" | "datacenter" | "residential";
@@ -33,13 +31,11 @@ interface ProxyListCardProps {
 }
 
 const ProxyListCard: React.FC<ProxyListCardProps> = ({
-  AutoCompleteDisplay = true,
   type,
   initialProxies = [],
   className,
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [selectedProtocol, setSelectedProtocol] = useState<string>("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const [selectedPort, setSelectedPort] = useState<string>(
@@ -75,9 +71,21 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     }
   }, [initialProxies]);
 
-  const formatProxy = (proxy: any, format?: string) => {
-    const { ip_address, port, username, password } = proxy;
+  useEffect(() => {
+    if (!orderData) {
+      return;
+    }
+    formatProxies([orderData], selectedFormat, true);
+  }, [selectedPort]);
+
+  const formatProxy = (proxy: any, format?: string, formatPort?: boolean) => {
+    const { ip_address, port: orderPort, username, password } = proxy;
     let finalFormat = format || selectedFormat;
+
+    let port = orderPort;
+    if (formatPort && selectedPort === "socks5") {
+      port = 12324;
+    }
 
     switch (finalFormat) {
       case "1":
@@ -93,7 +101,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     }
   };
 
-  const formatProxies = (data: any, format: string) => {
+  const formatProxies = (data: any, format: string, formatPort?: boolean) => {
     if (!data?.length) return "";
 
     const totalProxies = new Array<string>();
@@ -103,7 +111,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
         totalProxies.push(proxyDetails.credentials);
       } else if (proxyDetails.proxies?.length > 0) {
         proxyDetails.proxies.forEach((proxy: any) => {
-          totalProxies.push(formatProxy(proxy, format));
+          totalProxies.push(formatProxy(proxy, format, formatPort));
         });
       }
     });
