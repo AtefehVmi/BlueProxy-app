@@ -80,7 +80,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
   const formatProxy = (proxy: any, format?: string, formatPort?: boolean) => {
     const { ip_address, port: orderPort, username, password } = proxy;
-    let finalFormat = format || selectedFormat;
+    const finalFormat = format || selectedFormat;
 
     let port = orderPort;
     if (formatPort && selectedPort === "socks5") {
