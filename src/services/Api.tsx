@@ -148,6 +148,10 @@ export async function createIspOrder(payload: {
   return await instance.post("proxy/isp/create-order", payload);
 }
 
+export async function extendOrder(type: string, id: number) {
+  return await instance.post(`proxy/${type}/extend-order`, { order_id: id });
+}
+
 export async function getDatacenterPricing(): Promise<IspPrices> {
   return await instance.get("proxy/datacenter/prices");
 }

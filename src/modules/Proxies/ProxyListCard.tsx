@@ -11,7 +11,7 @@ import DownloadIcon from "public/icons/download.svg";
 import TickIcon from "public/icons/tick-icon.svg";
 
 import useFetch from "@/hooks/useFetch";
-import { getOrderData } from "@/services/Api";
+import { extendOrder, getOrderData } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
@@ -22,6 +22,8 @@ import { InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
 import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
@@ -49,6 +51,8 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [proxies, setProxies] = useState<string[]>(initialProxies);
   const [orderData, setOrderData] = useState<InvoicesProps>();
 
+  const queryClient = useQueryClient();
+
   const handleFormatChange = (value: string) => {
     setSelectedFormat(value);
     formatProxies([orderData], value);
@@ -64,6 +68,26 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   };
 
   const { loading, fetch } = useFetch(getOrderData, false);
+
+  const { loading: extendLoading, fetch: extendFetch } = useFetch(
+    extendOrder,
+    false,
+    { toastOnError: true }
+  );
+
+  const handleExtend = () => {
+    if (orderData) {
+      extendFetch(type, orderData.id).then(() => {
+        queryClient.invalidateQueries({
+          queryKey: QUERY_KEYS.INVOICES,
+        });
+        queryClient.invalidateQueries({
+          queryKey: QUERY_KEYS.USER,
+        });
+        toast.success("Order Extended!");
+      });
+    }
+  };
 
   useEffect(() => {
     if (initialProxies && initialProxies.length !== 0) {
@@ -238,6 +262,9 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               options={formatOptions}
               onChange={({ value }) => handleFormatChange(value)}
             />
+            <Button onClick={handleExtend} loading={extendLoading}>
+              Extend
+            </Button>
           </div>
         ) : (
           <></>
