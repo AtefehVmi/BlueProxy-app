@@ -22,7 +22,7 @@ import { InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
 import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 
 interface ProxyListCardProps {
