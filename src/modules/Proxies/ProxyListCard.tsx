@@ -24,6 +24,8 @@ import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
+import useDisclosure from "@/hooks/useDisclosure";
+import ExtendConfirmation from "./ExtendConfirmation";
 
 interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
@@ -51,7 +53,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [proxies, setProxies] = useState<string[]>(initialProxies);
   const [orderData, setOrderData] = useState<InvoicesProps>();
 
-  const queryClient = useQueryClient();
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const handleFormatChange = (value: string) => {
     setSelectedFormat(value);
@@ -69,23 +71,9 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
   const { loading, fetch } = useFetch(getOrderData, false);
 
-  const { loading: extendLoading, fetch: extendFetch } = useFetch(
-    extendOrder,
-    false,
-    { toastOnError: true }
-  );
-
   const handleExtend = () => {
     if (orderData) {
-      extendFetch(type, orderData.id).then(() => {
-        queryClient.invalidateQueries({
-          queryKey: QUERY_KEYS.INVOICES,
-        });
-        queryClient.invalidateQueries({
-          queryKey: QUERY_KEYS.USER,
-        });
-        toast.success("Order Extended!");
-      });
+      onOpen();
     }
   };
 
@@ -262,9 +250,13 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               options={formatOptions}
               onChange={({ value }) => handleFormatChange(value)}
             />
-            <Button onClick={handleExtend} loading={extendLoading}>
-              Extend
-            </Button>
+            <Button onClick={handleExtend}>Extend</Button>
+            <ExtendConfirmation
+              isOpen={isOpen}
+              handleClose={onClose}
+              data={orderData}
+              type={type}
+            />
           </div>
         ) : (
           <></>
