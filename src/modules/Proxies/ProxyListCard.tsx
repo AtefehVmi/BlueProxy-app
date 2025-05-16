@@ -11,7 +11,7 @@ import DownloadIcon from "public/icons/download.svg";
 import TickIcon from "public/icons/tick-icon.svg";
 
 import useFetch from "@/hooks/useFetch";
-import { extendOrder, getOrderData } from "@/services/Api";
+import { getOrderData } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
@@ -22,8 +22,6 @@ import { InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
 import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
-import { useQueryClient } from "@tanstack/react-query";
-import { QUERY_KEYS } from "@/constants/keys";
 import useDisclosure from "@/hooks/useDisclosure";
 import ExtendConfirmation from "./ExtendConfirmation";
 
