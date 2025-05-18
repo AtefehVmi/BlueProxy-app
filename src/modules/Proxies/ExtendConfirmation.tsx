@@ -46,8 +46,8 @@ const ExtendConfirmation = ({
     });
   };
 
-  let days = parseInt(data?.days!.split(" ")[0] ?? 0);
-  let adjustedExpireAt = !isNaN(days)
+  const days = parseInt(data?.days!.split(" ")[0] ?? 0);
+  const adjustedExpireAt = !isNaN(days)
     ? new Date(new Date(data.expire_at).getTime() + days * 86400000)
     : new Date(data.expire_at);
 
