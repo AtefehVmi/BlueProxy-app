@@ -220,12 +220,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
                 />
               )}
               <Pill
-                value={`${orderData?.qty} proxy${
-                  orderData?.qty === 1 ? "" : "ies"
-                }`}
-                isLoading={loading}
-              />
-              <Pill
                 value={`${getDateDistance(
                   new Date(),
                   orderData?.expire_at ?? new Date()

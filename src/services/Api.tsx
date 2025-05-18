@@ -152,6 +152,13 @@ export async function extendOrder(type: string, id: number) {
   return await instance.post(`proxy/${type}/extend-order`, { order_id: id });
 }
 
+export async function toggleExtend(id: number, auto_extend: boolean) {
+  return await instance.post(`invoices/toggle-extend`, {
+    order_id: id,
+    auto_extend,
+  });
+}
+
 export async function getDatacenterPricing(): Promise<IspPrices> {
   return await instance.get("proxy/datacenter/prices");
 }

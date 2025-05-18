@@ -107,6 +107,13 @@ export default {
         "10": "10px",
       },
       margin: { 60: "60px", 75: "75px" },
+      gridTemplateColumns: {
+        "24": "repeat(24, minmax(0, 1fr))",
+      },
+      gridColumn: {
+        "span-16": "span 16 / span 16",
+        "span-17": "span 17 / span 17",
+      },
       screens: { 1900: "1900px", 1420: "1420px", 1700: "1700px" },
     },
   },

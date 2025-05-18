@@ -62,6 +62,7 @@ export interface InvoicesProps {
   gbs: number;
   amount: number;
   status: string;
+  auto_extend: boolean;
   created_at: string;
   location?: string;
   expire_at: string;

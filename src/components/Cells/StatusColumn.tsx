@@ -27,7 +27,9 @@ const StatusColumn = ({ value }: { value: string }) => {
   return (
     <div className={containerClass}>
       <span className={dotClass}></span>
-      <TextXs className="font-medium capitalize">{lowerCased || "null"}</TextXs>
+      <TextXs responsive className="font-medium capitalize">
+        {lowerCased || "null"}
+      </TextXs>
     </div>
   );
 };

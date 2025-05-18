@@ -12,6 +12,8 @@ import { getInvoicesData } from "@/services/Api";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Invoices, InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
+import ToggleBox from "@/components/ToggleBox";
+import AutoRenewToggle from "./AutoRenewToggle";
 
 const columnHelper = createColumnHelper<InvoicesProps>();
 
@@ -61,19 +63,8 @@ const HistoryTable = ({
         <TextSm className="font-medium">{info.getValue()}</TextSm>
       ),
     }),
-    columnHelper.accessor("amount", {
-      size: 90,
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Price
-        </TextXs>
-      ),
-      cell: (info) => (
-        <TextSm className="font-medium">${info.getValue()}</TextSm>
-      ),
-    }),
     columnHelper.accessor("days", {
-      size: 110,
+      size: 100,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Duration
@@ -84,6 +75,7 @@ const HistoryTable = ({
       ),
     }),
     columnHelper.accessor("status", {
+      size: 90,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Status
@@ -99,6 +91,9 @@ const HistoryTable = ({
       },
     }),
     columnHelper.accessor("created_at", {
+      meta: {
+        className: "hidden 1700:table-cell",
+      },
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Order Date
@@ -125,7 +120,7 @@ const HistoryTable = ({
       },
     }),
     columnHelper.accessor("expire_at", {
-      size: 120,
+      size: 110,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Expire
@@ -142,7 +137,21 @@ const HistoryTable = ({
         );
       },
     }),
+    columnHelper.accessor("auto_extend", {
+      size: 80,
+      header: () => (
+        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+          Auto Extend
+        </TextXs>
+      ),
+      cell: (info) => {
+        return (
+          <AutoRenewToggle id={info.row.original.id} value={info.getValue()} />
+        );
+      },
+    }),
     columnHelper.accessor("payment_id", {
+      size: 75,
       header: () => <></>,
       cell: (info) => {
         const value = info.getValue();

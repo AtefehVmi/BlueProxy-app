@@ -18,10 +18,12 @@ const ToggleBox: React.FC<ToggleBoxProps> = ({ checked, onChange }) => {
       />
       <div
         className={cn(
-          "relative w-10 h-5 bg-grey2 rounded transition-all border border-borderGrey2",
-          "after:absolute after:top-[1.55px] after:left-px after:bg-white after:h-4 after:w-4 after:rounded after:border after:border-borderGrey after:transition-all",
+          "relative w-10 h-5 bg-grey2 dark:bg-dark/50 rounded-md transition-all",
+          "border-[0.5px] border-borderGrey2 dark:border-border-dark-300",
+          "after:bg-white after:dark:bg-dark-200/50 after:border after:border-borderGrey after:dark:border-dark-300",
+          "after:absolute after:top-[1px] after:left-[0.25px] after:h-4 after:w-4 after:rounded-md after:transition-all",
           checked
-            ? "after:bg-lightBlue after:border-blueBorder after:translate-x-5 after:shadow-toggleBox-shadow"
+            ? "dark:bg-dark after:bg-lightBlue after:border-blueBorder after:dark:bg-lightBlue after:translate-x-5 after:shadow-toggleBox-shadow"
             : ""
         )}
       ></div>

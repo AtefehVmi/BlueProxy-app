@@ -46,7 +46,13 @@ const Table = <T extends object>({
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <th key={header.id} className="py-2 px-4">
+                <th
+                  key={header.id}
+                  className={cn(
+                    "py-2 px-4",
+                    header?.column?.columnDef?.meta?.className
+                  )}
+                >
                   {header.isPlaceholder
                     ? null
                     : flexRender(
@@ -82,7 +88,10 @@ const Table = <T extends object>({
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className="py-1 px-4"
+                      className={cn(
+                        "py-1 px-4",
+                        cell?.column?.columnDef?.meta?.className
+                      )}
                       style={{ minWidth: cell.column.getSize() }}
                     >
                       {flexRender(
