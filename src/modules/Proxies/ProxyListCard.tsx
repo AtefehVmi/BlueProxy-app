@@ -69,12 +69,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
   const { loading, fetch } = useFetch(getOrderData, false);
 
-  const handleExtend = () => {
-    if (orderData) {
-      onOpen();
-    }
-  };
-
   useEffect(() => {
     if (initialProxies && initialProxies.length !== 0) {
       setProxies(initialProxies);
@@ -241,13 +235,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               value={selectedFormat}
               options={formatOptions}
               onChange={({ value }) => handleFormatChange(value)}
-            />
-            <Button onClick={handleExtend}>Extend</Button>
-            <ExtendConfirmation
-              isOpen={isOpen}
-              handleClose={onClose}
-              data={orderData}
-              type={type}
             />
           </div>
         ) : (

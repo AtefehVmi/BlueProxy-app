@@ -13,6 +13,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Invoices, InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
 import AutoRenewToggle from "./AutoRenewToggle";
+import ProxiesOptions from "./ProxiesOptions";
 
 const columnHelper = createColumnHelper<InvoicesProps>();
 
@@ -145,7 +146,13 @@ const HistoryTable = ({
       ),
       cell: (info) => {
         return (
-          <AutoRenewToggle id={info.row.original.id} value={info.getValue()} />
+          <div className="flex gap-1">
+            <AutoRenewToggle
+              id={info.row.original.id}
+              value={info.getValue()}
+            />
+            <ProxiesOptions data={info.row.original} type={type} />
+          </div>
         );
       },
     }),
