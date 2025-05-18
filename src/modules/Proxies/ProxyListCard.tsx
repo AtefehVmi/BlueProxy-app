@@ -23,7 +23,6 @@ import StatusColumn from "@/components/Cells/StatusColumn";
 import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
 import useDisclosure from "@/hooks/useDisclosure";
-import ExtendConfirmation from "./ExtendConfirmation";
 
 interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
@@ -50,8 +49,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   const [downloadedAll, setDownloadedAll] = useState(false);
   const [proxies, setProxies] = useState<string[]>(initialProxies);
   const [orderData, setOrderData] = useState<InvoicesProps>();
-
-  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const handleFormatChange = (value: string) => {
     setSelectedFormat(value);
