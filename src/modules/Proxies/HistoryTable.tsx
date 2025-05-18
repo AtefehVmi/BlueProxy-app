@@ -12,7 +12,6 @@ import { getInvoicesData } from "@/services/Api";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Invoices, InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
-import ToggleBox from "@/components/ToggleBox";
 import AutoRenewToggle from "./AutoRenewToggle";
 
 const columnHelper = createColumnHelper<InvoicesProps>();
