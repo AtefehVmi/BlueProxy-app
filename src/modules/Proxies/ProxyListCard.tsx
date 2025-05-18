@@ -22,7 +22,6 @@ import { InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
 import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
-import useDisclosure from "@/hooks/useDisclosure";
 
 interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
