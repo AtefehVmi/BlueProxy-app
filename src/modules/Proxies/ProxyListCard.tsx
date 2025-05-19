@@ -165,7 +165,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     >
       <div
         className={cn(
-          "p-3 border-b flex flex-col gap-3 border-borderGrey bg-white overflow-hidden",
+          "rounded-lg p-3 border-b flex flex-col gap-3 border-borderGrey bg-white overflow-hidden",
           "dark:bg-dark-200 dark:border-dark-200"
         )}
       >

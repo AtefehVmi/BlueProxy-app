@@ -20,7 +20,7 @@ const PlanCard: React.FC<Props> = ({
   setSelectedDay,
 }) => {
   return (
-    <button onClick={() => setSelectedDay(day)}>
+    <div onClick={() => setSelectedDay(day)} tabIndex={1}>
       <Card className="p-2.5 flex items-center justify-between">
         <div className="flex items-center">
           <CubeIcon />
@@ -36,7 +36,7 @@ const PlanCard: React.FC<Props> = ({
           <CheckIcon />
         </Button>
       </Card>
-    </button>
+    </div>
   );
 };
 

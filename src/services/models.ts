@@ -26,7 +26,7 @@ export type User = {
 
 export type PremiumResiPrice = { plan: string; price: string };
 
-type IspPrice = {
+export type IspPrice = {
   plan: string;
   product_id: number;
   plan_id: number;
