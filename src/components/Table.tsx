@@ -37,7 +37,7 @@ const Table = <T extends object>({
   return (
     <div
       className={cn(
-        "mt-5 overflow-auto scrollbar-hide whitespace-nowrap",
+        "mt-5 overflow-auto scrollbar-hide whitespace-nowrap pb-3",
         className
       )}
     >

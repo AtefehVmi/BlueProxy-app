@@ -150,6 +150,7 @@ const HistoryTable = ({
             <AutoRenewToggle
               id={info.row.original.id}
               value={info.getValue()}
+              expireDate={info.row.original.expire_at}
             />
             <ProxiesOptions data={info.row.original} type={type} />
           </div>
@@ -186,7 +187,7 @@ const HistoryTable = ({
         columns={columns}
         data={invoices ?? []}
         isLoading={isLoading}
-        className="overflow-visible"
+        className="overflow-y-visible"
       />
     </Card>
   );

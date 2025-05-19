@@ -4,9 +4,14 @@ import React from "react";
 interface ToggleBoxProps {
   checked: boolean;
   onChange?: (checked: boolean) => void;
+  disabled?: boolean;
 }
 
-const ToggleBox: React.FC<ToggleBoxProps> = ({ checked, onChange }) => {
+const ToggleBox: React.FC<ToggleBoxProps> = ({
+  checked,
+  onChange,
+  disabled,
+}) => {
   return (
     <label className="inline-flex items-center cursor-pointer relative">
       <input
@@ -18,6 +23,7 @@ const ToggleBox: React.FC<ToggleBoxProps> = ({ checked, onChange }) => {
       />
       <div
         className={cn(
+          disabled && "opacity-70 cursor-default",
           "relative w-10 h-5 bg-grey2 dark:bg-dark/50 rounded-md transition-all",
           "border-[0.5px] border-borderGrey2 dark:border-border-dark-300",
           "after:bg-white after:dark:bg-dark-200/50 after:border after:border-borderGrey after:dark:border-dark-300",

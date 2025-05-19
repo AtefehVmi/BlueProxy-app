@@ -8,9 +8,11 @@ import { toast } from "react-toastify";
 const AutoRenewToggle = ({
   id,
   value,
+  expireDate,
 }: {
   id: number;
   value: string | boolean;
+  expireDate: string;
 }) => {
   const { isOpen, onToggle, setIsOpen } = useDisclosure(Boolean(value));
 
@@ -18,7 +20,12 @@ const AutoRenewToggle = ({
     toastOnError: true,
   });
 
+  const isExpired = new Date() > new Date(expireDate);
+
   const handleToggle = () => {
+    if (isExpired) {
+      return toast.error("Can't extend expired orders");
+    }
     const val = isOpen;
     onToggle();
     fetch(id, !val)
@@ -34,7 +41,9 @@ const AutoRenewToggle = ({
     setIsOpen(Boolean(value));
   }, [value]);
 
-  return <ToggleBox checked={isOpen} onChange={handleToggle} />;
+  return (
+    <ToggleBox checked={isOpen} onChange={handleToggle} disabled={isExpired} />
+  );
 };
 
 export default AutoRenewToggle;
