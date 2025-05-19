@@ -1,5 +1,5 @@
-import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
+import Dropdown from "@/components/Dropdown";
 import InputText from "@/components/InputText";
 import Modal from "@/components/Modal";
 import useFetch from "@/hooks/useFetch";
@@ -63,7 +63,7 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
             onChange={handleAmountChange}
             type="number"
           />
-          <Autocomplete
+          <Dropdown
             options={paymentOptions}
             value={paymentMethod}
             onChange={handlePaymentMethodChange}

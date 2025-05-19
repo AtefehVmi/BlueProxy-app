@@ -1,8 +1,8 @@
 "use client";
 
-import Autocomplete from "@/components/Autocomplete";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
+import Dropdown from "@/components/Dropdown";
 import InputText from "@/components/InputText";
 import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
@@ -195,7 +195,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           type="text"
           style={{ display: "none" }}
         />
-        <Autocomplete
+        <Dropdown
           nextToStartAdronment={true}
           startAdornment="Socket"
           options={portOptions}
@@ -203,7 +203,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           onChange={({ value }) => setSelectedPort(value)}
           label="Port"
         />
-        <Autocomplete
+        <Dropdown
           nextToStartAdronment={true}
           startAdornment="Cycling"
           label="Rotation"
@@ -223,7 +223,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           onChange={(e) => setQuantity(Number(e.target.value))}
           paddingY="py-1.5"
         />
-        <Autocomplete
+        <Dropdown
           nextToStartAdronment={true}
           left="pl-[100px]"
           startAdornment="Structure"
@@ -252,11 +252,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       </div>
 
       <div className="flex mt-4 gap-4">
-        <Autocomplete
+        <Dropdown
           searchable
           fullWidth
           name={`country_${inputId}`}
-          autoComplete="off"
           nextToStartAdronment={true}
           startAdornment="Select Country"
           left="pl-[138px]"
@@ -269,11 +268,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-        <Autocomplete
+        <Dropdown
           searchable
           nextToStartAdronment={true}
           name={`state_${inputId}`}
-          autoComplete="off"
           startAdornment="State"
           label="State"
           value={selectedState}
@@ -284,11 +282,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
             !isLoactionEnabled || selectedCountry === "any" || !selectedCountry
           }
         />
-        <Autocomplete
+        <Dropdown
           searchable
           nextToStartAdronment={true}
           name={`city_${inputId}`}
-          autoComplete="off"
           startAdornment="City"
           label="City"
           value={selectedCity}

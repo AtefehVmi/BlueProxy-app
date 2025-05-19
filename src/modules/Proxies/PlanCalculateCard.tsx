@@ -4,9 +4,9 @@ import Card from "@/components/Card";
 import TextXs from "@/components/Typography/TextXs";
 import cn from "@/utils/cn";
 import PlanCard from "./PlanCard";
-import Autocomplete from "@/components/Autocomplete";
 import InputText from "@/components/InputText";
 import Loader from "@/components/Loader";
+import Dropdown from "@/components/Dropdown";
 
 type LocationOption = {
   label: string;
@@ -63,7 +63,7 @@ const PlanCalculateCard: React.FC<Props> = ({
         </div>
 
         <div className="mt-5 grid grid-cols-1 xl:grid-cols-3 gap-4">
-          <Autocomplete
+          <Dropdown
             onChange={({ option, value }) => {
               setLocationID(value);
               setData("location_name", option?.label);
