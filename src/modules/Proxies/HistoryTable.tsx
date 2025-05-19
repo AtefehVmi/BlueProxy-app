@@ -182,7 +182,12 @@ const HistoryTable = ({
   return (
     <Card className={cn("rounded-10 pt-4 pb-6 px-0", className)}>
       <h4 className="text-lg px-4 leading-5 font-medium">History</h4>
-      <Table columns={columns} data={invoices ?? []} isLoading={isLoading} />
+      <Table
+        columns={columns}
+        data={invoices ?? []}
+        isLoading={isLoading}
+        className="overflow-visible"
+      />
     </Card>
   );
 };
