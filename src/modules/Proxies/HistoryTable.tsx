@@ -146,7 +146,7 @@ const HistoryTable = ({
       ),
       cell: (info) => {
         return (
-          <div className="flex gap-1">
+          <div className="flex gap-1 items-center">
             <AutoRenewToggle
               id={info.row.original.id}
               value={info.getValue()}

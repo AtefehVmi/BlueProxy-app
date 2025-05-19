@@ -48,7 +48,7 @@ const ProxiesOptions = ({
   }, [isOpen, onClose]);
 
   return (
-    <div ref={menuRef} className="relative inline-block text-left">
+    <div ref={menuRef} className="relative flex items-center">
       <button
         onClick={onToggle}
         className="text-[#474747] dark:text-foreground px-1"

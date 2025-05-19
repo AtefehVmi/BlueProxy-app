@@ -19,8 +19,22 @@ const PlanCard: React.FC<Props> = ({
   price,
   setSelectedDay,
 }) => {
+  const onEnter = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const key = e.key;
+    if (key === "Enter" || key === " " || key === "Spacebar") {
+      e.preventDefault();
+      (e.target as HTMLElement).click();
+    }
+  };
+
   return (
-    <div onClick={() => setSelectedDay(day)} tabIndex={1}>
+    <div
+      className="cursor-pointer"
+      onClick={() => setSelectedDay(day)}
+      onKeyDown={onEnter}
+      role="button"
+      tabIndex={1}
+    >
       <Card className="p-2.5 flex items-center justify-between">
         <div className="flex items-center">
           <CubeIcon />
