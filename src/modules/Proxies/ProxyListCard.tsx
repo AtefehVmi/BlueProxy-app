@@ -5,7 +5,6 @@ import Card from "@/components/Card";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
 import React, { useEffect, useState } from "react";
-import Autocomplete from "@/components/Autocomplete";
 
 import DownloadIcon from "public/icons/download.svg";
 import TickIcon from "public/icons/tick-icon.svg";
@@ -22,6 +21,7 @@ import { InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
 import Pill from "@/components/Cells/Pill";
 import { getDateDistance } from "@/utils/DateDistance";
+import Dropdown from "@/components/Dropdown";
 
 interface ProxyListCardProps {
   AutoCompleteDisplay?: boolean;
@@ -217,7 +217,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
                 isLoading={loading}
               />
             </div>
-            <Autocomplete
+            <Dropdown
               nextToStartAdronment={true}
               startAdornment="Port"
               options={portOptions}
@@ -225,7 +225,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               onChange={({ value }) => setSelectedPort(value)}
             />
 
-            <Autocomplete
+            <Dropdown
               nextToStartAdronment={true}
               startAdornment="Structure"
               value={selectedFormat}
