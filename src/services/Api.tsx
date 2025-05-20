@@ -148,8 +148,11 @@ export async function createIspOrder(payload: {
   return await instance.post("proxy/isp/create-order", payload);
 }
 
-export async function extendOrder(type: string, id: number) {
-  return await instance.post(`proxy/${type}/extend-order`, { order_id: id });
+export async function extendOrder(type: string, id: number, plan_id?: number) {
+  return await instance.post(`proxy/${type}/extend-order`, {
+    order_id: id,
+    plan_id,
+  });
 }
 
 export async function toggleExtend(id: number, auto_extend: boolean) {

@@ -48,8 +48,6 @@ const ExtendConfirmation = ({
 
   useEffect(() => {
     if (pricing) {
-      console.log(data);
-
       setSelectedPlan(
         pricing.find(
           (price) => price.plan.toLowerCase() === data.days,
@@ -64,7 +62,7 @@ const ExtendConfirmation = ({
   };
 
   const handleConfirm = () => {
-    extendFetch(type, data.id).then(() => {
+    extendFetch(type, data.id, selectedPlan?.plan_id).then(() => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
