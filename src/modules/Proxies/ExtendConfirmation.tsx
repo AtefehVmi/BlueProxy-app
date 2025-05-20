@@ -76,7 +76,7 @@ const ExtendConfirmation = ({
     });
   };
 
-  const days = parseInt(data?.days!.split(" ")[0] ?? 0);
+  const days = parseInt((selectedPlan?.plan ?? data?.days)!.split(" ")[0] ?? 0);
   const adjustedExpireAt = !isNaN(days)
     ? new Date(new Date(data.expire_at).getTime() + days * 86400000)
     : new Date(data.expire_at);
@@ -90,6 +90,7 @@ const ExtendConfirmation = ({
       isOpen={isOpen}
       handleClose={handleClose}
       className={cn("max-w-sm !p-4", className)}
+      hasCloseButton={false}
     >
       <h2 className="font-semibold">Extend Order</h2>
 

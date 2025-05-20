@@ -165,8 +165,8 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     >
       <div
         className={cn(
-          "rounded-lg p-3 border-b flex flex-col gap-3 border-borderGrey bg-white",
-          "dark:bg-dark-200 dark:border-dark-200"
+          "rounded-t-lg p-3 border-b flex flex-col gap-3 border-borderGrey bg-white",
+          "dark:bg-dark-200 dark:border-border-dark-300"
         )}
       >
         <div className="flex items-center justify-between">
