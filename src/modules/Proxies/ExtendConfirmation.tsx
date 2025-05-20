@@ -89,7 +89,7 @@ const ExtendConfirmation = ({
     <Modal
       isOpen={isOpen}
       handleClose={handleClose}
-      className={cn("max-w-[360px] !p-4", className)}
+      className={cn("max-w-sm !p-4", className)}
     >
       <h2 className="font-semibold">Extend Order</h2>
 

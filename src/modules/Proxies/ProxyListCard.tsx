@@ -159,13 +159,13 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   return (
     <Card
       className={cn(
-        "p-0.5 w-full flex flex-col relative pb-1 max-h-[560px] lg:max-h-none flex-1 grow",
+        "p-0 w-full flex flex-col relative pb-1 max-h-[560px] lg:max-h-none flex-1 grow",
         className
       )}
     >
       <div
         className={cn(
-          "rounded-lg p-3 border-b flex flex-col gap-3 border-borderGrey bg-white overflow-hidden",
+          "rounded-lg p-3 border-b flex flex-col gap-3 border-borderGrey bg-white",
           "dark:bg-dark-200 dark:border-dark-200"
         )}
       >
@@ -222,7 +222,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               startAdornment="Port"
               options={portOptions}
               value={selectedPort}
-              onChange={({ value }) => setSelectedPort(value)}
+              onChange={({ value }) => setSelectedPort(value ?? "")}
             />
 
             <Dropdown
@@ -230,7 +230,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               startAdornment="Structure"
               value={selectedFormat}
               options={formatOptions}
-              onChange={({ value }) => handleFormatChange(value)}
+              onChange={({ value }) => handleFormatChange(value ?? "")}
             />
           </div>
         ) : (

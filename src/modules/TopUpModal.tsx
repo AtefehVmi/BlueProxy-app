@@ -30,8 +30,8 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
     setAmount(+e.target.value);
   };
 
-  const handlePaymentMethodChange = ({ value }: { value: string }) => {
-    setPaymentMethod(value);
+  const handlePaymentMethodChange = ({ value }: { value?: string }) => {
+    setPaymentMethod(value ?? "cryptomus");
   };
 
   const handleSubmit = (e: React.FormEvent) => {

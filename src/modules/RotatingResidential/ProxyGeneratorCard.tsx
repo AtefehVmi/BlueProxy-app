@@ -60,9 +60,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     queryFn: () => getResidentialCountries(),
   });
 
-  const handleFormatChange = (value: string) => {
-    setSelectedFormat(value);
-    changeFormat(value);
+  const handleFormatChange = (value?: string) => {
+    const newFormat = value ?? formatOptions[0].value;
+    setSelectedFormat(newFormat);
+    changeFormat(newFormat);
   };
 
   const countryOptions =
@@ -71,11 +72,15 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       value: country.code,
     })) || [];
 
-  const handleCountryChange = (selectedCountryName: string) => {
+  const handleCountryChange = (selectedCountryName?: string) => {
+    console.log(selectedCountryName);
+
     if (selectedCountryName) {
       setSelectedCountry(selectedCountryName);
       setSelectedState("");
       setSelectedCity("");
+    } else {
+      setSelectedCountry("any");
     }
   };
 
@@ -88,8 +93,8 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       value: state.name,
     })) || [];
 
-  const handleStateChange = (stateName: string) => {
-    setSelectedState(stateName);
+  const handleStateChange = ({ value }: { value?: string }) => {
+    setSelectedState(value ?? "");
     setSelectedCity("");
   };
 
@@ -102,8 +107,8 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       value: city.name,
     })) || [];
 
-  const handleCityChange = (cityName: string) => {
-    setSelectedCity(cityName);
+  const handleCityChange = ({ value }: { value?: string }) => {
+    setSelectedCity(value ?? "");
   };
 
   // const resetFields = () => {
@@ -200,7 +205,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           startAdornment="Socket"
           options={portOptions}
           value={selectedPort}
-          onChange={({ value }) => setSelectedPort(value)}
+          onChange={({ value }) => setSelectedPort(value ?? "https")}
           label="Port"
         />
         <Dropdown
@@ -209,7 +214,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           label="Rotation"
           value={selectedRotation}
           options={rotationOptions}
-          onChange={({ value }) => setSelectedRotation(value)}
+          onChange={({ value }) => setSelectedRotation(value ?? "rotating")}
         />
 
         <InputText
@@ -255,10 +260,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
         <Dropdown
           searchable
           fullWidth
+          backspaceRemovesValue
           name={`country_${inputId}`}
           nextToStartAdronment={true}
           startAdornment="Select Country"
-          left="pl-[138px]"
           options={isLoactionEnabled ? countryOptions : []}
           value={selectedCountry}
           onChange={({ value }) => handleCountryChange(value)}
@@ -276,7 +281,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           label="State"
           value={selectedState}
           options={isLoactionEnabled ? stateOptions : []}
-          onChange={({ value }) => handleStateChange(value)}
+          onChange={handleStateChange}
           className="w-full"
           disabled={
             !isLoactionEnabled || selectedCountry === "any" || !selectedCountry
@@ -291,7 +296,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           label="City"
           value={selectedCity}
           options={isLoactionEnabled ? cityOptions : []}
-          onChange={({ value }) => handleCityChange(value)}
+          onChange={handleCityChange}
           className="w-full"
           disabled={!isLoactionEnabled || !selectedState}
         />

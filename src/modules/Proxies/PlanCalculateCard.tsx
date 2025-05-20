@@ -65,7 +65,7 @@ const PlanCalculateCard: React.FC<Props> = ({
         <div className="mt-5 grid grid-cols-1 xl:grid-cols-3 gap-4">
           <Dropdown
             onChange={({ option, value }) => {
-              setLocationID(value);
+              setLocationID(value ?? null);
               setData("location_name", option?.label);
             }}
             options={locationOptions}

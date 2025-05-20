@@ -34,7 +34,7 @@ type CustomProps<A, B> = {
   allocateSpaceForDescription?: boolean;
   options: Option<A, B>[];
   value: A;
-  onChange: ({ value, option }: { value: A; option?: Option<A, B> }) => void;
+  onChange: ({ value, option }: { value?: A; option?: Option<A, B> }) => void;
   borderLess?: boolean;
   left?: string;
   disabled?: boolean;
@@ -119,7 +119,7 @@ const Dropdown = <A extends string | number | null, B extends any>(
       indicatorSeparator: () => ({ display: "none" }),
       menu: (base) => ({
         ...base,
-        zIndex: 40,
+        zIndex: 100,
         border: `1px solid #1290FF`,
         boxShadow:
           "0px 11px 9px -12px #C5C5C540, 0px 0px 0px 2px #1290FF4D, 0px 12px 7.2px -10px #1290FF40",
@@ -175,6 +175,7 @@ const Dropdown = <A extends string | number | null, B extends any>(
   const customComponents = {
     DropdownIndicator,
     IndicatorSeparator: () => null,
+    ClearIndicator: () => null,
     SingleValue,
   };
 
@@ -213,9 +214,13 @@ const Dropdown = <A extends string | number | null, B extends any>(
           <Select
             isDisabled={disabled}
             isSearchable={searchable}
+            isClearable
+            backspaceRemovesValue
             value={selectedOption}
             onChange={(option) => {
-              if (!option) return;
+              if (!option) {
+                return onChange({ value: undefined });
+              }
               onChange({ value: option.value, option });
             }}
             options={options}
