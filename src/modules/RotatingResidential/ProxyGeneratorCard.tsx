@@ -282,6 +282,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
             !isLoactionEnabled || selectedCountry === "any" || !selectedCountry
           }
         />
+
         <Dropdown
           searchable
           nextToStartAdronment={true}

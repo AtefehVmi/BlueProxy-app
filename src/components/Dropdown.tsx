@@ -110,10 +110,10 @@ const Dropdown = <A extends string | number | null, B extends any>(
         margin: 0,
         padding: 0,
         color: isDark ? "#fff" : "#000",
-        cursor: "pointer",
-        maxWidth: "1px",
-        flex: "0 0 auto",
-        overflow: "hidden",
+        cursor: "text",
+        maxWidth: "100%",
+        flex: "1 1 auto",
+        overflow: "visible",
       }),
 
       indicatorSeparator: () => ({ display: "none" }),
@@ -130,18 +130,21 @@ const Dropdown = <A extends string | number | null, B extends any>(
       }),
       option: (base, state) => ({
         ...base,
-        backgroundColor: state.isFocused
-          ? isDark
-            ? "#353535"
-            : "rgba(0, 0, 0, 0.05)"
-          : "transparent",
+        backgroundColor:
+          state.isSelected || state.isFocused
+            ? isDark
+              ? "#353535 !important"
+              : "rgba(0, 0, 0, 0.05) !important"
+            : "transparent",
+
         color: isDark ? "#fff" : "#000",
         padding: "0.75rem",
         cursor: "pointer",
         display: "flex",
         alignItems: "center",
         gap: "0.5rem",
-        fontWeight: state.isFocused ? 600 : 500,
+        fontWeight: state.isSelected || state.isFocused ? 500 : 400,
+        borderBottom: isDark ? "1px solid #2b2b2b" : "1px solid #ededed",
       }),
 
       inputContainer: (base: any) => ({
@@ -196,7 +199,7 @@ const Dropdown = <A extends string | number | null, B extends any>(
           !borderLess &&
             "border border-solid border-borderColor dark:border-border-dark-300",
           "focus-within:border-lightBlue focus-within:shadow-input-focus dark:focus-within:border-lightBlue dark:focus-within:shadow-input-focus",
-          disabled && "bg-gray-100 dark:bg-border-dark-100 cursor-not-allowed"
+          disabled && "bg-[#FAFAFA] dark:bg-dark-200 cursor-not-allowed"
         )}
       >
         {startAdornment && (
