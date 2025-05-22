@@ -38,6 +38,7 @@ const DataUsageCard: React.FC<Props> = ({
         <div className="bg-grey2 dark:bg-dark-200 p-1 rounded-lg flex gap-3 overflow-auto">
           {filterData.map((filter) => (
             <button
+              key={filter}
               onClick={() => setActiveFilter(filter)}
               className={cn(
                 "flex-1",
@@ -50,7 +51,6 @@ const DataUsageCard: React.FC<Props> = ({
                 className={cn(
                   "w-full text-center px-3.5 py-1.5 cursor-pointer"
                 )}
-                key={filter}
               >
                 {filter.charAt(0).toUpperCase() + filter.slice(1)}
               </TextXs>
