@@ -74,7 +74,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({
                   ? "border-borderGreen bg-lightGreen dark:bg-Green3 text-Green"
                   : tag < 0
                   ? "border-red2 bg-red2/25 text-red2 dark:bg-rose-600"
-                  : "border-borderGrey6 bg-borderGrey6/15 text-borderGrey6"
+                  : "border-borderGrey6 bg-borderGrey6/15 text-borderGrey6 dark:border-border-dark-300"
                 : ""
             )}
           >

@@ -239,7 +239,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
       </div>
 
       {/* Scrollable Proxy List with Sticky Fade Effect */}
-      <div className="p-3 flex flex-col gap-2.5 pb-20 overflow-auto flex-1 relative">
+      <div className="p-3 flex flex-col gap-2.5 pb-10 overflow-auto flex-1 relative">
         {loading && <Loader />}
         {proxies?.map((item, index) => (
           <div

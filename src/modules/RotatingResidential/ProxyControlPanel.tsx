@@ -26,7 +26,7 @@ const ProxyControlPanel = () => {
         changeFormat={handleFormatChange}
         setLoading={handleLoadingChange}
       />
-      <Card className="col-span-1 xl:col-span-3 1700:col-span-2 flex flex-col gap-4">
+      <Card className="col-span-1 xl:col-span-3 1700:col-span-2 flex flex-col gap-4 max-h-full">
         <ProxyCredentials
           proxies={proxies}
           format={format}
@@ -36,7 +36,7 @@ const ProxyControlPanel = () => {
           type="residential"
           initialProxies={proxies}
           AutoCompleteDisplay={false}
-          className="flex-1"
+          className="flex-1 lg:max-h-60"
         />
       </Card>
     </div>

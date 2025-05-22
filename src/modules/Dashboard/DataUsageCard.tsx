@@ -35,21 +35,26 @@ const DataUsageCard: React.FC<Props> = ({
             Data Usage
           </TextXs>
         </div>
-
         <div className="bg-grey2 dark:bg-dark-200 p-1 rounded-lg flex gap-3 overflow-auto">
           {filterData.map((filter) => (
-            <TextXs
+            <button
               onClick={() => setActiveFilter(filter)}
               className={cn(
-                "px-3.5 py-1.5 rounded-md cursor-pointer",
+                "flex-1",
                 activeFilter === filter
-                  ? "bg-white dark:bg-dark text-foreground shadow-filter dark:shadow-filter-dark"
-                  : "bg-transparent text-textLightGrey"
+                  ? "bg-white rounded-md dark:bg-dark text-foreground shadow-filter dark:shadow-filter-dark"
+                  : "bg-transparent text-textLightGrey hover:bg-dark/30"
               )}
-              key={filter}
             >
-              {filter.charAt(0).toUpperCase() + filter.slice(1)}
-            </TextXs>
+              <TextXs
+                className={cn(
+                  "w-full text-center px-3.5 py-1.5 cursor-pointer"
+                )}
+                key={filter}
+              >
+                {filter.charAt(0).toUpperCase() + filter.slice(1)}
+              </TextXs>
+            </button>
           ))}
         </div>
       </div>

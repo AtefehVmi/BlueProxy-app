@@ -62,11 +62,14 @@ const Heading = ({ className }: { className?: string }) => {
       )}
       <div className="flex gap-2">
         <Link
-          className="rounded-lg bg-grey2 dark:bg-dark dark:hover:bg-dark/70 hover:bg-gray-200 p-3"
+          className={cn(
+            "rounded-lg bg-grey2 dark:bg-dark hover:bg-[#24A1DE] dark:hover:bg-[#24A1DE] p-3 ",
+            "text-[#B1B1B1] hover:text-white dark:hover:text-white"
+          )}
           href={"https://t.me/beyondproxys"}
           target="_blank"
         >
-          <TelegramIcon />
+          <TelegramIcon className="" />
         </Link>
       </div>
 
@@ -97,8 +100,8 @@ const Heading = ({ className }: { className?: string }) => {
         </div>
       </div>
 
-      <div
-        className="bg-grey2 dark:bg-dark rounded-lg p-2.5 gap-1.5 flex items-center cursor-pointer"
+      <button
+        className="bg-grey2 dark:bg-dark hover:bg-grey2/70 dark:hover:bg-dark-300 rounded-lg p-2.5 gap-1.5 flex items-center cursor-pointer"
         onClick={onOpen}
       >
         <div className="flex gap-1.5 items-center">
@@ -107,7 +110,7 @@ const Heading = ({ className }: { className?: string }) => {
         </div>
         <Lines />
         <TextXs>${isLoading ? <Loader /> : data?.user.balance}</TextXs>
-      </div>
+      </button>
 
       <Button
         variant="primaryBig"
