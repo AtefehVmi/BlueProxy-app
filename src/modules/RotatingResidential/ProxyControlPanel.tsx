@@ -36,7 +36,7 @@ const ProxyControlPanel = () => {
           type="residential"
           initialProxies={proxies}
           AutoCompleteDisplay={false}
-          className="flex-1 lg:max-h-60"
+          className="flex-1 lg:!max-h-60"
         />
       </Card>
     </div>
