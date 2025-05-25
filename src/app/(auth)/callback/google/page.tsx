@@ -18,15 +18,12 @@ const GoogleAuthPage = () => {
           Accept: "application/json",
         },
       };
-      const resp = await instance.get(
+      const resp = (await instance.get(
         `auth/google/callback?${window.location.href.split("?")[1]}`,
         config
-      );
-      console.log(resp);
+      )) as any;
 
-      console.log(resp.data);
-
-      localStorage.setItem("accessToken", resp.data.accessToken);
+      localStorage.setItem("accessToken", resp.accessToken);
       toast.success("Logged in successfully!");
       setTimeout(() => {
         return router.push(ROUTES.DASHBOARD);
