@@ -98,7 +98,7 @@ const Packages = ({
         const isSelected = selectedPackage?.traffic === rowData.traffic;
 
         return (
-          <div className="w-full flex justify-end pr-2">
+          <div className="w-full flex lg:justify-end pr-2">
             <Button
               variant={isSelected ? "primaryBig" : "secondary"}
               onClick={() => onSelectPackage(rowData)}
