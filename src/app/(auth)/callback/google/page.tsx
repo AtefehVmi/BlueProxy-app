@@ -22,6 +22,10 @@ const GoogleAuthPage = () => {
         `auth/google/callback?${window.location.href.split("?")[1]}`,
         config
       );
+      console.log(resp);
+
+      console.log(resp.data);
+
       localStorage.setItem("accessToken", resp.data.accessToken);
       toast.success("Logged in successfully!");
       setTimeout(() => {
