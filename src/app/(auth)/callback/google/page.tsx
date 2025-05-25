@@ -4,7 +4,7 @@ import Loader from "@/components/Loader";
 import { ROUTES } from "@/constants/routes";
 import { instance } from "@/services/Api";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { toast } from "react-toastify";
 
 const GoogleAuthPage = () => {
