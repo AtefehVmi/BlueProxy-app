@@ -105,11 +105,16 @@ const CredentialChangeModal = ({
           Changing password will take a while to take affect.
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-4"
+          autoComplete="off"
+        >
           <PasswordInput
-            name="password"
-            id="password"
+            name="residential-proxy-key"
+            id="residential-proxy-key"
             label="Password"
+            autoComplete="new-password"
             value={password}
             className="w-full"
             onChange={(e) => handlePasswordChange(e.target.value)}

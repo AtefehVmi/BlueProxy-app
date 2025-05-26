@@ -173,6 +173,7 @@ const PasswordInput = (props: InputTextProps) => {
           </div>
         )}
         <Input
+          autoComplete={rest.autoComplete ?? "new-password"}
           type={isOpen ? "text" : "password"}
           className={classes.input}
           disabled={disabled}
