@@ -1,7 +1,7 @@
 import Button from "@/components/Button";
 import TextXs from "@/components/Typography/TextXs";
 import InfoIcon from "public/icons/info-icon.svg";
-import BookmarkImage from "public/bookmark.svg";
+import BookmarkImage from "public/icons/bookmark.svg";
 import cn from "@/utils/cn";
 import React from "react";
 import Link from "next/link";
@@ -29,7 +29,7 @@ const ProxyCard: React.FC<ProxyCardProps> = ({
 }) => {
   return (
     <Card className={cn("relative rounded-10", className)}>
-      {bookmark && <BookmarkImage className="absolute top-0 right-5" />}
+      {bookmark && <BookmarkImage className="absolute -top-[9px] right-5" />}
       <div className="flex gap-3 items-center">
         <span
           className={cn(
