@@ -1,5 +1,6 @@
 import Button from "@/components/Button";
 import Card from "@/components/Card";
+import ResidentialMobile from "@/components/ResidentialMobile";
 import Table from "@/components/Table";
 import TextSm from "@/components/Typography/TextSm";
 import TextXs from "@/components/Typography/TextXs";
@@ -117,7 +118,12 @@ const Packages = ({
       <h4 className="text-lg px-4 leading-5 font-medium">
         Choose Your Package
       </h4>
-      <Table columns={columns} data={data} />
+      <div className="hidden lg:block">
+        <Table columns={columns} data={data} />
+      </div>
+      <div className="block lg:hidden">
+        <ResidentialMobile columns={columns} data={data} />
+      </div>
     </Card>
   );
 };

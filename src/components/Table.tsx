@@ -42,7 +42,7 @@ const Table = <T extends object>({
       )}
     >
       <table className="w-full text-left">
-        <thead className="bg-grey5 dark:bg-dark-200 hidden lg:table-row-group">
+        <thead className="bg-grey5 dark:bg-dark-200">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -64,7 +64,7 @@ const Table = <T extends object>({
             </tr>
           ))}
         </thead>
-        <tbody className="hidden lg:table-row-group">
+        <tbody>
           {isLoading ? (
             <tr>
               <td
@@ -129,75 +129,6 @@ const Table = <T extends object>({
           )}
         </tbody>
       </table>
-
-      <div className="lg:hidden flex flex-col gap-4 mt-4">
-        {isLoading ? (
-          <div className="text-center text-grey3 font-medium">Loading...</div>
-        ) : table.getRowModel().rows.length > 0 ? (
-          table.getRowModel().rows.map((row) => {
-            const cells = row.getVisibleCells();
-            const actionCell = cells.find(
-              (cell) => cell.column.id === "action"
-            );
-            const otherCells = cells.filter(
-              (cell) => cell.column.id !== "action"
-            );
-
-            return (
-              <div
-                key={row.id}
-                className="dark:border-dark-300 p-4 border-b border-grey2 last:border-b-0 rounded-lg flex flex-col gap-4"
-              >
-                <div className="flex gap-9">
-                  <div className="bg-grey5 p-3 flex flex-col gap-2 w-1/2 rounded-md">
-                    {otherCells.map((cell) => (
-                      <span
-                        key={cell.id}
-                        className="text-sm font-semibold text-grey3"
-                      >
-                        {typeof cell.column.columnDef.header === "string"
-                          ? cell.column.columnDef.header
-                          : cell.column.id}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-col gap-2 w-1/2 pl-4">
-                    {otherCells.map((cell) => (
-                      <span
-                        key={cell.id}
-                        className="text-sm text-black dark:text-white break-words"
-                      >
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
-                        )}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {actionCell && (
-                  <div className="flex justify-end">
-                    {flexRender(
-                      actionCell.column.columnDef.cell,
-                      actionCell.getContext()
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })
-        ) : (
-          <div className="flex flex-col items-center justify-center gap-2 py-10">
-            {theme === "dark" ? <DarkNoDataImage /> : <NoDataImage />}
-            <span className="text-[#34343F] dark:text-white/70 font-medium">
-              No data to show
-            </span>
-            {noDataMessage}
-          </div>
-        )}
-      </div>
     </div>
   );
 };
