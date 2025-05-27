@@ -54,7 +54,7 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
       <div className="mb-5 1420:mb-0">
         <div className="flex flex-wrap gap-2 items-center text-sm whitespace-nowrap">
           {!title ? (
-            <h1>Welcome back, {isLoading ? <Loader /> : data?.user.email}</h1>
+            <h1>Welcome back, {isLoading ? <Loader /> : data?.user?.email}</h1>
           ) : (
             <h1>{title}</h1>
           )}

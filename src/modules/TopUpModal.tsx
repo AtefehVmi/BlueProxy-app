@@ -36,13 +36,15 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (amount <= 0) {
-      return toast.error("Amount needs to be positive.");
+    if (amount <= 4) {
+      return toast.error("Minimum deposit is $4");
     }
-    fetch({ amount: amount, payment_method: paymentMethod }).then((resp) => {
-      const url = resp.url || resp?.checkout?.url;
-      window.location.href = url;
-    });
+    fetch({ amount: amount, payment_method: paymentMethod })
+      .then((resp) => {
+        const url = resp.url || resp?.checkout?.url;
+        window.location.href = url;
+      })
+      .catch(() => {});
   };
 
   return (

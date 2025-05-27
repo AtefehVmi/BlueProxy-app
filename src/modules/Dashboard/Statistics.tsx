@@ -44,7 +44,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         includeButton
         Icon={BalanceIcon}
         title="Balance"
-        balance={isLoading ? <Loader /> : data?.user.balance ?? 0}
+        balance={isLoading ? <Loader /> : data?.user?.balance ?? 0}
       />
       <StatisticsCard
         title="Total GB consumed"
@@ -53,7 +53,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
           packagesLoading ? (
             <Loader />
           ) : (
-            `${packages?.premium_residential.used_gb.toFixed(2)} GB`
+            `${packages?.premium_residential?.used_gb?.toFixed(2)} GB`
           )
         }
         tag={packagesLoading ? <Loader /> : usedGb?.change ?? 0}
@@ -76,7 +76,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
           usedGbLoading ? (
             <Loader />
           ) : (
-            `${usedGb?.total_requests.toLocaleString() ?? 0}`
+            `${usedGb?.total_requests?.toLocaleString() ?? 0}`
           )
         }
       />
