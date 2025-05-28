@@ -7,7 +7,6 @@ import IspIcon from "public/icons/isp-small.svg";
 import DatacenterIcon from "public/icons/datacenter-small.svg";
 import ProxyDataUtilCard from "@/modules/Dashboard/ProxyDataUtilCard";
 import DataUsageCard from "@/modules/Dashboard/DataUsageCard";
-import { ROUTES } from "@/constants/routes";
 import { useState } from "react";
 
 const filterData: string[] = ["day", "week", "month"];
@@ -22,7 +21,7 @@ const DashboardContent = () => {
         <div className="mt-5 1420:mt-6 1700:mt-8">
           <ProxyCard
             bookmark
-            href={ROUTES.ROTATING_RESIDENTIAL}
+            href={"https://beyondproxy.io/products/rotating-residential"}
             Icon={RotatingIcon}
             title="Rotating Residential Proxies"
             desc="Rotate through pools of real-home IPs to stay undetected and avoid blocks."
@@ -30,7 +29,7 @@ const DashboardContent = () => {
           />
           <ProxyCard
             className="mt-5 1700:mt-8"
-            href={ROUTES.ISP}
+            href={"https://beyondproxy.io/products/isp"}
             Icon={IspIcon}
             title="ISP Proxies"
             desc="Assign static, ISP-backed IP addresses for stable, long-term connections."
@@ -42,7 +41,7 @@ const DashboardContent = () => {
           />
           <ProxyCard
             className="mt-5 1700:mt-8"
-            href={ROUTES.DATACENTER}
+            href={"https://beyondproxy.io/"}
             Icon={DatacenterIcon}
             title="Datacenter Proxies"
             desc="Leverage high-speed, low-latency IPs hosted in Tier-1 datacenters."
