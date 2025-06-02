@@ -99,6 +99,14 @@ export async function forgetPassword(payload: { email: string }): Promise<any> {
   return await instance.post("auth/forgot-password", payload);
 }
 
+export async function ResetPassword(payload: {
+  password: string;
+  confirm_password: string;
+  code: string;
+}): Promise<any> {
+  return await instance.post("auth/reset-password", payload);
+}
+
 export async function getUser(): Promise<User> {
   return await instance.get("auth/user");
 }
