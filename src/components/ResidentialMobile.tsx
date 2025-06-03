@@ -43,6 +43,7 @@ const ResidentialMobile = <T extends object>({
           const otherCells = cells.filter(
             (cell) => cell.column.id !== "action"
           );
+          console.log(otherCells);
 
           return (
             <div
@@ -52,18 +53,18 @@ const ResidentialMobile = <T extends object>({
               <div className="flex gap-9">
                 <div className="bg-grey5 dark:bg-dark-200 p-3 flex flex-col gap-2 w-1/2 rounded-md">
                   {otherCells.map((cell) => (
-                    <span
-                      key={cell.id}
-                      className="text-sm font-semibold text-grey3"
-                    >
-                      {typeof cell.column.columnDef.header === "string"
-                        ? cell.column.columnDef.header
-                        : cell.column.id}
-                    </span>
+                    <div key={cell.id} className="flex flex-col">
+                      <span className="text-xs font-medium text-grey3">
+                        {flexRender(
+                          cell.column.columnDef.header,
+                          cell.getContext() as any
+                        )}
+                      </span>
+                    </div>
                   ))}
                 </div>
 
-                <div className="flex flex-col gap-2 w-1/2 pl-4">
+                <div className="flex flex-col justify-between gap-2 w-1/2 pl-4 p-3">
                   {otherCells.map((cell) => (
                     <span
                       key={cell.id}
