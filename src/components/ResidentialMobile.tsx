@@ -50,7 +50,7 @@ const ResidentialMobile = <T extends object>({
               className="dark:border-dark-300 p-4 border-b border-grey2 last:border-b-0 rounded-lg flex flex-col gap-4"
             >
               <div className="flex gap-9">
-                <div className="bg-grey5 p-3 flex flex-col gap-2 w-1/2 rounded-md">
+                <div className="bg-grey5 dark:bg-dark-200 p-3 flex flex-col gap-2 w-1/2 rounded-md">
                   {otherCells.map((cell) => (
                     <span
                       key={cell.id}
