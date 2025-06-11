@@ -3,7 +3,6 @@
 import InputText from "@/components/InputText";
 import EmailIcon from "public/auth/mail-icon.svg";
 import LockIcon from "public/auth/lock-icon.svg";
-import Cookies from "js-cookie";
 import Button from "@/components/Button";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -27,11 +26,11 @@ const registerSchema = z
   .object({
     email: z.string().email("Invalid email address"),
     password: z.string().min(6, "Password must be at least 6 characters"),
-    confirm_password: z.string().min(6),
+    confirmPassword: z.string().min(6),
   })
-  .refine((val) => val.password === val.confirm_password, {
+  .refine((val) => val.password === val.confirmPassword, {
     message: "Passwords must match",
-    path: ["confirm_password"],
+    path: ["confirmPassword"],
   });
 
 type RegisterFormData = z.infer<typeof registerSchema>;
@@ -47,7 +46,7 @@ const SignUpPage = () => {
     formState: { errors },
     setValue,
     trigger,
-    reset,
+    setError,
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   });
@@ -72,24 +71,27 @@ const SignUpPage = () => {
   const currentTheme = resolvedTheme || theme;
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
-    try {
-      const trialCode = Cookies.get("trial");
-      const payload = {
-        email: data.email,
-        password: data.password,
-        confirm_password: data.confirm_password,
-        trial: trialCode,
-      };
-
-      const response = await registerFetch(payload);
-      localStorage.setItem("accessToken", response.accessToken);
-
-      toast.success("Account created successfully");
-      router.replace("/");
-      reset();
-    } catch (error) {
-      console.log("failed", error);
-    }
+    await registerFetch(data)
+      .then(() => {
+        localStorage.setItem("email", data.email);
+        toast.success(
+          "Account created successfully. Please check your email to activate your account."
+        );
+        router.replace("/");
+      })
+      .catch((error) => {
+        const err = error.err;
+        if (typeof err.response.data === "object") {
+          for (const key in err.response.data) {
+            if (Object.prototype.hasOwnProperty.call(data, key)) {
+              setError(key as keyof RegisterFormData, {
+                type: "server",
+                message: err.response.data[key],
+              });
+            }
+          }
+        }
+      });
   };
 
   const onGoogleLogin = async (e: React.SyntheticEvent) => {
@@ -182,14 +184,14 @@ const SignUpPage = () => {
         />
 
         <PasswordInput
-          error={!!errors.confirm_password?.message}
-          description={errors.confirm_password?.message}
+          error={!!errors.confirmPassword?.message}
+          description={errors.confirmPassword?.message}
           allocateSpaceForDescription
-          value={values.confirm_password}
-          {...register("confirm_password")}
+          value={values.confirmPassword}
+          {...register("confirmPassword")}
           onChange={({ target: { value } }) => {
-            setValue("confirm_password", value);
-            trigger("confirm_password");
+            setValue("confirmPassword", value);
+            trigger("confirmPassword");
           }}
           startAdornment={<LockIcon />}
           label="Confirm Password"

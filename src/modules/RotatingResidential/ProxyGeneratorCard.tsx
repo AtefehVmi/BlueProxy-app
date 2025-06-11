@@ -8,7 +8,11 @@ import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
 import { formatOptions, portOptions } from "@/constants/options";
 import useFetch from "@/hooks/useFetch";
-import { getResidentialCountries, residentialGenerator } from "@/services/Api";
+import {
+  getResidentialCountries,
+  // getResidentialStates,
+  residentialGenerator,
+} from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
 import React, { useEffect, useId, useState } from "react";
 import { toast } from "react-toastify";
@@ -59,6 +63,13 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     queryKey: QUERY_KEYS.RESIDENTIAL_COUNTRIES,
     queryFn: () => getResidentialCountries(),
   });
+  console.log(countries);
+
+  // const { data: states } = useQuery({
+  //   queryKey: [QUERY_KEYS.RESIDENTIAL_STATES, selectedCountry],
+  //   queryFn: () => getResidentialStates(selectedCountry),
+  //   enabled: isLoactionEnabled && selectedCountry !== "any", // only fetch when needed
+  // });
 
   const handleFormatChange = (value?: string) => {
     const newFormat = value ?? formatOptions[0].value;

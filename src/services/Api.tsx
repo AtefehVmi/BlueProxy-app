@@ -1,7 +1,6 @@
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { isServer } from "@/utils/isServer";
 import axios from "axios";
-import { toast } from "react-toastify";
 import {
   Country,
   Invoices,
@@ -15,6 +14,7 @@ import {
   User,
 } from "./models";
 import { ProductsData } from "@/constants/types";
+import { clientStorage } from "@/utils/clientStorage";
 
 if (typeof process.env.NEXT_PUBLIC_API_BASEURL === "undefined") {
   throw new Error("Base URL is NOT configured, please configure it.");
@@ -34,13 +34,19 @@ export const instance = axios.create({
 instance.interceptors.request.use(
   async function (config) {
     if (isServer()) {
+      if (process.env.NODE_ENV === "development") {
+        config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
+      }
+      // see: https://github.com/vercel/next.js/issues/49757
       const cookies = await import("next/headers");
       const headers = await cookies.headers();
       config.headers.Cookie = headers.get("Cookie");
     } else {
-      const token = localStorage.getItem("accessToken");
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+      if (process.env.NODE_ENV === "development") {
+        const token = clientStorage.getToken();
+        if (token) {
+          config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
+        }
       }
     }
 
@@ -53,42 +59,43 @@ instance.interceptors.request.use(
 
 instance.interceptors.response.use(
   function (response) {
-    if (response.status === 401) {
-      // Token expired or unauthorized, log out the user
-      localStorage.removeItem("accessToken");
-      location.replace("/sign-in");
-    }
-    if (response.status === 500) {
-      toast.error("Something unexpected happened");
-    }
-    return response.data;
+    return response;
   },
   function (error) {
-    if (error.response?.status === 401) {
-      localStorage.removeItem("accessToken");
-      location.replace("/sign-in");
-    }
     error.appError = createAppErrorMessage(error);
+
     return Promise.reject(error);
   }
 );
 
 // Auth functions
 
-export async function registerUser(payload: {
-  email: string;
-  password: string;
-  confirm_password: string;
-  campaign?: string;
-}): Promise<any> {
-  return await instance.post("auth/register", payload);
+export async function registerUser(params: any): Promise<any> {
+  const { data } = await axios.post(
+    `${process.env.NEXT_PUBLIC_API_BASEURL}/user/register/`,
+    {
+      email: params?.email,
+      password: params?.password,
+    },
+    {
+      withCredentials: true,
+    }
+  );
+  return data;
 }
 
-export async function login(payload: {
-  email: string;
-  password: string;
-}): Promise<any> {
-  return await instance.post("auth/login", payload);
+export async function login(params: any): Promise<any> {
+  const { data } = await axios.post(
+    `${process.env.NEXT_PUBLIC_API_BASEURL}/user/login/`,
+    {
+      email: params?.email,
+      password: params?.password,
+    },
+    {
+      withCredentials: true,
+    }
+  );
+  return data;
 }
 
 export async function googleLogin(): Promise<any> {
@@ -198,11 +205,13 @@ export async function getCountriesNew(product: number): Promise<Locations> {
 }
 
 export async function getResidentialCountries(): Promise<Country[]> {
-  return await instance.get("proxy/premium-resi/countries", {
-    params: {
-      type_id: 1,
-    },
-  });
+  const response = await instance.get("/proxies/residential/countries/");
+  return response.data;
+}
+
+export async function getResidentialStates(code: string): Promise<Country[]> {
+  const response = await instance.get(`/proxies/residential/countries/${code}`);
+  return response.data;
 }
 
 export async function getInvoicesData(

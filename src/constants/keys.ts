@@ -8,6 +8,7 @@ export const QUERY_KEYS = {
   INVOICES: ["invoices"],
   GENERATOR: (type: string, id: number) => ["generator", type, id],
   RESIDENTIAL_COUNTRIES: ["countries"],
+  RESIDENTIAL_STATES: ["resi_states"],
   RESIDENTIAL_GENERATOR: ["residential-generator"],
   USED_GB: ["used-gb"],
   USED_PERCENT: ["used-percent"],
