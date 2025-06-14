@@ -231,21 +231,23 @@ export async function checkCoupon(code: string): Promise<any> {
 
 export async function residentialGenerator(
   country: string = "ae",
-  type: string = "rotating",
-  port: string = "https",
-  format: number = 1,
-  qty: number = 1,
-  ttl_time: number = 0
+  city: string,
+  state: string,
+  port: string = "http|https",
+  format: string = "{hostname}:{port}:{username}:{password}",
+  rotation: string = "random",
+  quantity: number = 1,
+  lifetime: number = 0
 ): Promise<string[]> {
-  return await instance.get("proxy/premium-resi/generator", {
-    params: {
-      country,
-      type,
-      port,
-      format,
-      qty,
-      ttl_time,
-    },
+  return await instance.post("/proxies/residential/generate/", {
+    country,
+    city,
+    state,
+    port,
+    format,
+    rotation,
+    quantity,
+    lifetime,
   });
 }
 

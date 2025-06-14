@@ -18,8 +18,9 @@ import React, { useEffect, useId, useState } from "react";
 import { toast } from "react-toastify";
 
 const rotationOptions = [
-  { label: "Rotating", value: "rotating" },
+  { label: "Random", value: "random" },
   { label: "Sticky", value: "sticky" },
+  { label: "Super Sticky", value: "ssticky" },
 ];
 
 interface ProxyGeneratorCardProps {
@@ -52,26 +53,25 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   const [quantity, setQuantity] = useState<number>(1);
   const [submitData, setSubmitData] = useState<any>({
     country: "any",
-    type: "rotating",
-    port: "https",
-    format: 1,
-    qty: 1,
-    ttl_time: 0,
+    city: "any",
+    states: "any",
+    rotation: "random",
+    port: "http|https",
+    format: "{hostname}:{port}:{username}:{password}",
+    quantity: 1,
+    lifetime: 0,
   });
 
   const { data: countries } = useQuery({
     queryKey: QUERY_KEYS.RESIDENTIAL_COUNTRIES,
     queryFn: () => getResidentialCountries(),
   });
-  console.log(countries);
 
   const { data: resiStates } = useQuery({
     queryKey: [QUERY_KEYS.RESIDENTIAL_STATES, selectedCountry],
     queryFn: () => getResidentialStates(selectedCountry),
     enabled: isLoactionEnabled && selectedCountry !== "any",
   });
-
-  console.log(resiStates);
 
   const handleFormatChange = (value?: string) => {
     const newFormat = value ?? formatOptions[0].value;
@@ -145,34 +145,25 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   }, [isLoading]);
 
   const handleGenerateProxies = (e: any, initial?: boolean) => {
-    let location = "any";
-    if (selectedCountry) {
-      location = selectedCountry;
-      if (selectedState) {
-        location = `${location}_${selectedState.toLowerCase()}`;
-        if (selectedCity) {
-          location = `${location}_${selectedCity}`;
-        }
-      }
-    }
     const data = {
-      country: location,
+      country: selectedCountry,
       state: selectedState || undefined,
       city: selectedCity || undefined,
       port: selectedPort,
       rotation: selectedRotation,
-      format: Number(selectedFormat),
-      qty: quantity,
-      type: selectedRotation,
+      format: selectedFormat,
+      quantity: quantity,
     };
 
     refetch(
-      location,
-      selectedRotation,
+      selectedCountry,
+      selectedState,
+      selectedCity,
       selectedPort,
-      Number(selectedFormat),
+      selectedFormat,
+      selectedRotation,
       quantity,
-      submitData.ttl_time
+      submitData.lifetime
     )
       .then((resp) => {
         if (!initial) {
@@ -216,7 +207,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           startAdornment="Socket"
           options={portOptions}
           value={selectedPort}
-          onChange={({ value }) => setSelectedPort(value ?? "https")}
+          onChange={({ value }) => setSelectedPort(value ?? "http|https")}
           label="Port"
         />
         <Dropdown
@@ -225,7 +216,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
           label="Rotation"
           value={selectedRotation}
           options={rotationOptions}
-          onChange={({ value }) => setSelectedRotation(value ?? "rotating")}
+          onChange={({ value }) => setSelectedRotation(value ?? "random")}
         />
 
         <InputText
