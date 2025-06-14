@@ -14,7 +14,6 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getTrialDetails, getUser } from "@/services/Api";
 import Loader from "./Loader";
-import Image from "next/image";
 import HeadingDropdown from "./HeadingDropdown";
 import useDisclosure from "@/hooks/useDisclosure";
 import TopUpModal from "@/modules/TopUpModal";
@@ -74,28 +73,8 @@ const Heading = ({ className }: { className?: string }) => {
       </div>
 
       <div className="flex gap-2.5">
-        {isLoading ? (
-          <div className="bg-darkBlue w-10 h-10 rounded-full flex items-center justify-center">
-            <Loader className="w-4 h-4 text-white" />
-          </div>
-        ) : data?.user.profile_pic ? (
-          <Image
-            src={data.user.profile_pic}
-            alt="Profile Picture"
-            className="w-10 h-10 rounded-full object-cover"
-          />
-        ) : (
-          <div className="bg-darkBlue w-10 h-10 rounded-full flex items-center justify-center">
-            <TextXs className="text-white">{`${data?.user.email
-              .charAt(0)
-              .toUpperCase()}${data?.user.email
-              .charAt(1)
-              .toUpperCase()}`}</TextXs>
-          </div>
-        )}
-
         <div className="flex gap-2.5 items-center">
-          <TextSm>{isLoading ? <Loader /> : data?.user.email}</TextSm>
+          <TextSm>{isLoading ? <Loader /> : data?.email}</TextSm>
           <HeadingDropdown />
         </div>
       </div>
@@ -109,7 +88,7 @@ const Heading = ({ className }: { className?: string }) => {
           <TextXs className="text-textLightGrey">Balance</TextXs>
         </div>
         <Lines />
-        <TextXs>${isLoading ? <Loader /> : data?.user.balance}</TextXs>
+        <TextXs>${isLoading ? <Loader /> : data?.balance}</TextXs>
       </button>
 
       <Button

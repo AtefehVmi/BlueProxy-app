@@ -1,27 +1,34 @@
-type UserObject = {
-  admin: number;
-  balance: number;
-  ban: number;
-  campaign_source: string | null;
-  country: string;
-  created_at: string;
-  datacenter_orders: any[];
-  email: string;
-  email_verified_at: string | null;
-  first_name: string;
-  id: number;
-  isp_orders: any[];
-  last_login_at: string;
-  last_name: string;
-  profile_pic: string | null;
-  sneaker_orders: any[];
-  social_id: string | null;
-  social_type: string | null;
-  updated_at: string;
-};
+// type UserObject = {
+//   admin: number;
+//   balance: number;
+//   ban: number;
+//   campaign_source: string | null;
+//   country: string;
+//   created_at: string;
+//   datacenter_orders: any[];
+//   email: string;
+//   email_verified_at: string | null;
+//   first_name: string;
+//   id: number;
+//   isp_orders: any[];
+//   last_login_at: string;
+//   last_name: string;
+//   profile_pic: string | null;
+//   sneaker_orders: any[];
+//   social_id: string | null;
+//   social_type: string | null;
+//   updated_at: string;
+// };
 
 export type User = {
-  user: UserObject;
+  email: string;
+  balance: string;
+  campaign_source: string | null;
+  is_active: boolean;
+  date_joined: string;
+  email_verified: boolean;
+  purchase_count: number;
+  total_spent: string | null | number;
 };
 
 export type PremiumResiPrice = { plan: string; price: string };

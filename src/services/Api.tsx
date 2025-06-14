@@ -116,7 +116,8 @@ export async function ResetPassword(payload: {
 }
 
 export async function getUser(): Promise<User> {
-  return await instance.get("auth/user");
+  const response = await instance.get("/user/profile/");
+  return response.data;
 }
 
 export async function getProducts(): Promise<ProductsData> {

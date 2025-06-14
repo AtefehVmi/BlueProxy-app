@@ -6,7 +6,6 @@ import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getProducts, getUser } from "@/services/Api";
 import cn from "@/utils/cn";
-import { formatLastLoginDate } from "@/utils/formatDate";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
 
@@ -34,15 +33,15 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
     queryFn: () => getProducts(),
   });
 
-  const formattedLastLogin = isLoading ? (
-    <Loader />
-  ) : data?.user?.last_login_at ? (
-    formatLastLoginDate(data.user.last_login_at)
-  ) : data?.user?.created_at ? (
-    formatLastLoginDate(data?.user.created_at)
-  ) : (
-    ""
-  );
+  // const formattedLastLogin = isLoading ? (
+  //   <Loader />
+  // ) : data?.user?.last_login_at ? (
+  //   formatLastLoginDate(data.user.last_login_at)
+  // ) : data?.user?.created_at ? (
+  //   formatLastLoginDate(data?.user.created_at)
+  // ) : (
+  //   ""
+  // );
 
   return (
     <div
@@ -54,7 +53,7 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
       <div className="mb-5 1420:mb-0">
         <div className="flex flex-wrap gap-2 items-center text-sm whitespace-nowrap">
           {!title ? (
-            <h1>Welcome back, {isLoading ? <Loader /> : data?.user?.email}</h1>
+            <h1>Welcome back, {isLoading ? <Loader /> : data?.email}</h1>
           ) : (
             <h1>{title}</h1>
           )}
@@ -80,7 +79,7 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
         </div>
         {showLastLogin && (
           <TextXs className="text-textLightGrey mt-2">
-            Last logged in on {formattedLastLogin}
+            {/* Last logged in on {formattedLastLogin} */}.
           </TextXs>
         )}
       </div>

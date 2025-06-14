@@ -28,7 +28,7 @@ const Balance = () => {
         <TextXs className="text-textLightGrey">Balance</TextXs>
       </div>
       <Lines />
-      <TextXs>${isLoading ? <Loader /> : data?.user.balance}</TextXs>
+      <TextXs>${isLoading ? <Loader /> : data?.balance}</TextXs>
       <TopUpModal isOpen={isOpen} handleClose={onClose} />
     </div>
   );
