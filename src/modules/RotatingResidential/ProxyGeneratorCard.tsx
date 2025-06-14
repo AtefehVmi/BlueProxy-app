@@ -10,7 +10,7 @@ import { formatOptions, portOptions } from "@/constants/options";
 import useFetch from "@/hooks/useFetch";
 import {
   getResidentialCountries,
-  // getResidentialStates,
+  getResidentialStates,
   residentialGenerator,
 } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
@@ -65,11 +65,13 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
   });
   console.log(countries);
 
-  // const { data: states } = useQuery({
-  //   queryKey: [QUERY_KEYS.RESIDENTIAL_STATES, selectedCountry],
-  //   queryFn: () => getResidentialStates(selectedCountry),
-  //   enabled: isLoactionEnabled && selectedCountry !== "any", // only fetch when needed
-  // });
+  const { data: resiStates } = useQuery({
+    queryKey: [QUERY_KEYS.RESIDENTIAL_STATES, selectedCountry],
+    queryFn: () => getResidentialStates(selectedCountry),
+    enabled: isLoactionEnabled && selectedCountry !== "any",
+  });
+
+  console.log(resiStates);
 
   const handleFormatChange = (value?: string) => {
     const newFormat = value ?? formatOptions[0].value;
@@ -95,13 +97,10 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     }
   };
 
-  const selectedCountryData = countries?.find(
-    (country) => country.code === selectedCountry
-  );
   const stateOptions =
-    selectedCountryData?.states.map((state) => ({
+    resiStates?.states?.map((state: { name: any; code: any }) => ({
       label: state.name,
-      value: state.name,
+      value: state.code,
     })) || [];
 
   const handleStateChange = ({ value }: { value?: string }) => {
@@ -109,13 +108,14 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     setSelectedCity("");
   };
 
-  const selectedStateData = selectedCountryData?.states.find(
-    (state) => state.name === selectedState
+  const selectedStateData = resiStates?.states?.find(
+    (state: { code: string }) => state.code === selectedState
   );
+
   const cityOptions =
-    selectedStateData?.cities.map((city) => ({
+    selectedStateData?.cities?.map((city) => ({
       label: city.name,
-      value: city.name,
+      value: city.code,
     })) || [];
 
   const handleCityChange = ({ value }: { value?: string }) => {

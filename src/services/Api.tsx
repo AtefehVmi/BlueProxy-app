@@ -7,6 +7,7 @@ import {
   IspPrices,
   Locations,
   PremiumResiPrice,
+  ResiStates,
   ResTimeResponse,
   TrialStatusResponse,
   UsageChange,
@@ -209,7 +210,7 @@ export async function getResidentialCountries(): Promise<Country[]> {
   return response.data;
 }
 
-export async function getResidentialStates(code: string): Promise<Country[]> {
+export async function getResidentialStates(code: string): Promise<ResiStates> {
   const response = await instance.get(`/proxies/residential/countries/${code}`);
   return response.data;
 }

@@ -92,7 +92,23 @@ export interface State {
 export interface Country {
   code: string;
   name: string;
-  states: State[];
+}
+
+interface City {
+  name: string;
+  code: string;
+}
+
+interface ResiState {
+  name: string;
+  code: string;
+  cities?: City[];
+}
+
+export interface ResiStates {
+  codee: string;
+  name: string;
+  states: ResiState[];
 }
 
 export interface ForgetPasswordResponse {
