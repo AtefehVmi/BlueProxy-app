@@ -44,7 +44,7 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         includeButton
         Icon={BalanceIcon}
         title="Balance"
-        balance={isLoading ? <Loader /> : data?.user?.balance ?? 0}
+        balance={isLoading ? <Loader /> : data?.balance ?? 0}
       />
       <StatisticsCard
         title="Total GB consumed"

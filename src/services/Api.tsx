@@ -133,10 +133,10 @@ export async function logout() {
 
 export async function getTopUpLink(payload: {
   amount: string | number;
-  payment_method: "cryptomus" | "stripe";
+  method: "2" | "1";
 }): Promise<any> {
   // No, "balace" is NOT a typo...
-  return await instance.post("balance/add-balace", payload);
+  return await instance.post("/payment/top-up/", payload);
 }
 
 export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {

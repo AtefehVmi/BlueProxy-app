@@ -14,13 +14,13 @@ interface ModalProps {
 }
 
 const paymentOptions = [
-  { value: "cryptomus", label: "Crypto" },
-  { value: "stripe", label: "Card" },
+  { value: "2", label: "Crypto" },
+  { value: "1", label: "Card" },
 ];
 
 const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
   const [amount, setAmount] = useState(5);
-  const [paymentMethod, setPaymentMethod] = useState("stripe");
+  const [paymentMethod, setPaymentMethod] = useState("1");
 
   const { fetch, loading } = useFetch(getTopUpLink, false, {
     toastOnError: true,
@@ -31,7 +31,7 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
   };
 
   const handlePaymentMethodChange = ({ value }: { value?: string }) => {
-    setPaymentMethod(value ?? "cryptomus");
+    setPaymentMethod(value ?? "2");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -39,7 +39,7 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
     if (amount <= 4) {
       return toast.error("Minimum deposit is $4");
     }
-    fetch({ amount: amount, payment_method: paymentMethod })
+    fetch({ amount: amount, method: paymentMethod })
       .then((resp) => {
         const url = resp.url || resp?.checkout?.url;
         window.location.href = url;
