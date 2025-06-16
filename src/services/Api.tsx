@@ -228,14 +228,22 @@ export async function getResidentialStates(code: string): Promise<ResiStates> {
   return response.data;
 }
 
-export async function getInvoicesData(
-  active: boolean = true,
-  count: string | number = 10,
-  current: string | number = 0
-): Promise<Invoices> {
-  return await instance.get("invoices", {
-    params: { active, count: count ?? 10, current: current ?? 0 },
-  });
+// export async function getInvoicesData(
+//   active: boolean = true,
+//   count: string | number = 10,
+//   current: string | number = 0
+// ): Promise<Invoices> {
+//   return await instance.get("invoices", {
+//     params: { active, count: count ?? 10, current: current ?? 0 },
+//   });
+// }
+
+export async function getInvoicesData(): Promise<Invoices> {
+  return await instance.get("/payment/orders/");
+}
+
+export async function getUserOrdersGrouped(): Promise<any> {
+  return await instance.get("/payment/orders/grouped/");
 }
 
 export async function checkCoupon(code: string): Promise<any> {

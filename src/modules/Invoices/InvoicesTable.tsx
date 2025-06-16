@@ -43,8 +43,8 @@ const InvoicesTable = ({
   };
 
   const { data: invoices, isLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
-    queryFn: () => getInvoicesData(false, limit, offset),
+    queryKey: QUERY_KEYS.INVOICES,
+    queryFn: () => getInvoicesData(),
     select: (data: any) => {
       return data?.[activeType] || [];
     },
@@ -68,7 +68,7 @@ const InvoicesTable = ({
           <TextSm className="font-medium">{info.getValue()}</TextSm>
         ),
       }),
-      columnHelper.accessor("amount", {
+      columnHelper.accessor("total_amount", {
         header: () => (
           <TextXs className="text-grey3 font-semibold whitespace-nowrap">
             Amount
@@ -92,7 +92,7 @@ const InvoicesTable = ({
           return <StatusColumn value={value} />;
         },
       }),
-      columnHelper.accessor("created_at", {
+      columnHelper.accessor("created", {
         header: () => (
           <TextXs className="text-grey3 font-semibold whitespace-nowrap">
             Date
@@ -124,7 +124,7 @@ const InvoicesTable = ({
     if (type === "residential") {
       return [
         ...baseColumns.slice(0, 2),
-        columnHelper.accessor("qty", {
+        columnHelper.accessor("quantity", {
           header: () => (
             <TextXs className="text-grey3 font-semibold whitespace-nowrap">
               Quantity
@@ -134,22 +134,22 @@ const InvoicesTable = ({
             <TextSm className="font-medium">{info.getValue()}</TextSm>
           ),
         }),
-        columnHelper.accessor("coupon", {
-          header: () => (
-            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-              Coupon
-            </TextXs>
-          ),
-          cell: (info) => (
-            <TextSm className="font-medium">{info.getValue() ?? "N/A"}</TextSm>
-          ),
-        }),
+        // columnHelper.accessor("coupon", {
+        //   header: () => (
+        //     <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+        //       Coupon
+        //     </TextXs>
+        //   ),
+        //   cell: (info) => (
+        //     <TextSm className="font-medium">{info.getValue() ?? "N/A"}</TextSm>
+        //   ),
+        // }),
         ...baseColumns.slice(2),
       ];
     } else if (type === "isp") {
       return [
         ...baseColumns.slice(0, 2),
-        columnHelper.accessor("qty", {
+        columnHelper.accessor("quantity", {
           header: () => (
             <TextXs className="text-grey3 font-semibold whitespace-nowrap">
               Quantity
@@ -159,26 +159,26 @@ const InvoicesTable = ({
             <TextSm className="font-medium">{info.getValue()}</TextSm>
           ),
         }),
-        columnHelper.accessor("days", {
-          header: () => (
-            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-              Plan
-            </TextXs>
-          ),
-          cell: (info) => (
-            <TextSm className="font-medium">{info.getValue()}</TextSm>
-          ),
-        }),
-        columnHelper.accessor("coupon", {
-          header: () => (
-            <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-              Coupon
-            </TextXs>
-          ),
-          cell: (info) => (
-            <TextSm className="font-medium">{info.getValue() ?? "N/A"}</TextSm>
-          ),
-        }),
+        // columnHelper.accessor("days", {
+        //   header: () => (
+        //     <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+        //       Plan
+        //     </TextXs>
+        //   ),
+        //   cell: (info) => (
+        //     <TextSm className="font-medium">{info.getValue()}</TextSm>
+        //   ),
+        // }),
+        // columnHelper.accessor("coupon", {
+        //   header: () => (
+        //     <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+        //       Coupon
+        //     </TextXs>
+        //   ),
+        //   cell: (info) => (
+        //     <TextSm className="font-medium">{info.getValue() ?? "N/A"}</TextSm>
+        //   ),
+        // }),
         ...baseColumns.slice(2),
       ];
     }
