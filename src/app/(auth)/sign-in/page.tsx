@@ -10,7 +10,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import useFetch from "@/hooks/useFetch";
-import { googleLogin, login } from "@/services/Api";
+import { getUser, googleLogin, login } from "@/services/Api";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import LoginWithGoogle from "@/components/LoginWithGoogle";
@@ -21,6 +21,9 @@ import LogoIcon from "public/Logo-black.svg";
 import DarkLogoIcon from "public/auth-logo-dark.svg";
 import { useTheme } from "next-themes";
 import cn from "@/utils/cn";
+import { parseAsString, useQueryStates } from "nuqs";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -45,9 +48,19 @@ const SignInPage = () => {
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
+  const [{ state, code, error }] = useQueryStates({
+    state: parseAsString.withDefault(""),
+    code: parseAsString.withDefault(""),
+    error: parseAsString.withDefault(""),
+  });
 
   const { loading, fetch: loginFetch } = useFetch(login, false, {
     toastOnError: true,
+  });
+
+  const { data: user } = useQuery({
+    queryKey: QUERY_KEYS.USER,
+    queryFn: () => getUser(),
   });
 
   const { loading: googleLoading, fetch: oauthFetch } = useFetch(
@@ -84,7 +97,13 @@ const SignInPage = () => {
   const onGoogleLogin = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     try {
-      oauthFetch().then((resp) => {
+      const payload = {
+        code: code,
+        error: error,
+        state: state,
+        campaign_source: user?.campaign_source ?? "",
+      };
+      oauthFetch(payload).then((resp) => {
         toast.success("you're being redirected...");
         router.push(resp.url);
       });

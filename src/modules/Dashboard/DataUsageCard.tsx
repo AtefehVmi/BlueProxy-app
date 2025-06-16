@@ -35,7 +35,7 @@ const DataUsageCard: React.FC<Props> = ({
     queryFn: () => getUsedGb(),
   });
 
-  const tag = usedGb?.change ?? 0;
+  const tag = usedGb?.data.usedTraffic ?? 0;
 
   return (
     <Card className="h-[23.94rem] w-full">

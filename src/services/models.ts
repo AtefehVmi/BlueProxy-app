@@ -127,9 +127,12 @@ export interface ResTimeResponse {
 }
 
 export interface UsedGbResponse {
-  change: number;
-  total_bytes: number;
-  total_requests: number;
+  data: {
+    availableTraffic: number;
+    password: string;
+    username: string;
+    usedTraffic: number;
+  };
 }
 
 type Usage = {

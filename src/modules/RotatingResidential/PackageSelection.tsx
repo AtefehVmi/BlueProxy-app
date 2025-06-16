@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import CustomPlan from "./CustomPlan";
 import Packages from "./Packages";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getPremiumResiPricing } from "@/services/Api";
+import { getPremiumResiPricing, getProductss } from "@/services/Api";
 import React from "react";
 import { PackageData } from "@/constants/types";
 
@@ -23,6 +23,12 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
     queryKey: QUERY_KEYS.PREMIUM_RESI,
     queryFn: () => getPremiumResiPricing(),
   });
+
+  const { data: p } = useQuery({
+    queryKey: ["pro"],
+    queryFn: () => getProductss(),
+  });
+  console.log(p);
 
   const pricePerGB = data?.length ? parseFloat(data[0].price) : 3;
 

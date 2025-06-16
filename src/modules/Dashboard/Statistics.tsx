@@ -9,7 +9,7 @@ import cn from "@/utils/cn";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getProducts, getUsedGb, getUser } from "@/services/Api";
+import { getUsedGb, getUser } from "@/services/Api";
 import Loader from "@/components/Loader";
 
 interface StatisticsProps {
@@ -26,11 +26,6 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   const { data: usedGb, isLoading: usedGbLoading } = useQuery({
     queryKey: [...QUERY_KEYS.USED_GB],
     queryFn: () => getUsedGb(),
-  });
-
-  const { data: packages, isLoading: packagesLoading } = useQuery({
-    queryKey: QUERY_KEYS.PACKAGES,
-    queryFn: () => getProducts(),
   });
 
   return (
@@ -50,10 +45,10 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         title="Total GB consumed"
         Icon={ConsumedGBIcon}
         desc={
-          packagesLoading ? (
+          usedGbLoading ? (
             <Loader />
           ) : (
-            `${packages?.premium_residential?.used_gb?.toFixed(2)} GB`
+            `${usedGb?.data?.usedTraffic?.toFixed(2)} GB`
           )
         }
       />
@@ -61,10 +56,10 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         title="Total GB left"
         Icon={LeftGBIcon}
         desc={
-          packagesLoading ? (
+          usedGbLoading ? (
             <Loader />
           ) : (
-            `${packages?.premium_residential?.available_gb ?? 0} GB`
+            `${usedGb?.data?.availableTraffic ?? 0} GB`
           )
         }
       />
@@ -75,7 +70,8 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
           usedGbLoading ? (
             <Loader />
           ) : (
-            `${usedGb?.total_requests?.toLocaleString() ?? 0}`
+            // `${usedGb?.total_requests?.toLocaleString() ?? 0}`
+            0
           )
         }
       />

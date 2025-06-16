@@ -99,20 +99,28 @@ export async function login(params: any): Promise<any> {
   return data;
 }
 
-export async function googleLogin(): Promise<any> {
-  return await instance.get("auth/google");
+export async function googleLogin(payload: {
+  state: string;
+  code: string;
+  error: string;
+  campaign_source: string;
+}): Promise<any> {
+  return await instance.post("user/oauth2/login/", payload);
 }
 
-export async function forgetPassword(payload: { email: string }): Promise<any> {
-  return await instance.post("auth/forgot-password", payload);
+export async function forgetPassword(payload: {
+  email: string;
+  token: string;
+}): Promise<any> {
+  return await instance.post("/user/forgot/", payload);
 }
 
 export async function ResetPassword(payload: {
   password: string;
-  confirm_password: string;
-  code: string;
+  token: string;
+  captcha: string;
 }): Promise<any> {
-  return await instance.post("auth/reset-password", payload);
+  return await instance.post("/user/reset-password/", payload);
 }
 
 export async function getUser(): Promise<User> {
@@ -143,11 +151,15 @@ export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {
   return await instance.get("proxy/premium-resi/prices");
 }
 
+export async function getProductss(): Promise<any> {
+  return await instance.get("/core/proxies/active/");
+}
+
 export async function createPremiumResiOrder(payload: {
   bandwidth: string;
   coupon: string;
 }) {
-  return await instance.post("proxy/premium-resi/create-order", payload);
+  return await instance.post("/proxies/residential/estimate/", payload);
 }
 
 export async function getIspPricing(): Promise<IspPrices> {
@@ -269,13 +281,13 @@ export async function getOrderData(
 }
 
 export async function getUsedGb(span?: string): Promise<UsedGbResponse> {
-  return await instance.get("proxy/premium-resi/usage", {
+  return await instance.get("/proxies/residential/traffic/", {
     params: { span },
   });
 }
 
 export async function getUsageChange(span: string): Promise<UsageChange> {
-  return await instance.get("proxy/premium-resi/usage-series", {
+  return await instance.get("/proxies/residential/usage/", {
     params: { span },
   });
 }

@@ -17,6 +17,7 @@ import DarkLogoIcon from "public/auth-logo-dark.svg";
 import { useTheme } from "next-themes";
 import cn from "@/utils/cn";
 import { useEffect, useState } from "react";
+import { clientStorage } from "@/utils/clientStorage";
 
 const changePassSchema = z.object({
   email: z.string().email("Email must be a valid email address"),
@@ -52,9 +53,12 @@ const ForgotPass = () => {
   const currentTheme = resolvedTheme || theme;
 
   const onSubmit: SubmitHandler<ForgetEmailData> = async (data) => {
+    const token = clientStorage.getToken();
+
     try {
       const payload = {
         email: data.email,
+        token: token,
       };
 
       const res = await forgetPassFetch(payload);

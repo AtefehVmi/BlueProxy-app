@@ -11,12 +11,13 @@ import Link from "next/link";
 import { ResetPassword } from "@/services/Api";
 import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import LogoIcon from "public/Logo-black.svg";
 import DarkLogoIcon from "public/auth-logo-dark.svg";
 import { useTheme } from "next-themes";
 import cn from "@/utils/cn";
 import { useEffect, useState } from "react";
+import { useQueryState } from "nuqs";
 
 const changePassSchema = z
   .object({
@@ -38,7 +39,7 @@ const ForgotPass = () => {
   const router = useRouter();
   const { theme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const searchParams = useSearchParams();
+  const [token] = useQueryState("token");
 
   const {
     watch,
@@ -62,8 +63,8 @@ const ForgotPass = () => {
     try {
       const payload = {
         password: data.password,
-        confirm_password: data.confirm_password,
-        code: searchParams.get("code"),
+        captcha: "",
+        token,
       };
 
       const res = await resetPassFetch(payload);
