@@ -43,8 +43,8 @@ const InvoicesTable = ({
   };
 
   const { data: invoices, isLoading } = useQuery({
-    queryKey: QUERY_KEYS.INVOICES,
-    queryFn: () => getInvoicesData(),
+    queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
+    queryFn: () => getInvoicesData(false, limit, offset),
     select: (data: any) => {
       return data?.[activeType] || [];
     },

@@ -28,7 +28,7 @@ const AutoRenewToggle = ({
     }
     const val = isOpen;
     onToggle();
-    fetch(id, !val)
+    fetch(id)
       .then(() => {
         toast.success("Auto extend changed successfully.");
       })

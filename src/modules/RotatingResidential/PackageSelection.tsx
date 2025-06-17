@@ -25,7 +25,7 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
   });
 
   const { data: p } = useQuery({
-    queryKey: ["pro"],
+    queryKey: QUERY_KEYS.PRODUCTS,
     queryFn: () => getProductss(),
   });
   console.log(p);

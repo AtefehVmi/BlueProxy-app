@@ -152,7 +152,7 @@ export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {
 }
 
 export async function getProductss(): Promise<any> {
-  return await instance.get("/core/proxies/active/");
+  return await instance.get("/core/proxies/products/");
 }
 
 export async function createPremiumResiOrder(payload: {
@@ -184,10 +184,9 @@ export async function extendOrder(type: string, id: number, plan_id?: number) {
   });
 }
 
-export async function toggleExtend(id: number, auto_extend: boolean) {
-  return await instance.post(`invoices/toggle-extend`, {
-    order_id: id,
-    auto_extend,
+export async function toggleExtend(id: number) {
+  return await instance.post(`/payment/orders/${id}/auto-renew`, {
+    id: id,
   });
 }
 
@@ -238,16 +237,27 @@ export async function getResidentialStates(code: string): Promise<ResiStates> {
 //   });
 // }
 
-export async function getInvoicesData(): Promise<Invoices> {
-  return await instance.get("/payment/orders/");
+export async function getInvoicesData(
+  active: boolean = true,
+  count: string | number = 10,
+  current: string | number = 0
+): Promise<Invoices> {
+  return await instance.get("/payment/orders/", {
+    params: { active, count: count ?? 10, current: current ?? 0 },
+  });
 }
 
 export async function getUserOrdersGrouped(): Promise<any> {
   return await instance.get("/payment/orders/grouped/");
 }
 
-export async function checkCoupon(code: string): Promise<any> {
-  return await instance.get("balance/coupon", { params: { code } });
+export async function checkCoupon(
+  code: string,
+  product_id: string
+): Promise<any> {
+  return await instance.get("/payment/coupon/", {
+    params: { code, product_id },
+  });
 }
 
 export async function residentialGenerator(
