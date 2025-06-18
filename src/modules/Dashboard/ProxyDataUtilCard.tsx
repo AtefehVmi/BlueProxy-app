@@ -30,7 +30,7 @@ const ProxyDataUtilCard = () => {
     queryKey: QUERY_KEYS.GROUPED_DATA,
     queryFn: () => getUserOrdersGrouped(),
   });
-  console.log(grouped);
+  console.log("grouped", grouped);
 
   return (
     <Card className="w-full h-[21.06rem]">

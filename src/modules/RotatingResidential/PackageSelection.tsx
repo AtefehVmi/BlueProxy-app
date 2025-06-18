@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import CustomPlan from "./CustomPlan";
 import Packages from "./Packages";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getPremiumResiPricing, getProductss } from "@/services/Api";
+import { getProductss } from "@/services/Api";
 import React from "react";
 import { PackageData } from "@/constants/types";
 
@@ -20,17 +20,17 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
   className,
 }) => {
   const { data } = useQuery({
-    queryKey: QUERY_KEYS.PREMIUM_RESI,
-    queryFn: () => getPremiumResiPricing(),
-  });
-
-  const { data: p } = useQuery({
-    queryKey: QUERY_KEYS.PRODUCTS,
+    queryKey: QUERY_KEYS.RESI_PRODUCTS,
     queryFn: () => getProductss(),
+    select: (response) => {
+      const products = response.data;
+      return products.find((item: any) => item.name === "Residential Proxy");
+    },
   });
-  console.log(p);
 
-  const pricePerGB = data?.length ? parseFloat(data[0].price) : 3;
+  console.log("plans", data?.plans);
+
+  const pricePerGB = data?.plans?.[0]?.ppu ? parseFloat(data.plans[0].ppu) : 3;
 
   const handleSelectPackage = (packageData: PackageData | null) => {
     onSelectPackage(packageData);

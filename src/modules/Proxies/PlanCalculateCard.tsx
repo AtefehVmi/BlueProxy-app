@@ -49,17 +49,15 @@ const PlanCalculateCard: React.FC<Props> = ({
       <div>
         <div className="mt-5 grid grid-cols-1 xl:grid-cols-2 1900:grid-cols-4 gap-2">
           {!pricing && <Loader />}
-          {pricing?.map(
-            (plan: { plan: string; price: number; plan_id: number }) => (
-              <PlanCard
-                key={plan.plan_id}
-                setSelectedDay={() => setSelectedPlanID(plan.plan_id)}
-                isChecked={selectedPlanID === plan.plan_id}
-                day={plan.plan}
-                price={plan.price}
-              />
-            )
-          )}
+          {pricing?.map((plan: { name: string; ppu: number; id: number }) => (
+            <PlanCard
+              key={plan.id}
+              setSelectedDay={() => setSelectedPlanID(plan.id)}
+              isChecked={selectedPlanID === plan.id}
+              day={plan.name}
+              price={plan.ppu}
+            />
+          ))}
         </div>
 
         <div className="mt-5 grid grid-cols-1 xl:grid-cols-3 gap-4">

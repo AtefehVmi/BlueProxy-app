@@ -259,7 +259,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
                 <div className="flex justify-between items-center mt-2.5">
                   <TextSm className="font-medium text-grey3">Plan</TextSm>
-                  <TextSm className="font-medium">{pricing.plan}</TextSm>
+                  <TextSm className="font-medium">{pricing.name}</TextSm>
                 </div>
 
                 <div className="flex justify-between items-center mt-2.5">
@@ -284,10 +284,10 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                   </TextSm>
                   <TextSm className="font-medium">
                     $
-                    {pricing?.price
+                    {pricing?.ppu
                       ? (
-                          pricing.price -
-                          (pricing.price * couponDiscount) / 100
+                          pricing.ppu -
+                          (pricing.ppu * couponDiscount) / 100
                         ).toFixed(2)
                       : "0.00"}
                   </TextSm>

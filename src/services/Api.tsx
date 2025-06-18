@@ -283,7 +283,7 @@ export async function residentialGenerator(
 }
 
 export async function changeResidentialCredentials(password: string) {
-  return await instance.post("/proxy/premium-resi/change-credentials", {
+  return await instance.post("/proxies/residential/credentials/", {
     password: password,
   });
 }

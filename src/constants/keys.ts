@@ -16,5 +16,5 @@ export const QUERY_KEYS = {
   USAGE_CHANGE: ["usage-change"],
   TRIAL_DETAILS: ["trial_details"],
   GROUPED_DATA: ["user_grouped_data"],
-  PRODUCTS: ["products"],
+  RESI_PRODUCTS: ["resi-products"],
 };

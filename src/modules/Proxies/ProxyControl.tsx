@@ -50,7 +50,7 @@ const ProxyControl: React.FC<Props> = ({
   useEffect(() => {
     if (Array.isArray(pricing)) {
       setSelectedPlan(pricing[0]);
-      setSelectedPlanID(pricing[0].plan_id);
+      setSelectedPlanID(pricing[0].id);
     }
   }, [pricing]);
 
@@ -65,7 +65,7 @@ const ProxyControl: React.FC<Props> = ({
       })) || [];
 
   useEffect(() => {
-    const plan = pricing?.find((plan: any) => plan.plan_id === selectedPlanID);
+    const plan = pricing?.find((plan: any) => plan.id === selectedPlanID);
     if (plan) {
       setSelectedPlan(plan);
     }
@@ -73,7 +73,7 @@ const ProxyControl: React.FC<Props> = ({
 
   useEffect(() => {
     if (selectedPlan) {
-      setPrice(quantity * Number(selectedPlan.price));
+      setPrice(quantity * Number(selectedPlan.ppu));
     }
   }, [quantity, selectedPlan]);
 
