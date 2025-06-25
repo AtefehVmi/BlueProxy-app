@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Invoices, InvoicesProps } from "@/services/models";
+import { InvoicesProps } from "@/services/models";
 import StatusColumn from "@/components/Cells/StatusColumn";
 import AutoRenewToggle from "./AutoRenewToggle";
 import ProxiesOptions from "./ProxiesOptions";
@@ -20,9 +20,11 @@ const columnHelper = createColumnHelper<InvoicesProps>();
 const HistoryTable = ({
   className,
   type,
+  id,
 }: {
   className?: string;
   type: "isp" | "datacenter";
+  id: 1 | 2;
 }) => {
   const [selectedRow, setSelectedRow] = useState<InvoicesProps>();
 
@@ -33,10 +35,11 @@ const HistoryTable = ({
   const offset = 0;
 
   const { data: invoices, isLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.INVOICES, limit, offset, type],
+    queryKey: [...QUERY_KEYS.INVOICES, limit, offset, id],
     queryFn: () => getInvoicesData(true, limit, offset),
-    select: (data: Invoices) => {
-      return data?.[type] || [];
+    select: (res) => {
+      const allInvoices = res?.data ?? [];
+      return allInvoices.filter((invoice: any) => invoice.id === id);
     },
   });
 
@@ -47,7 +50,7 @@ const HistoryTable = ({
 
     const newParams = new URLSearchParams(params.toString());
     newParams.set("id", selectedRow.payment_id);
-    newParams.set("order_id", selectedRow.proxy_id.toString());
+    newParams.set("order_id", selectedRow.id.toString());
     router.replace(`?${newParams.toString()}`);
   }, [selectedRow]);
 
@@ -90,7 +93,7 @@ const HistoryTable = ({
         return <StatusColumn value={value} />;
       },
     }),
-    columnHelper.accessor("created_at", {
+    columnHelper.accessor("created", {
       meta: {
         className: "hidden 1700:table-cell",
       },

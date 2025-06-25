@@ -6,9 +6,9 @@ import cn from "@/utils/cn";
 import SearchIcon from "public/icons/search-md.svg";
 
 const tabs = [
-  { id: "residential", header: "Residential" },
-  { id: "isp", header: "ISP" },
-  { id: "topup", header: "Balance Top Up" },
+  { id: "0", header: "Residential" },
+  { id: "1", header: "ISP" },
+  { id: "2", header: "Balance Top Up" },
 ];
 
 interface InvoicesTableHeadingProps {

@@ -83,7 +83,9 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
   const handleCouponCheck = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    fetchCheckCoupon(coupon)
+    const product_id = type === "residential" ? 1 : 2;
+    const code = coupon;
+    fetchCheckCoupon(code, product_id)
       .then((resp) => {
         if (setCouponCode) {
           setCouponCode(coupon);
@@ -120,7 +122,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
     try {
       const payload = {
-        bandwidth: selectedPackage.traffic,
+        quantity: Number(selectedPackage.traffic),
         coupon: coupon,
       };
 

@@ -3,12 +3,8 @@ import Modal from "@/components/Modal";
 import TextSm from "@/components/Typography/TextSm";
 import { QUERY_KEYS } from "@/constants/keys";
 import useFetch from "@/hooks/useFetch";
-import {
-  extendOrder,
-  getDatacenterPricing,
-  getIspPricing,
-} from "@/services/Api";
-import { InvoicesProps, IspPrice } from "@/services/models";
+import { extendOrder, getProductss } from "@/services/Api";
+import { InvoicesProps } from "@/services/models";
 import cn from "@/utils/cn";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
@@ -32,37 +28,51 @@ const ExtendConfirmation = ({
   className,
 }: ModalProps) => {
   const queryClient = useQueryClient();
-  const [selectedPlan, setSelectedPlan] = useState<IspPrice>();
+  const [selectedPlan, setSelectedPlan] = useState<any>();
+  const [selectedPlanID, setSelectedPlanID] = useState<number | null>(null);
 
   const { loading: extendLoading, fetch: extendFetch } = useFetch(
     extendOrder,
     false,
     { toastOnError: true }
   );
+  console.log("data", data);
+  const isIspRoute = type === "isp";
 
   const { data: pricing, isLoading } = useQuery({
-    queryKey:
-      type === "isp" ? QUERY_KEYS.ISP_PROXY : QUERY_KEYS.DATACENTER_PROXY,
-    queryFn: type === "isp" ? getIspPricing : getDatacenterPricing,
+    queryKey: isIspRoute ? QUERY_KEYS.ISP_PROXY : QUERY_KEYS.DATACENTER_PROXY,
+    queryFn: () => getProductss(),
+    select: (response) => {
+      const products = response.data;
+      return products.find((p: any) =>
+        isIspRoute
+          ? p.name === "Static Residential"
+          : p.name === "Static Datacenter"
+      );
+    },
   });
+  console.log(pricing);
 
   useEffect(() => {
     if (pricing) {
       setSelectedPlan(
-        pricing.find(
-          (price) => price.plan.toLowerCase() === data.days,
+        pricing?.plans?.find(
+          (price: any) => price.name.toLowerCase() === data.days,
           pricing[0]
         )
+      );
+      setSelectedPlanID(
+        pricing?.plans?.find((price: any) => price.id === data.id, pricing[0])
       );
     }
   }, [pricing]);
 
   const handlePlanChange = (plan: string) => {
-    setSelectedPlan(pricing?.find((price) => price.plan === plan));
+    setSelectedPlan(pricing?.plans?.find((price: any) => price.name === plan));
   };
 
   const handleConfirm = () => {
-    extendFetch(type, data.id, selectedPlan?.plan_id).then(() => {
+    extendFetch(type, data.id, selectedPlan?.id).then(() => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
@@ -74,13 +84,15 @@ const ExtendConfirmation = ({
     });
   };
 
-  const days = parseInt((selectedPlan?.plan ?? data?.days)!.split(" ")[0] ?? 0);
+  const days = parseInt(
+    (selectedPlan?.plan ?? data?.created)!.split(" ")[0] ?? 0
+  );
   const adjustedExpireAt = !isNaN(days)
     ? new Date(new Date(data.expire_at).getTime() + days * 86400000)
     : new Date(data.expire_at);
 
   const newTotalPrice = selectedPlan
-    ? (+selectedPlan?.price * (data?.qty ?? 1)).toFixed(2)
+    ? (+selectedPlan?.price * (data?.quantity ?? 1)).toFixed(2)
     : data.amount;
 
   return (
@@ -95,26 +107,28 @@ const ExtendConfirmation = ({
       <div className="w-full h-px border border-[#DADADA52] dark:border-border-dark-200"></div>
       <div className="flex flex-col gap-2">
         {isLoading && <Loader />}
-        {pricing?.map((plan) => (
-          <PlanCard
-            key={plan.plan_id}
-            day={plan.plan}
-            price={+plan.price}
-            isChecked={selectedPlan?.plan === plan.plan}
-            setSelectedDay={handlePlanChange}
-          />
-        ))}
+        {pricing?.plans?.map(
+          (plan: { name: string; ppu: number; id: number }) => (
+            <PlanCard
+              key={plan.id}
+              day={plan.name}
+              price={+plan.ppu}
+              isChecked={selectedPlanID === plan.id}
+              setSelectedDay={handlePlanChange}
+            />
+          )
+        )}
       </div>
       <div className="z-20 flex flex-col px-6 py-4 pb-8 bg-[#F7F7F8] dark:bg-dark-200 text-foreground rounded relative overflow-hidden">
         <React.Fragment>
           <div className="flex-1">
             <div className="flex justify-between items-center">
               <TextSm className="font-medium text-grey3">Plan</TextSm>
-              <TextSm className="font-medium">{selectedPlan?.plan}</TextSm>
+              <TextSm className="font-medium">{selectedPlan?.name}</TextSm>
             </div>
             <div className="flex justify-between items-center mt-2.5">
               <TextSm className="font-medium text-grey3">Quantity</TextSm>
-              <TextSm className="font-medium">{data.qty}</TextSm>
+              <TextSm className="font-medium">{data.quantity}</TextSm>
             </div>
             <div className="flex justify-between items-center mt-2.5">
               <TextSm className="font-medium text-grey3">Total Price</TextSm>

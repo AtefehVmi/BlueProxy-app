@@ -133,15 +133,15 @@ export async function getProducts(): Promise<ProductsData> {
 }
 
 export async function logout() {
-  const resp = await instance.post("auth/logout");
+  const resp = await instance.post("/user/logout/");
   localStorage.removeItem("accessToken");
   window.location.href = "/";
   return resp;
 }
 
 export async function getTopUpLink(payload: {
-  amount: string | number;
-  method: "2" | "1";
+  amount: number;
+  method: 2 | 1;
 }): Promise<any> {
   // No, "balace" is NOT a typo...
   return await instance.post("/payment/top-up/", payload);
@@ -156,7 +156,7 @@ export async function getProductss(): Promise<any> {
 }
 
 export async function createPremiumResiOrder(payload: {
-  bandwidth: string;
+  quantity: number;
   coupon: string;
 }) {
   return await instance.post("/proxies/residential/estimate/", payload);
@@ -167,14 +167,25 @@ export async function getIspPricing(): Promise<IspPrices> {
 }
 
 export async function createIspOrder(payload: {
-  click: boolean;
-  plan_name: string;
-  location_id: string;
-  location_name: string;
-  qty: number;
+  plan: string;
+  location: string;
+  country: string;
+  quantity: number;
   coupon: string;
+  product: number;
 }) {
-  return await instance.post("proxy/isp/create-order", payload);
+  return await instance.post("/payment/proxies/purchase/", payload);
+}
+
+export async function createOrder(payload: {
+  plan: string;
+  location: string;
+  country: string;
+  quantity: number;
+  coupon: string;
+  product: number;
+}) {
+  return await instance.post("/payment/proxies/purchase/", payload);
 }
 
 export async function extendOrder(type: string, id: number, plan_id?: number) {
@@ -213,8 +224,8 @@ export async function getCountries(): Promise<Locations> {
   });
 }
 
-export async function getCountriesNew(product: number): Promise<Locations> {
-  return await instance.get(`${product}/countries`);
+export async function getCountriesNew(id: number): Promise<Locations> {
+  return await instance.get(`/core/proxies/products/${id}`);
 }
 
 export async function getResidentialCountries(): Promise<Country[]> {
@@ -253,7 +264,7 @@ export async function getUserOrdersGrouped(): Promise<any> {
 
 export async function checkCoupon(
   code: string,
-  product_id: string
+  product_id: number
 ): Promise<any> {
   return await instance.get("/payment/coupon/", {
     params: { code, product_id },
@@ -262,8 +273,8 @@ export async function checkCoupon(
 
 export async function residentialGenerator(
   country: string = "ae",
-  city: string,
-  state: string,
+  city: string = "",
+  state: string = "",
   port: string = "http|https",
   format: string = "{hostname}:{port}:{username}:{password}",
   rotation: string = "random",
@@ -305,7 +316,7 @@ export async function getUsedGb(span?: string): Promise<UsedGbResponse> {
 }
 
 export async function getUsageChange(span: string): Promise<UsageChange> {
-  return await instance.get("/proxies/residential/usage/", {
+  return await instance.get("/proxies/residential/usage-series", {
     params: { span },
   });
 }

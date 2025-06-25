@@ -2,11 +2,7 @@
 
 import { QUERY_KEYS } from "@/constants/keys";
 import ProxyControl from "./ProxyControl";
-import {
-  createDatacenterOrder,
-  createIspOrder,
-  getProductss,
-} from "@/services/Api";
+import { createOrder, getProductss } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
 
 const Order = ({ type }: { type: "isp" | "datacenter" }) => {
@@ -27,9 +23,9 @@ const Order = ({ type }: { type: "isp" | "datacenter" }) => {
 
   return (
     <ProxyControl
-      createProxyOrder={isIspRoute ? createIspOrder : createDatacenterOrder}
+      createProxyOrder={createOrder}
       pricing={pricing?.plans}
-      productId={isIspRoute ? 9 : 3}
+      productId={isIspRoute ? 2 : 3}
       min={isIspRoute ? 1 : 5}
     />
   );

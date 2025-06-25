@@ -60,7 +60,7 @@ export type TrialStatusResponse = {
   trial_code: string | null;
 };
 
-export type Locations = Location[];
+export type Locations = { data: { locations: Location[] } };
 
 export interface InvoicesProps {
   id: number;
@@ -70,15 +70,16 @@ export interface InvoicesProps {
   amount: number;
   status: string;
   auto_extend: boolean;
-  created_at: string;
+  created: string;
   location?: string;
   expire_at: string;
   days?: string;
-  qty?: number;
+  quantity?: number;
   proxies?: any[];
 }
 
 export interface Invoices {
+  data: never[];
   residential: InvoicesProps[];
   datacenter: InvoicesProps[];
   isp: InvoicesProps[];

@@ -34,18 +34,17 @@ const ProxyControl: React.FC<Props> = ({
   const [selectedPlanID, setSelectedPlanID] = useState<number | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
   const [locationID, setLocationID] = useState<number | null>(null);
-  const [payloadData, setPayloadData] = useState<{
-    location_name?: string | null;
-  }>({});
-  const [coupon, setCoupon] = useState<string | null>(null);
+  const [locationName, setLocationName] = useState<string | null>(null);
+  const [coupon, setCoupon] = useState<string | null>("");
   const [quantity, setQuantity] = useState<number>(min);
 
   const router = useRouter();
 
-  const { data: locations } = useQuery({
+  const { data: location } = useQuery({
     queryKey: [...QUERY_KEYS.LOCATIONS, productId],
     queryFn: () => getCountriesNew(productId),
   });
+  console.log(location);
 
   useEffect(() => {
     if (Array.isArray(pricing)) {
@@ -57,7 +56,7 @@ const ProxyControl: React.FC<Props> = ({
   const queryClient = useQueryClient();
 
   const locationOptions =
-    locations
+    location?.data?.locations
       ?.filter((location) => !location.out_of_stock)
       .map((location) => ({
         label: location.name,
@@ -77,10 +76,6 @@ const ProxyControl: React.FC<Props> = ({
     }
   }, [quantity, selectedPlan]);
 
-  const updatePayload = (key: string, value?: string | number | null) => {
-    setPayloadData((prev) => ({ ...prev, [key]: value }));
-  };
-
   const onSubmit = async () => {
     if (!locationID || !selectedPlan) {
       toast.error("Please select both a location and a plan.");
@@ -88,12 +83,12 @@ const ProxyControl: React.FC<Props> = ({
     }
 
     const data = {
-      plan_name: selectedPlan.plan,
-      location_id: locationID,
-      qty: quantity,
+      plan: selectedPlan.id,
+      product: productId,
+      location: locationID,
+      country: locationName,
+      quantity: quantity,
       coupon: coupon,
-      click: true,
-      ...payloadData,
     };
 
     try {
@@ -118,13 +113,14 @@ const ProxyControl: React.FC<Props> = ({
     <div className="h-full">
       <div className="grid grid-cols-12 gap-6 mt-10">
         <PlanCalculateCard
+          locationList={location?.data?.locations || []}
           pricing={pricing}
           locationOptions={locationOptions}
           quantity={quantity}
           setQuantity={setQuantity}
           locationID={locationID}
-          setData={updatePayload}
           setLocationID={setLocationID}
+          setLocationName={setLocationName}
           selectedPlanID={selectedPlanID}
           setSelectedPlanID={setSelectedPlanID}
           setPrice={setPrice}

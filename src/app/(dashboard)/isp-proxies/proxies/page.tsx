@@ -31,7 +31,7 @@ const ISPProxies = () => {
         />
       </div>
 
-      <PurchaseControlPanel type="isp" />
+      <PurchaseControlPanel id={1} type="isp" />
     </div>
   );
 };

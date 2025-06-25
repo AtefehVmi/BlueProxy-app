@@ -19,12 +19,13 @@ type Props = {
   selectedPlanID: number | null;
   setSelectedPlanID: (id: number | null) => void;
   setLocationID: (location: number | null) => void;
+  setLocationName: (location: string | null) => void;
   locationID: number | null;
-  setData: (key: string, value?: string | number | null) => void;
   quantity: number;
   setQuantity: (q: number) => void;
   locationOptions: LocationOption[];
   pricing: any;
+  locationList: any[];
 };
 
 const PlanCalculateCard: React.FC<Props> = ({
@@ -32,10 +33,11 @@ const PlanCalculateCard: React.FC<Props> = ({
   selectedPlanID,
   setSelectedPlanID,
   setLocationID,
+  setLocationName,
   locationID,
-  setData,
   quantity,
   setQuantity,
+  locationList,
   locationOptions,
   pricing,
 }) => {
@@ -62,9 +64,11 @@ const PlanCalculateCard: React.FC<Props> = ({
 
         <div className="mt-5 grid grid-cols-1 xl:grid-cols-3 gap-4">
           <Dropdown
-            onChange={({ option, value }) => {
+            onChange={({ value }) => {
               setLocationID(value ?? null);
-              setData("location_name", option?.label);
+
+              const selectedLoc = locationList.find((loc) => loc.id === value);
+              setLocationName(selectedLoc?.name ?? null);
             }}
             options={locationOptions}
             label="Select Region"

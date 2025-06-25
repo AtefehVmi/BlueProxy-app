@@ -27,7 +27,7 @@ const InvoicesTable = ({
   className?: string;
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeType, setActiveType] = useState(tab ?? "residential");
+  const [activeType, setActiveType] = useState(tab ?? 0);
 
   const params = useSearchParams();
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
@@ -39,14 +39,15 @@ const InvoicesTable = ({
     const urlParams = new URLSearchParams();
     urlParams.set("tab", name);
     router.replace(`?${urlParams.toString()}`);
-    setActiveType(name);
+    const selectedType = name === "residential" ? 0 : 1;
+    setActiveType(selectedType);
   };
 
   const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
     queryFn: () => getInvoicesData(false, limit, offset),
     select: (data: any) => {
-      return data?.[activeType] || [];
+      return data?.data?.[activeType] || [];
     },
   });
 
@@ -186,12 +187,12 @@ const InvoicesTable = ({
     return baseColumns;
   };
 
-  const columns = getColumns(activeType);
+  const columns = getColumns(activeType.toString());
 
   return (
     <Card className={cn("rounded-10 pt-0 pb-6 px-0 flex flex-col", className)}>
       <InvoicesTableHeading
-        activeCategory={activeType}
+        activeCategory={activeType.toString()}
         setActiveCategory={changeTab}
         setSearchTerm={setSearchTerm}
         className={cn(
