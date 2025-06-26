@@ -9,7 +9,7 @@ import cn from "@/utils/cn";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getUsedGb, getUser } from "@/services/Api";
+import { getUsage, getUsedGb, getUser } from "@/services/Api";
 import Loader from "@/components/Loader";
 
 interface StatisticsProps {
@@ -26,6 +26,11 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
   const { data: usedGb, isLoading: usedGbLoading } = useQuery({
     queryKey: [...QUERY_KEYS.USED_GB],
     queryFn: () => getUsedGb(),
+  });
+
+  const { data: usage, isLoading: usageLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.USAGE],
+    queryFn: () => getUsage(),
   });
 
   return (
@@ -45,33 +50,24 @@ const Statistics: React.FC<StatisticsProps> = ({ className }) => {
         title="Total GB consumed"
         Icon={ConsumedGBIcon}
         desc={
-          usedGbLoading ? (
-            <Loader />
-          ) : (
-            `${usedGb?.data?.usedTraffic?.toFixed(2)} GB`
-          )
+          usedGbLoading ? <Loader /> : `${usedGb?.usedTraffic?.toFixed(2)} GB`
         }
       />
       <StatisticsCard
         title="Total GB left"
         Icon={LeftGBIcon}
         desc={
-          usedGbLoading ? (
-            <Loader />
-          ) : (
-            `${usedGb?.data?.availableTraffic ?? 0} GB`
-          )
+          usedGbLoading ? <Loader /> : `${usedGb?.availableTraffic ?? 0} GB`
         }
       />
       <StatisticsCard
         title="Total Requests"
         Icon={ResponseTimeIcon}
         desc={
-          usedGbLoading ? (
+          usageLoading ? (
             <Loader />
           ) : (
-            // `${usedGb?.total_requests?.toLocaleString() ?? 0}`
-            0
+            `${usage?.total_requests?.toLocaleString() ?? 0}`
           )
         }
       />

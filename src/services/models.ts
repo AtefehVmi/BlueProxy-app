@@ -29,6 +29,7 @@ export type User = {
   email_verified: boolean;
   purchase_count: number;
   total_spent: string | null | number;
+  last_login: string;
 };
 
 export type PremiumResiPrice = { plan: string; price: string };
@@ -128,19 +129,18 @@ export interface ResTimeResponse {
 }
 
 export interface UsedGbResponse {
-  data: {
-    availableTraffic: number;
-    password: string;
-    username: string;
-    usedTraffic: number;
-  };
+  availableTraffic: number;
+  password: string;
+  username: string;
+  usedTraffic: number;
 }
 
-type Usage = {
+export type Usage = {
   bytes: number;
   total_requests: number;
   timestamp: string;
 };
+
 export interface UsageChange {
   span: "month" | "day" | "week";
   usage: Usage[];

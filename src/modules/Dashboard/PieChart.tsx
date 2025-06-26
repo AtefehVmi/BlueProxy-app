@@ -16,16 +16,13 @@ import { useTheme } from "next-themes";
 
 const COLORS = ["#1290FF", "#A1D3FF", "#FFB412"];
 
-interface DataProps {
-  name: string;
-  value: number;
-}
-
 interface PieChartProps {
-  data?: DataProps[];
+  data?: {
+    [name: string]: string;
+  };
 }
 
-const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
+const PieChart: React.FC<PieChartProps> = ({ data = {} }) => {
   const { theme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -35,7 +32,14 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
 
   const currentTheme = resolvedTheme || theme;
 
-  if (data.length <= 0)
+  const entries = Object.entries(data).map(([name, value]) => ({
+    name,
+    value: parseFloat(value),
+  }));
+
+  const total = entries.reduce((sum, curr) => sum + curr.value, 0);
+
+  if (total <= 0)
     return (
       <div
         className={cn(
@@ -58,8 +62,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
     return (
       <div className="flex flex-row-reverse justify-between">
         <div className="flex flex-col gap-4 px-5 xl:px-10 py-5 1700:px-20">
-          {data.map((item, index) => {
-            const total = data.reduce((sum, curr) => sum + curr.value, 0);
+          {entries.map((item, index) => {
             const percentage = ((item.value / total) * 100).toFixed(0);
             const color = COLORS[index % COLORS.length];
 
@@ -88,7 +91,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
         <ResponsiveContainer height={275} width={275}>
           <RechartsPieChart>
             <Pie
-              data={data}
+              data={entries}
               cx="50%"
               cy="40%"
               innerRadius={70}
@@ -97,7 +100,7 @@ const PieChart: React.FC<PieChartProps> = ({ data = [] }) => {
               paddingAngle={0}
               stroke="none"
             >
-              {data.map((entry, index) => (
+              {entries.map((_, index) => (
                 <Cell
                   key={`cell-${index}`}
                   fill={COLORS[index % COLORS.length]}

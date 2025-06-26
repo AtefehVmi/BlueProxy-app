@@ -10,6 +10,7 @@ import {
   ResiStates,
   ResTimeResponse,
   TrialStatusResponse,
+  Usage,
   UsageChange,
   UsedGbResponse,
   User,
@@ -60,7 +61,7 @@ instance.interceptors.request.use(
 
 instance.interceptors.response.use(
   function (response) {
-    return response;
+    return response.data;
   },
   function (error) {
     error.appError = createAppErrorMessage(error);
@@ -124,8 +125,7 @@ export async function ResetPassword(payload: {
 }
 
 export async function getUser(): Promise<User> {
-  const response = await instance.get("/user/profile/");
-  return response.data;
+  return await instance.get("/user/profile/");
 }
 
 export async function getProducts(): Promise<ProductsData> {
@@ -229,13 +229,11 @@ export async function getCountriesNew(id: number): Promise<Locations> {
 }
 
 export async function getResidentialCountries(): Promise<Country[]> {
-  const response = await instance.get("/proxies/residential/countries/");
-  return response.data;
+  return await instance.get("/proxies/residential/countries/");
 }
 
 export async function getResidentialStates(code: string): Promise<ResiStates> {
-  const response = await instance.get(`/proxies/residential/countries/${code}`);
-  return response.data;
+  return await instance.get(`/proxies/residential/countries/${code}`);
 }
 
 // export async function getInvoicesData(
@@ -315,8 +313,12 @@ export async function getUsedGb(span?: string): Promise<UsedGbResponse> {
   });
 }
 
+export async function getUsage(): Promise<Usage> {
+  return await instance.get("/proxies/residential/usage/");
+}
+
 export async function getUsageChange(span: string): Promise<UsageChange> {
-  return await instance.get("/proxies/residential/usage-series", {
+  return await instance.get("/proxies/residential/usage-series/", {
     params: { span },
   });
 }
@@ -328,11 +330,11 @@ export async function getResTime(span?: string): Promise<ResTimeResponse> {
 }
 
 export async function getTrialDetails(): Promise<TrialStatusResponse> {
-  return await instance.get("trial/details");
+  return await instance.get("trial/details/");
 }
 
 export async function confirmEmail(code: string): Promise<object> {
-  return await instance.post(`auth/verify`, { code });
+  return await instance.post(`auth/verify/`, { code });
 }
 
 export async function resendVerification(): Promise<object> {

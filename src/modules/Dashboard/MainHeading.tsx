@@ -6,6 +6,7 @@ import TextXs from "@/components/Typography/TextXs";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getUsedGb, getUser } from "@/services/Api";
 import cn from "@/utils/cn";
+import { formatLastLoginDate } from "@/utils/formatDate";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
 
@@ -33,15 +34,15 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
     queryFn: () => getUsedGb(),
   });
 
-  // const formattedLastLogin = isLoading ? (
-  //   <Loader />
-  // ) : data?.user?.last_login_at ? (
-  //   formatLastLoginDate(data.user.last_login_at)
-  // ) : data?.user?.created_at ? (
-  //   formatLastLoginDate(data?.user.created_at)
-  // ) : (
-  //   ""
-  // );
+  const formattedLastLogin = isLoading ? (
+    <Loader />
+  ) : data?.last_login ? (
+    formatLastLoginDate(data.last_login)
+  ) : data?.date_joined ? (
+    formatLastLoginDate(data?.date_joined)
+  ) : (
+    ""
+  );
 
   return (
     <div
@@ -67,19 +68,15 @@ const DashboardHeading: React.FC<DashboardHeadingProps> = ({
             >
               <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
               <TextXs>
-                {usedGbLoading ? (
-                  <Loader />
-                ) : (
-                  usedGb?.data.availableTraffic ?? 0
-                )}{" "}
-                GB Remaining
+                {usedGbLoading ? <Loader /> : usedGb?.availableTraffic ?? 0} GB
+                Remaining
               </TextXs>
             </div>
           )}
         </div>
         {showLastLogin && (
           <TextXs className="text-textLightGrey mt-2">
-            {/* Last logged in on {formattedLastLogin} */}.
+            Last logged in on {formattedLastLogin}.
           </TextXs>
         )}
       </div>
