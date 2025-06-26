@@ -23,8 +23,7 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
     queryKey: QUERY_KEYS.RESI_PRODUCTS,
     queryFn: () => getProductss(),
     select: (response) => {
-      const products = response.data;
-      return products.find((item: any) => item.name === "Residential Proxy");
+      return response.find((item: any) => item.id === 1);
     },
   });
 

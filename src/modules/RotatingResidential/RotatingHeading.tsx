@@ -9,7 +9,7 @@ import ProxiesIcon from "public/icons/leftGB-icon.svg";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getProducts } from "@/services/Api";
+import { getProducts, getUsedGb } from "@/services/Api";
 import Loader from "@/components/Loader";
 import cn from "@/utils/cn";
 
@@ -36,12 +36,9 @@ const RotatingHeading: React.FC<Props> = ({
   });
   const pathname = usePathname();
 
-  const { data: packages, isLoading: packagesLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.PACKAGES, type],
-    queryFn: () => getProducts(),
-    select: (data: any) => {
-      return data?.[type] || [];
-    },
+  const { data: usedGb, isLoading: usedGbLoading } = useQuery({
+    queryKey: QUERY_KEYS.USED_GB,
+    queryFn: () => getUsedGb(),
   });
 
   const tabs = useMemo(
@@ -88,7 +85,7 @@ const RotatingHeading: React.FC<Props> = ({
             >
               <div className="h-1.5 w-1.5 bg-lightBlue rounded-full"></div>
               <TextXs>
-                {packagesLoading ? <Loader /> : packages?.available_gb ?? 0} GB
+                {usedGbLoading ? <Loader /> : usedGb?.availableTraffic ?? 0} GB
                 Remaining
               </TextXs>
             </div>
