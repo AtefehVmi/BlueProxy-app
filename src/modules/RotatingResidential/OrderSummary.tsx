@@ -10,8 +10,9 @@ import { PackageData } from "@/constants/types";
 import useFetch from "@/hooks/useFetch";
 import {
   checkCoupon,
-  createPremiumResiOrder,
+  estimateResidentialPricing,
   getPremiumResiPricing,
+  purchaseResidential,
 } from "@/services/Api";
 import cn from "@/utils/cn";
 import { getDiscountNumber } from "@/utils/volumeDiscount";
@@ -46,13 +47,6 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   pricing,
   planOnSubmit,
 }) => {
-  const { fetch: OrderFetch, loading } = useFetch(
-    createPremiumResiOrder,
-    false,
-    {
-      toastOnError: true,
-    }
-  );
   const [coupon, setCoupon] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [discount, setDiscount] = useState(
@@ -62,12 +56,18 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   const queryClient = useQueryClient();
   const router = useRouter();
 
-  const { data } = useQuery({
+  const {
+    data: purchaseData,
+    loading: purchaseLoading,
+    fetch: orderFetch,
+  } = useFetch(purchaseResidential, false, { toastOnError: true });
+
+  const { data, isLoading: estimateLoading } = useQuery({
     queryKey: QUERY_KEYS.PREMIUM_RESI,
-    queryFn: () => getPremiumResiPricing(),
+    queryFn: () => estimateResidentialPricing({ quantity: 1 }),
   });
 
-  const pricePerGB = data?.length ? parseFloat(data[0].price) : 3;
+  const pricePerGB = data ? parseFloat(data.price) : 5;
 
   const { fetch: fetchCheckCoupon, loading: checkLoading } = useFetch(
     checkCoupon,
@@ -126,7 +126,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
         coupon: coupon,
       };
 
-      await OrderFetch(payload);
+      await orderFetch(payload);
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
@@ -243,7 +243,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
                 <Button
                   onClick={onSubmit}
-                  loading={loading}
+                  loading={purchaseLoading}
                   className="mt-3 w-full"
                   variant="primaryBig"
                 >

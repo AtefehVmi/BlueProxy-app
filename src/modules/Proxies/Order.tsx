@@ -4,6 +4,7 @@ import { QUERY_KEYS } from "@/constants/keys";
 import ProxyControl from "./ProxyControl";
 import { createOrder, getProductss } from "@/services/Api";
 import { useQuery } from "@tanstack/react-query";
+import { PRODUCTS } from "@/constants/products";
 
 const Order = ({ type }: { type: "isp" | "datacenter" }) => {
   const isIspRoute = type === "isp";
@@ -12,11 +13,9 @@ const Order = ({ type }: { type: "isp" | "datacenter" }) => {
     queryKey: isIspRoute ? QUERY_KEYS.ISP_PROXY : QUERY_KEYS.DATACENTER_PROXY,
     queryFn: () => getProductss(),
     select: (response) => {
-      const products = response.data;
+      const products = response;
       return products.find((p: any) =>
-        isIspRoute
-          ? p.name === "Static Residential"
-          : p.name === "Static Datacenter"
+        isIspRoute ? p.id === PRODUCTS.ISP : p.id === PRODUCTS.DATACENTER
       );
     },
   });
@@ -25,7 +24,7 @@ const Order = ({ type }: { type: "isp" | "datacenter" }) => {
     <ProxyControl
       createProxyOrder={createOrder}
       pricing={pricing?.plans}
-      productId={isIspRoute ? 2 : 3}
+      productId={isIspRoute ? PRODUCTS.ISP : PRODUCTS.DATACENTER}
       min={isIspRoute ? 1 : 5}
     />
   );

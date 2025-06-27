@@ -43,8 +43,6 @@ const ResidentialMobile = <T extends object>({
           const otherCells = cells.filter(
             (cell) => cell.column.id !== "action"
           );
-          console.log(otherCells);
-
           return (
             <div
               key={row.id}

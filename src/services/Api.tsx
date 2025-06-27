@@ -155,11 +155,18 @@ export async function getProductss(): Promise<any> {
   return await instance.get("/core/proxies/products/");
 }
 
-export async function createPremiumResiOrder(payload: {
+export async function estimateResidentialPricing(payload: {
   quantity: number;
-  coupon: string;
-}) {
+  coupon?: string;
+}): Promise<any> {
   return await instance.post("/proxies/residential/estimate/", payload);
+}
+
+export async function purchaseResidential(payload: {
+  quantity: number;
+  coupon?: string;
+}): Promise<any> {
+  return await instance.post("/payment/residential/traffic/buy/", payload);
 }
 
 export async function getIspPricing(): Promise<IspPrices> {
@@ -276,8 +283,7 @@ export async function residentialGenerator(
   port: string = "http|https",
   format: string = "{hostname}:{port}:{username}:{password}",
   rotation: string = "random",
-  quantity: number = 1,
-  lifetime: number = 0
+  quantity: number = 1
 ): Promise<string[]> {
   return await instance.post("/proxies/residential/generate/", {
     country,
@@ -287,7 +293,6 @@ export async function residentialGenerator(
     format,
     rotation,
     quantity,
-    lifetime,
   });
 }
 

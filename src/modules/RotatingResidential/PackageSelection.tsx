@@ -27,8 +27,6 @@ const PackageSelection: React.FC<PackageSelectionProps> = ({
     },
   });
 
-  console.log("plans", data?.plans);
-
   const pricePerGB = data?.plans?.[0]?.ppu ? parseFloat(data.plans[0].ppu) : 3;
 
   const handleSelectPackage = (packageData: PackageData | null) => {

@@ -40,11 +40,10 @@ const ProxyControl: React.FC<Props> = ({
 
   const router = useRouter();
 
-  const { data: location } = useQuery({
+  const { data: locationsData } = useQuery({
     queryKey: [...QUERY_KEYS.LOCATIONS, productId],
     queryFn: () => getCountriesNew(productId),
   });
-  console.log(location);
 
   useEffect(() => {
     if (Array.isArray(pricing)) {
@@ -56,7 +55,7 @@ const ProxyControl: React.FC<Props> = ({
   const queryClient = useQueryClient();
 
   const locationOptions =
-    location?.data?.locations
+    locationsData?.locations
       ?.filter((location) => !location.out_of_stock)
       .map((location) => ({
         label: location.name,
@@ -113,7 +112,7 @@ const ProxyControl: React.FC<Props> = ({
     <div className="h-full">
       <div className="grid grid-cols-12 gap-6 mt-10">
         <PlanCalculateCard
-          locationList={location?.data?.locations || []}
+          locationList={locationsData?.locations || []}
           pricing={pricing}
           locationOptions={locationOptions}
           quantity={quantity}

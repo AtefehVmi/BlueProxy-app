@@ -61,7 +61,7 @@ export type TrialStatusResponse = {
   trial_code: string | null;
 };
 
-export type Locations = { data: { locations: Location[] } };
+export type Locations = { locations: Location[] };
 
 export interface InvoicesProps {
   id: number;

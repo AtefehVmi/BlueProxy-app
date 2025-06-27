@@ -20,7 +20,6 @@ import { toast } from "react-toastify";
 const rotationOptions = [
   { label: "Random", value: "random" },
   { label: "Sticky", value: "sticky" },
-  { label: "Super Sticky", value: "ssticky" },
 ];
 
 interface ProxyGeneratorCardProps {
@@ -59,7 +58,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     port: "http|https",
     format: "{hostname}:{port}:{username}:{password}",
     quantity: 1,
-    lifetime: 0,
   });
 
   const { data: countries } = useQuery({
@@ -162,8 +160,7 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
       selectedPort,
       selectedFormat,
       selectedRotation,
-      quantity,
-      submitData.lifetime
+      quantity
     )
       .then((resp) => {
         if (!initial) {
