@@ -47,11 +47,13 @@ const InvoicesTable = ({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
     queryFn: () => getInvoicesData(false, limit, offset),
     select: (data: any) => {
-      return data?.data?.[activeType] || [];
+      return data || [];
     },
   });
 
-  const paginatedData = (invoices ?? []).slice(offset, offset + limit);
+  console.log(invoices?.items);
+
+  const paginatedData = (invoices?.items ?? []).slice(offset, offset + limit);
   const filteredData = paginatedData.filter(
     (invoice: { id: { toString: () => string | string[] } }) =>
       invoice.id.toString().includes(searchTerm)

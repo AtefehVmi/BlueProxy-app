@@ -14,7 +14,7 @@ const AutoRenewToggle = ({
   value: string | boolean;
   expireDate: string;
 }) => {
-  const { isOpen, onToggle, setIsOpen } = useDisclosure(Boolean(value));
+  const { isOpen, setIsOpen } = useDisclosure(Boolean(value));
 
   const { fetch } = useFetch(toggleExtend, false, {
     toastOnError: true,
@@ -26,14 +26,16 @@ const AutoRenewToggle = ({
     if (isExpired) {
       return toast.error("Can't extend expired orders");
     }
-    const val = isOpen;
-    onToggle();
-    fetch(id)
+
+    const newState = !isOpen;
+    setIsOpen(newState);
+
+    fetch(id, newState)
       .then(() => {
         toast.success("Auto extend changed successfully.");
       })
       .catch(() => {
-        setIsOpen(val);
+        setIsOpen(!newState);
       });
   };
 

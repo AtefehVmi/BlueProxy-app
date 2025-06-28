@@ -3,12 +3,9 @@ import { isServer } from "@/utils/isServer";
 import axios from "axios";
 import {
   Country,
-  Invoices,
-  IspPrices,
+  InvoicesData,
   Locations,
-  PremiumResiPrice,
   ResiStates,
-  ResTimeResponse,
   TrialStatusResponse,
   Usage,
   UsageChange,
@@ -147,10 +144,6 @@ export async function getTopUpLink(payload: {
   return await instance.post("/payment/top-up/", payload);
 }
 
-export async function getPremiumResiPricing(): Promise<PremiumResiPrice[]> {
-  return await instance.get("proxy/premium-resi/prices");
-}
-
 export async function getProductss(): Promise<any> {
   return await instance.get("/core/proxies/products/");
 }
@@ -169,21 +162,6 @@ export async function purchaseResidential(payload: {
   return await instance.post("/payment/residential/traffic/buy/", payload);
 }
 
-export async function getIspPricing(): Promise<IspPrices> {
-  return await instance.get("proxy/isp/prices");
-}
-
-export async function createIspOrder(payload: {
-  plan: string;
-  location: string;
-  country: string;
-  quantity: number;
-  coupon: string;
-  product: number;
-}) {
-  return await instance.post("/payment/proxies/purchase/", payload);
-}
-
 export async function createOrder(payload: {
   plan: string;
   location: string;
@@ -195,39 +173,14 @@ export async function createOrder(payload: {
   return await instance.post("/payment/proxies/purchase/", payload);
 }
 
-export async function extendOrder(type: string, id: number, plan_id?: number) {
-  return await instance.post(`proxy/${type}/extend-order`, {
-    order_id: id,
-    plan_id,
-  });
+export async function extendOrder(id: number, plan: number | string) {
+  return await instance.post(`/payment/orders/${id}/renew/`, { plan });
 }
 
-export async function toggleExtend(id: number) {
-  return await instance.post(`/payment/orders/${id}/auto-renew`, {
-    id: id,
-  });
-}
-
-export async function getDatacenterPricing(): Promise<IspPrices> {
-  return await instance.get("proxy/datacenter/prices");
-}
-
-export async function createDatacenterOrder(payload: {
-  click: boolean;
-  plan_name: string;
-  location_id: string;
-  location_name: string;
-  qty: number;
-  coupon: string;
-}) {
-  return await instance.post("proxy/datacenter/create-order", payload);
-}
-
-export async function getCountries(): Promise<Locations> {
-  return await instance.get("proxy/countries", {
-    params: {
-      type_id: 4,
-    },
+export async function toggleExtend(id: number, renew: boolean) {
+  return await instance.post(`/payment/orders/${id}/auto-renew/`, {
+    id,
+    renew,
   });
 }
 
@@ -243,23 +196,13 @@ export async function getResidentialStates(code: string): Promise<ResiStates> {
   return await instance.get(`/proxies/residential/countries/${code}`);
 }
 
-// export async function getInvoicesData(
-//   active: boolean = true,
-//   count: string | number = 10,
-//   current: string | number = 0
-// ): Promise<Invoices> {
-//   return await instance.get("invoices", {
-//     params: { active, count: count ?? 10, current: current ?? 0 },
-//   });
-// }
-
 export async function getInvoicesData(
   active: boolean = true,
-  count: string | number = 10,
-  current: string | number = 0
-): Promise<Invoices> {
+  limit: string | number = 10,
+  offest: string | number = 0
+): Promise<InvoicesData> {
   return await instance.get("/payment/orders/", {
-    params: { active, count: count ?? 10, current: current ?? 0 },
+    params: { active, limit: limit ?? 10, offest: offest ?? 0 },
   });
 }
 
@@ -297,18 +240,18 @@ export async function residentialGenerator(
 }
 
 export async function changeResidentialCredentials(password: string) {
-  return await instance.post("/proxies/residential/credentials/", {
+  return await instance.put("/proxies/residential/credentials/", {
     password: password,
   });
 }
 
 export async function getOrderData(
-  type: "isp" | "datacenter",
-  id: string,
-  order_id: number
+  id: number,
+  port?: string,
+  format?: string
 ): Promise<any> {
-  return await instance.get(`proxy/${type}/generator`, {
-    params: { order_id, id },
+  return await instance.get(`/core/proxies/active/${id}`, {
+    params: { port, format },
   });
 }
 
@@ -328,14 +271,8 @@ export async function getUsageChange(span: string): Promise<UsageChange> {
   });
 }
 
-export async function getResTime(span?: string): Promise<ResTimeResponse> {
-  return await instance.get("proxy/premium-resi/response-time", {
-    params: { span },
-  });
-}
-
 export async function getTrialDetails(): Promise<TrialStatusResponse> {
-  return await instance.get("trial/details/");
+  return await instance.get("/trial/details/");
 }
 
 export async function confirmEmail(code: string): Promise<object> {

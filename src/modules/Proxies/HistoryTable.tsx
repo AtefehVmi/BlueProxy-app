@@ -24,7 +24,7 @@ const HistoryTable = ({
 }: {
   className?: string;
   type: "isp" | "datacenter";
-  id: 1 | 2;
+  id: 2 | 3;
 }) => {
   const [selectedRow, setSelectedRow] = useState<InvoicesProps>();
 
@@ -37,10 +37,6 @@ const HistoryTable = ({
   const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset, id],
     queryFn: () => getInvoicesData(true, limit, offset),
-    select: (res) => {
-      const allInvoices = res?.data ?? [];
-      return allInvoices.filter((invoice: any) => invoice.id === id);
-    },
   });
 
   useEffect(() => {
@@ -49,7 +45,7 @@ const HistoryTable = ({
     }
 
     const newParams = new URLSearchParams(params.toString());
-    newParams.set("id", selectedRow.payment_id);
+    newParams.set("id", selectedRow.id.toString());
     newParams.set("order_id", selectedRow.id.toString());
     router.replace(`?${newParams.toString()}`);
   }, [selectedRow]);
@@ -66,16 +62,23 @@ const HistoryTable = ({
         <TextSm className="font-medium">{info.getValue()}</TextSm>
       ),
     }),
-    columnHelper.accessor("days", {
+    columnHelper.display({
+      id: "duration",
       size: 100,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Duration
         </TextXs>
       ),
-      cell: (info) => (
-        <TextSm className="font-medium">{info.getValue()}</TextSm>
-      ),
+      cell: (info) => {
+        const { created, expire } = info.row.original;
+        const start = new Date(created);
+        const end = new Date(expire);
+        const diffInMs = Math.max(end.getTime() - start.getTime(), 0);
+        const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+
+        return <TextSm className="font-medium">{diffInDays} days</TextSm>;
+      },
     }),
     columnHelper.accessor("status", {
       size: 90,
@@ -86,7 +89,7 @@ const HistoryTable = ({
       ),
       cell: (info) => {
         let value = info.getValue();
-        const expireDate = info.row.original.expire_at;
+        const expireDate = info.row.original.expire;
         if (new Date() > new Date(expireDate)) {
           value = "expired";
         }
@@ -122,7 +125,7 @@ const HistoryTable = ({
         );
       },
     }),
-    columnHelper.accessor("expire_at", {
+    columnHelper.accessor("expire", {
       size: 110,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
@@ -140,7 +143,7 @@ const HistoryTable = ({
         );
       },
     }),
-    columnHelper.accessor("auto_extend", {
+    columnHelper.accessor("auto_renew", {
       size: 80,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
@@ -153,26 +156,26 @@ const HistoryTable = ({
             <AutoRenewToggle
               id={info.row.original.id}
               value={info.getValue()}
-              expireDate={info.row.original.expire_at}
+              expireDate={info.row.original.expire}
             />
             <ProxiesOptions data={info.row.original} type={type} />
           </div>
         );
       },
     }),
-    columnHelper.accessor("payment_id", {
+    columnHelper.accessor("id", {
       size: 75,
       header: () => <></>,
       cell: (info) => {
         const value = info.getValue();
-        const isSelected = selectedRow?.payment_id === value;
+        const isSelected = selectedRow?.id === value;
 
         return (
           <div className="w-28">
             <Button
               variant={isSelected ? "primary" : "secondary"}
               className="px-4 !py-1 !leading-5"
-              disabled={new Date(info.row.original.expire_at) < new Date()}
+              disabled={new Date(info.row.original.expire) < new Date()}
               onClick={() => setSelectedRow(info.row.original)}
             >
               {isSelected ? "Selected" : "View"}
@@ -188,7 +191,7 @@ const HistoryTable = ({
       <h4 className="text-lg px-4 leading-5 font-medium">History</h4>
       <Table
         columns={columns}
-        data={invoices ?? []}
+        data={invoices?.items ?? []}
         isLoading={isLoading}
         className="overflow-y-visible"
       />

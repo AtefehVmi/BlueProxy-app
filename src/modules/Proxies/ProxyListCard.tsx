@@ -121,10 +121,9 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
   useEffect(() => {
     const id = searchParams.get("id");
-    const order_id = searchParams.get("order_id");
 
-    if (id && order_id) {
-      fetch(type, id, order_id)
+    if (id) {
+      fetch(id)
         .then((resp) => {
           setOrderData({ ...resp.order, proxies: resp.proxies });
           formatProxies(resp.data, selectedFormat);
@@ -198,7 +197,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
             <div className="flex gap-3">
               <StatusColumn
                 value={
-                  new Date() < new Date(orderData?.expire_at ?? "")
+                  new Date() < new Date(orderData?.expire ?? "")
                     ? "active"
                     : "expired"
                 }
@@ -212,7 +211,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
               <Pill
                 value={`${getDateDistance(
                   new Date(),
-                  orderData?.expire_at ?? new Date()
+                  orderData?.expire ?? new Date()
                 )} Remaining`}
                 isLoading={loading}
               />

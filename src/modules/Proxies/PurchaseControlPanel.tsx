@@ -8,7 +8,7 @@ const PurchaseControlPanel = ({
   id,
 }: {
   type: "isp" | "datacenter";
-  id: 1 | 2;
+  id: 2 | 3;
 }) => {
   return (
     <div className="mt-5 grid grid-cols-1 xl:grid-cols-24 gap-5 xl:gap-3 flex-1">

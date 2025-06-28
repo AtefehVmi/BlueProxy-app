@@ -68,15 +68,19 @@ export interface InvoicesProps {
   payment_id: string;
   proxy_id: number;
   gbs: number;
-  amount: number;
+  total_amount: number;
   status: string;
-  auto_extend: boolean;
+  auto_renew: boolean;
   created: string;
   location?: string;
-  expire_at: string;
+  expire: string;
   days?: string;
   quantity?: number;
   proxies?: any[];
+}
+
+export interface InvoicesData {
+  items: InvoicesProps[];
 }
 
 export interface Invoices {

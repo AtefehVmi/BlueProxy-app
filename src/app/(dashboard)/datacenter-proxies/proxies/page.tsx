@@ -31,7 +31,7 @@ const Datacenter = () => {
         />
       </div>
 
-      <PurchaseControlPanel type="datacenter" />
+      <PurchaseControlPanel id={3} type="datacenter" />
     </div>
   );
 };

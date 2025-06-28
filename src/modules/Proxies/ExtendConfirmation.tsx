@@ -36,15 +36,13 @@ const ExtendConfirmation = ({
     false,
     { toastOnError: true }
   );
-  console.log("data", data);
   const isIspRoute = type === "isp";
 
   const { data: pricing, isLoading } = useQuery({
     queryKey: isIspRoute ? QUERY_KEYS.ISP_PROXY : QUERY_KEYS.DATACENTER_PROXY,
     queryFn: () => getProductss(),
     select: (response) => {
-      const products = response.data;
-      return products.find((p: any) =>
+      return response.find((p: any) =>
         isIspRoute
           ? p.name === "Static Residential"
           : p.name === "Static Datacenter"
@@ -52,12 +50,20 @@ const ExtendConfirmation = ({
     },
   });
   console.log(pricing);
+  console.log(data);
 
   useEffect(() => {
     if (pricing) {
+      const createdAt = new Date(data.created);
+      const expireAt = new Date(data.expire);
+
+      const timeDiff = Math.abs(expireAt.getTime() - createdAt.getTime());
+      const calculatedDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)); // ms to days
+
       setSelectedPlan(
         pricing?.plans?.find(
-          (price: any) => price.name.toLowerCase() === data.days,
+          (price: any) =>
+            price.name.toLowerCase().includes(`${calculatedDays}`),
           pricing[0]
         )
       );
@@ -72,7 +78,7 @@ const ExtendConfirmation = ({
   };
 
   const handleConfirm = () => {
-    extendFetch(type, data.id, selectedPlan?.id).then(() => {
+    extendFetch(data.id, selectedPlan?.id).then(() => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.INVOICES,
       });
@@ -88,12 +94,12 @@ const ExtendConfirmation = ({
     (selectedPlan?.plan ?? data?.created)!.split(" ")[0] ?? 0
   );
   const adjustedExpireAt = !isNaN(days)
-    ? new Date(new Date(data.expire_at).getTime() + days * 86400000)
-    : new Date(data.expire_at);
+    ? new Date(new Date(data.expire).getTime() + days * 86400000)
+    : new Date(data.expire);
 
   const newTotalPrice = selectedPlan
-    ? (+selectedPlan?.price * (data?.quantity ?? 1)).toFixed(2)
-    : data.amount;
+    ? (+selectedPlan?.ppu * (data?.quantity ?? 1)).toFixed(2)
+    : data.total_amount;
 
   return (
     <Modal

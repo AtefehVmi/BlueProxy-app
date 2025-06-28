@@ -22,7 +22,7 @@ const ProxiesOptions = ({
 
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const isExpired = new Date() > new Date(data.expire_at);
+  const isExpired = new Date() > new Date(data.expire);
 
   const handleExtend = () => {
     if (data) {

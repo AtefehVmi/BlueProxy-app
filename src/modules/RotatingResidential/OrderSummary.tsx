@@ -11,7 +11,6 @@ import useFetch from "@/hooks/useFetch";
 import {
   checkCoupon,
   estimateResidentialPricing,
-  getPremiumResiPricing,
   purchaseResidential,
 } from "@/services/Api";
 import cn from "@/utils/cn";
@@ -56,13 +55,13 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   const queryClient = useQueryClient();
   const router = useRouter();
 
-  const {
-    data: purchaseData,
-    loading: purchaseLoading,
-    fetch: orderFetch,
-  } = useFetch(purchaseResidential, false, { toastOnError: true });
+  const { loading: purchaseLoading, fetch: orderFetch } = useFetch(
+    purchaseResidential,
+    false,
+    { toastOnError: true }
+  );
 
-  const { data, isLoading: estimateLoading } = useQuery({
+  const { data } = useQuery({
     queryKey: QUERY_KEYS.PREMIUM_RESI,
     queryFn: () => estimateResidentialPricing({ quantity: 1 }),
   });
@@ -83,7 +82,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
   const handleCouponCheck = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    const product_id = type === "residential" ? 1 : 2;
+    const product_id = type === "residential" ? 1 : type === "static" ? 2 : 3;
     const code = coupon;
     fetchCheckCoupon(code, product_id)
       .then((resp) => {
