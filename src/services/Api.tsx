@@ -31,6 +31,8 @@ export const instance = axios.create({
 
 instance.interceptors.request.use(
   async function (config) {
+    console.log(process.env.NEXT_PUBLIC_ENV);
+
     if (isServer()) {
       if (
         process.env.NODE_ENV === "development" ||
