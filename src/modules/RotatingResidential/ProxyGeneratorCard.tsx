@@ -50,6 +50,8 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     formatOptions[0].value
   );
   const [quantity, setQuantity] = useState<number>(1);
+  // REFACTOR: Use this state instead of all of the states
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [submitData, setSubmitData] = useState<any>({
     country: "any",
     city: "any",
@@ -84,8 +86,6 @@ const ProxyGeneratorCard: React.FC<ProxyGeneratorCardProps> = ({
     })) || [];
 
   const handleCountryChange = (selectedCountryName?: string) => {
-    console.log(selectedCountryName);
-
     if (selectedCountryName) {
       setSelectedCountry(selectedCountryName);
       setSelectedState("");

@@ -9,7 +9,7 @@ import ProxiesIcon from "public/icons/leftGB-icon.svg";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getProducts, getUsedGb } from "@/services/Api";
+import { getUsedGb } from "@/services/Api";
 import Loader from "@/components/Loader";
 import cn from "@/utils/cn";
 
