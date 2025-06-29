@@ -31,6 +31,7 @@ export const instance = axios.create({
 
 instance.interceptors.request.use(
   async function (config) {
+    console.log(process.env.ENV);
     if (isServer()) {
       if (process.env.NODE_ENV === "development" || process.env.ENV === "CD") {
         config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
