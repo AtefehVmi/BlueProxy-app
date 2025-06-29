@@ -12,7 +12,6 @@ import {
   UsedGbResponse,
   User,
 } from "./models";
-import { ProductsData } from "@/constants/types";
 import { clientStorage } from "@/utils/clientStorage";
 
 if (typeof process.env.NEXT_PUBLIC_API_BASEURL === "undefined") {
@@ -134,19 +133,15 @@ export async function getUser(): Promise<User> {
   return await instance.get("/user/profile/");
 }
 
-export async function getProducts(): Promise<ProductsData> {
-  return await instance.get("dashboard");
-}
-
 export async function logout() {
   const resp = await instance.post("/user/logout/");
   localStorage.removeItem("accessToken");
-  window.location.href = "/";
+  window.location.href = "/sign-in";
   return resp;
 }
 
 export async function getTopUpLink(payload: {
-  amount: number;
+  amount: string;
   method: 2 | 1;
 }): Promise<any> {
   // No, "balace" is NOT a typo...

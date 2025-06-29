@@ -11,13 +11,12 @@ import Link from "next/link";
 import { ResetPassword } from "@/services/Api";
 import { toast } from "react-toastify";
 import useFetch from "@/hooks/useFetch";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import LogoIcon from "public/Logo-black.svg";
 import DarkLogoIcon from "public/auth-logo-dark.svg";
 import { useTheme } from "next-themes";
 import cn from "@/utils/cn";
 import { useEffect, useState } from "react";
-import { useQueryState } from "nuqs";
 
 const changePassSchema = z
   .object({
@@ -39,7 +38,8 @@ const ForgotPass = () => {
   const router = useRouter();
   const { theme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [token] = useQueryState("token");
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token");
 
   const {
     watch,
@@ -57,13 +57,29 @@ const ForgotPass = () => {
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (!token) {
+      toast.error("Invalid or missing token.");
+      router.replace("/sign-in");
+    }
+  }, [token]);
+
   const currentTheme = resolvedTheme || theme;
+
+  function generateCaptcha(length = 6) {
+    const chars =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    return Array.from(
+      { length },
+      () => chars[Math.floor(Math.random() * chars.length)]
+    ).join("");
+  }
 
   const onSubmit: SubmitHandler<ResetPassData> = async (data) => {
     try {
       const payload = {
         password: data.password,
-        captcha: "",
+        captcha: generateCaptcha(),
         token,
       };
 

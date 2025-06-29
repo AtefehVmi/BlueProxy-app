@@ -39,7 +39,7 @@ const TopUpModal = ({ isOpen, handleClose }: ModalProps) => {
     if (amount <= 4) {
       return toast.error("Minimum deposit is $4");
     }
-    fetch({ amount: amount, method: Number(paymentMethod) })
+    fetch({ amount: amount.toString(), method: Number(paymentMethod) })
       .then((resp) => {
         const url = resp.url || resp?.checkout?.url;
         window.location.href = url;

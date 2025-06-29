@@ -51,10 +51,7 @@ const ExtendConfirmation = ({
   });
 
   const originalDuration = data.plan?.duration ?? 0;
-  const createdAt = new Date(data.created);
-  // const originalExpireAt = new Date(
-  //   createdAt.getTime() + originalDuration * 86400000
-  // );
+  const originalExpireAt = new Date(data.expire);
 
   useEffect(() => {
     if (pricing) {
@@ -91,7 +88,8 @@ const ExtendConfirmation = ({
 
   const selectedDuration = selectedPlan?.duration ?? originalDuration;
   const adjustedExpireAt = new Date(
-    createdAt.getTime() + selectedDuration * 86400000
+    originalExpireAt.getTime() +
+      (selectedDuration - originalDuration) * 86400000
   );
 
   const newTotalPrice = selectedPlan

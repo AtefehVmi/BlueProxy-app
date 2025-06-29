@@ -109,22 +109,29 @@ const HistoryTable = ({
         );
       },
     }),
-    columnHelper.display({
-      id: "expire",
-      size: 110,
+    columnHelper.accessor("expire", {
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
           Expire
         </TextXs>
       ),
       cell: (info) => {
-        const created = new Date(info.row.original.created);
-        const duration = info.row.original.plan?.duration ?? 0;
-        const expire = new Date(created);
-        expire.setDate(expire.getDate() + duration);
+        const formatDate = (timestamp: string): string => {
+          const date = new Date(timestamp);
+          return date
+            .toLocaleString("en-GB", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            })
+            .replace(",", "");
+        };
 
         return (
-          <TextSm className="font-medium">{expire.toLocaleDateString()}</TextSm>
+          <TextSm className="font-medium">{formatDate(info.getValue())}</TextSm>
         );
       },
     }),
@@ -136,10 +143,7 @@ const HistoryTable = ({
         </TextXs>
       ),
       cell: (info) => {
-        const created = new Date(info.row.original.created);
-        const duration = info.row.original.plan?.duration ?? 0;
-        const expire = new Date(created);
-        expire.setDate(created.getDate() + duration);
+        const expire = new Date(info.row.original.expire);
 
         return (
           <div className="flex gap-1 items-center">
@@ -166,10 +170,7 @@ const HistoryTable = ({
               variant={isSelected ? "primary" : "secondary"}
               className="px-4 !py-1 !leading-5"
               disabled={(() => {
-                const created = new Date(info.row.original.created);
-                const duration = info.row.original.plan?.duration ?? 0;
-                const expire = new Date(created);
-                expire.setDate(created.getDate() + duration);
+                const expire = new Date(info.row.original.expire);
                 return expire < new Date();
               })()}
               onClick={() => setSelectedRow(info.row.original)}
