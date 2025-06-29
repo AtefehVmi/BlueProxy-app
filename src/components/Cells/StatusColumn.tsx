@@ -3,7 +3,7 @@ import React from "react";
 import TextXs from "../Typography/TextXs";
 
 const StatusColumn = ({ value }: { value: string }) => {
-  const lowerCased = value.toLowerCase();
+  const lowerCased = value?.toLowerCase();
   const isSuccess =
     lowerCased === "completed" ||
     lowerCased === "active" ||

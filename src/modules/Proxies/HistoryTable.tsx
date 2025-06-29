@@ -11,7 +11,6 @@ import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
 import { useRouter, useSearchParams } from "next/navigation";
 import { InvoicesProps } from "@/services/models";
-import StatusColumn from "@/components/Cells/StatusColumn";
 import AutoRenewToggle from "./AutoRenewToggle";
 import ProxiesOptions from "./ProxiesOptions";
 
@@ -37,6 +36,12 @@ const HistoryTable = ({
   const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset, id],
     queryFn: () => getInvoicesData(true, limit, offset),
+    select: (data) => {
+      return {
+        ...data,
+        items: data.items.filter((item) => item.product === id),
+      };
+    },
   });
 
   useEffect(() => {
@@ -71,29 +76,8 @@ const HistoryTable = ({
         </TextXs>
       ),
       cell: (info) => {
-        const { created, expire } = info.row.original;
-        const start = new Date(created);
-        const end = new Date(expire);
-        const diffInMs = Math.max(end.getTime() - start.getTime(), 0);
-        const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
-
-        return <TextSm className="font-medium">{diffInDays} days</TextSm>;
-      },
-    }),
-    columnHelper.accessor("status", {
-      size: 90,
-      header: () => (
-        <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-          Status
-        </TextXs>
-      ),
-      cell: (info) => {
-        let value = info.getValue();
-        const expireDate = info.row.original.expire;
-        if (new Date() > new Date(expireDate)) {
-          value = "expired";
-        }
-        return <StatusColumn value={value} />;
+        const duration = info.row.original.plan?.duration ?? 0;
+        return <TextSm className="font-medium">{duration} Days</TextSm>;
       },
     }),
     columnHelper.accessor("created", {
@@ -125,7 +109,8 @@ const HistoryTable = ({
         );
       },
     }),
-    columnHelper.accessor("expire", {
+    columnHelper.display({
+      id: "expire",
       size: 110,
       header: () => (
         <TextXs className="text-grey3 font-semibold whitespace-nowrap">
@@ -133,13 +118,13 @@ const HistoryTable = ({
         </TextXs>
       ),
       cell: (info) => {
-        const formatDate = (timestamp: string): string => {
-          const date = new Date(timestamp);
-          return date.toLocaleDateString();
-        };
+        const created = new Date(info.row.original.created);
+        const duration = info.row.original.plan?.duration ?? 0;
+        const expire = new Date(created);
+        expire.setDate(expire.getDate() + duration);
 
         return (
-          <TextSm className="font-medium">{formatDate(info.getValue())}</TextSm>
+          <TextSm className="font-medium">{expire.toLocaleDateString()}</TextSm>
         );
       },
     }),
@@ -151,12 +136,17 @@ const HistoryTable = ({
         </TextXs>
       ),
       cell: (info) => {
+        const created = new Date(info.row.original.created);
+        const duration = info.row.original.plan?.duration ?? 0;
+        const expire = new Date(created);
+        expire.setDate(created.getDate() + duration);
+
         return (
           <div className="flex gap-1 items-center">
             <AutoRenewToggle
               id={info.row.original.id}
               value={info.getValue()}
-              expireDate={info.row.original.expire}
+              expireDate={expire.toISOString().split("T")[0]}
             />
             <ProxiesOptions data={info.row.original} type={type} />
           </div>
@@ -175,7 +165,13 @@ const HistoryTable = ({
             <Button
               variant={isSelected ? "primary" : "secondary"}
               className="px-4 !py-1 !leading-5"
-              disabled={new Date(info.row.original.expire) < new Date()}
+              disabled={(() => {
+                const created = new Date(info.row.original.created);
+                const duration = info.row.original.plan?.duration ?? 0;
+                const expire = new Date(created);
+                expire.setDate(created.getDate() + duration);
+                return expire < new Date();
+              })()}
               onClick={() => setSelectedRow(info.row.original)}
             >
               {isSelected ? "Selected" : "View"}

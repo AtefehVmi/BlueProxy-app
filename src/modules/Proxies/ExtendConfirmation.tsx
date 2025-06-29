@@ -49,32 +49,31 @@ const ExtendConfirmation = ({
       );
     },
   });
-  console.log(pricing);
-  console.log(data);
+
+  const originalDuration = data.plan?.duration ?? 0;
+  const createdAt = new Date(data.created);
+  // const originalExpireAt = new Date(
+  //   createdAt.getTime() + originalDuration * 86400000
+  // );
 
   useEffect(() => {
     if (pricing) {
-      const createdAt = new Date(data.created);
-      const expireAt = new Date(data.expire);
-
-      const timeDiff = Math.abs(expireAt.getTime() - createdAt.getTime());
-      const calculatedDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)); // ms to days
-
       setSelectedPlan(
         pricing?.plans?.find(
-          (price: any) =>
-            price.name.toLowerCase().includes(`${calculatedDays}`),
-          pricing[0]
+          (price: any) => price.duration === originalDuration
         )
       );
       setSelectedPlanID(
-        pricing?.plans?.find((price: any) => price.id === data.id, pricing[0])
+        pricing?.plans?.find((price: any) => price.id === data.plan?.id)?.id ??
+          null
       );
     }
-  }, [pricing]);
+  }, [pricing, originalDuration, data.plan?.id]);
 
-  const handlePlanChange = (plan: string) => {
-    setSelectedPlan(pricing?.plans?.find((price: any) => price.name === plan));
+  const handlePlanChange = (planName: string) => {
+    const plan = pricing?.plans?.find((price: any) => price.name === planName);
+    setSelectedPlan(plan);
+    setSelectedPlanID(plan?.id ?? null);
   };
 
   const handleConfirm = () => {
@@ -90,12 +89,10 @@ const ExtendConfirmation = ({
     });
   };
 
-  const days = parseInt(
-    (selectedPlan?.plan ?? data?.created)!.split(" ")[0] ?? 0
+  const selectedDuration = selectedPlan?.duration ?? originalDuration;
+  const adjustedExpireAt = new Date(
+    createdAt.getTime() + selectedDuration * 86400000
   );
-  const adjustedExpireAt = !isNaN(days)
-    ? new Date(new Date(data.expire).getTime() + days * 86400000)
-    : new Date(data.expire);
 
   const newTotalPrice = selectedPlan
     ? (+selectedPlan?.ppu * (data?.quantity ?? 1)).toFixed(2)

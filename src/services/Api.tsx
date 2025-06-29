@@ -83,12 +83,17 @@ export async function registerUser(params: any): Promise<any> {
   return data;
 }
 
-export async function login(params: any): Promise<any> {
+export async function login(params: {
+  email: string;
+  password: string;
+  captcha?: string;
+}): Promise<any> {
   const { data } = await axios.post(
     `${process.env.NEXT_PUBLIC_API_BASEURL}/user/login/`,
     {
       email: params?.email,
       password: params?.password,
+      ...(params.captcha && { captcha: params.captcha }),
     },
     {
       withCredentials: true,
@@ -97,13 +102,18 @@ export async function login(params: any): Promise<any> {
   return data;
 }
 
-export async function googleLogin(payload: {
+export async function googleLogin(params: {
   state: string;
   code: string;
   error: string;
   campaign_source: string;
 }): Promise<any> {
-  return await instance.post("user/oauth2/login/", payload);
+  return await instance.post("/user/oauth2/login/", params);
+}
+
+export async function googleRegister(): Promise<any> {
+  const { data } = await instance.get("/user/oauth2/register/");
+  return data.url;
 }
 
 export async function forgetPassword(payload: {

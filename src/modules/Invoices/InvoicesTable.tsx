@@ -15,39 +15,40 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getInvoicesData } from "@/services/Api";
 import { useState } from "react";
-import StatusColumn from "@/components/Cells/StatusColumn";
 
 const columnHelper = createColumnHelper<InvoicesData>();
 
-const InvoicesTable = ({
-  tab,
-  className,
-}: {
-  tab?: string;
-  className?: string;
-}) => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [activeType, setActiveType] = useState(tab ?? 0);
-
+const InvoicesTable = ({ className }: { className?: string }) => {
   const params = useSearchParams();
+  const tabParam = params.get("tab");
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
+  const initialTab = tabParam ? parseInt(tabParam) : 1;
+  const [searchTerm, setSearchTerm] = useState("");
+  const [activeProductId, setActiveProductId] = useState(initialTab);
+
   const router = useRouter();
 
-  const changeTab = (name: string) => {
-    const urlParams = new URLSearchParams();
-    urlParams.set("tab", name);
+  const changeTab = (category: string) => {
+    const productId = parseInt(category, 10);
+    const urlParams = new URLSearchParams(params.toString());
+    urlParams.set("tab", productId.toString());
     router.replace(`?${urlParams.toString()}`);
-    const selectedType = name === "residential" ? 0 : 1;
-    setActiveType(selectedType);
+    setActiveProductId(productId);
   };
 
   const { data: invoices, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.INVOICES, limit, offset],
     queryFn: () => getInvoicesData(false, limit, offset),
     select: (data: any) => {
-      return data || [];
+      if (!data?.items) return [];
+      return {
+        ...data,
+        items: data.items.filter(
+          (invoice: { product: number }) => invoice.product === activeProductId
+        ),
+      };
     },
   });
 
@@ -59,7 +60,7 @@ const InvoicesTable = ({
       invoice.id.toString().includes(searchTerm)
   );
 
-  const getColumns = (type: string) => {
+  const getColumns = (productId: number) => {
     const baseColumns = [
       columnHelper.accessor("id", {
         header: () => (
@@ -81,20 +82,20 @@ const InvoicesTable = ({
           <TextSm className="font-medium">${info.getValue()}</TextSm>
         ),
       }),
-      columnHelper.accessor("status", {
-        header: () => (
-          <TextXs className="text-grey3 font-semibold whitespace-nowrap">
-            Status
-          </TextXs>
-        ),
-        cell: (info) => {
-          const value =
-            info.getValue().toLowerCase() === "confirmed"
-              ? "Completed"
-              : info.getValue();
-          return <StatusColumn value={value} />;
-        },
-      }),
+      // columnHelper.accessor("status", {
+      //   header: () => (
+      //     <TextXs className="text-grey3 font-semibold whitespace-nowrap">
+      //       Status
+      //     </TextXs>
+      //   ),
+      //   cell: (info) => {
+      //     const value =
+      //       info.getValue().toLowerCase() === "confirmed"
+      //         ? "Completed"
+      //         : info.getValue();
+      //     return <StatusColumn value={value} />;
+      //   },
+      // }),
       columnHelper.accessor("created", {
         header: () => (
           <TextXs className="text-grey3 font-semibold whitespace-nowrap">
@@ -124,7 +125,7 @@ const InvoicesTable = ({
       }),
     ];
 
-    if (type === "residential") {
+    if (productId === 1) {
       return [
         ...baseColumns.slice(0, 2),
         columnHelper.accessor("quantity", {
@@ -149,7 +150,7 @@ const InvoicesTable = ({
         // }),
         ...baseColumns.slice(2),
       ];
-    } else if (type === "isp") {
+    } else if (productId === 2) {
       return [
         ...baseColumns.slice(0, 2),
         columnHelper.accessor("quantity", {
@@ -189,12 +190,12 @@ const InvoicesTable = ({
     return baseColumns;
   };
 
-  const columns = getColumns(activeType.toString());
+  const columns = getColumns(activeProductId);
 
   return (
     <Card className={cn("rounded-10 pt-0 pb-6 px-0 flex flex-col", className)}>
       <InvoicesTableHeading
-        activeCategory={activeType.toString()}
+        activeCategory={activeProductId.toString()}
         setActiveCategory={changeTab}
         setSearchTerm={setSearchTerm}
         className={cn(

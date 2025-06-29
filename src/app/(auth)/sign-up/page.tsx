@@ -9,7 +9,7 @@ import Link from "next/link";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { googleLogin, registerUser } from "@/services/Api";
+import { googleRegister, registerUser } from "@/services/Api";
 import useFetch from "@/hooks/useFetch";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
@@ -57,10 +57,12 @@ const SignUpPage = () => {
     toastOnError: true,
   });
 
-  const { loading: googleLoading, fetch: oauthFetch } = useFetch(
-    googleLogin,
+  const { fetch: googleRegisterFetch, loading: googleLoading } = useFetch(
+    googleRegister,
     false,
-    { toastOnError: true }
+    {
+      toastOnError: true,
+    }
   );
 
   const router = useRouter();
@@ -97,12 +99,10 @@ const SignUpPage = () => {
   const onGoogleLogin = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     try {
-      oauthFetch().then((resp) => {
-        toast.success("you're being redirected...");
-        router.push(resp.url);
-      });
-    } catch (error) {
-      console.log("failed", error);
+      const url = await googleRegisterFetch();
+      window.location.assign(url);
+    } catch {
+      toast.error("Failed to start Google sign-in.");
     }
   };
 

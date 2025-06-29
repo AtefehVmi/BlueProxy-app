@@ -64,19 +64,27 @@ export type TrialStatusResponse = {
 export type Locations = { locations: Location[] };
 
 export interface InvoicesProps {
+  expire: string;
   id: number;
-  payment_id: string;
-  proxy_id: number;
-  gbs: number;
   total_amount: number;
-  status: string;
   auto_renew: boolean;
   created: string;
-  location?: string;
-  expire: string;
-  days?: string;
   quantity?: number;
-  proxies?: any[];
+  product: number;
+  duration: number;
+  plan: {
+    duration: number;
+    id: number;
+    name: string;
+    ppu: string;
+    min_quantity: number;
+  };
+  order_data: {
+    plan: number;
+    country: string;
+    product: number;
+    location: number;
+  };
 }
 
 export interface InvoicesData {

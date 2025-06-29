@@ -125,6 +125,7 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
     if (id) {
       fetch(id)
         .then((resp) => {
+          console.log("oder", resp.order);
           setOrderData({ ...resp.order, proxies: resp.proxies });
           formatProxies(resp.data, selectedFormat);
         })
@@ -202,9 +203,9 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
                     : "expired"
                 }
               />
-              {orderData?.location && (
+              {orderData?.order_data?.country && (
                 <Pill
-                  value={orderData?.location ?? "N/A"}
+                  value={orderData?.order_data?.country ?? "N/A"}
                   isLoading={loading}
                 />
               )}
