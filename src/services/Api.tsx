@@ -112,8 +112,7 @@ export async function googleLogin(params: {
 }
 
 export async function googleRegister(): Promise<any> {
-  const { data } = await instance.get("/user/oauth2/register/");
-  return data.url;
+  return await instance.get("/user/oauth2/register/");
 }
 
 export async function forgetPassword(payload: {
