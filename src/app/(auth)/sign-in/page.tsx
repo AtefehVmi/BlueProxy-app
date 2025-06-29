@@ -73,7 +73,7 @@ const SignInPage = () => {
       };
 
       const res = await loginFetch(payload);
-      localStorage.setItem("accessToken", res.accessToken);
+      localStorage.setItem("token", res.token);
 
       toast.success("Logged in successfully!");
       router.replace("/");

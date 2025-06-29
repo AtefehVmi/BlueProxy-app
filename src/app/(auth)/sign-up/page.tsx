@@ -74,8 +74,9 @@ const SignUpPage = () => {
 
   const onSubmit: SubmitHandler<RegisterFormData> = async (data) => {
     await registerFetch(data)
-      .then(() => {
+      .then((resp) => {
         localStorage.setItem("email", data.email);
+        localStorage.setItem("token", resp.token);
         toast.success(
           "Account created successfully. Please check your email to activate your account."
         );

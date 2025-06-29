@@ -32,7 +32,7 @@ export const instance = axios.create({
 instance.interceptors.request.use(
   async function (config) {
     if (isServer()) {
-      if (process.env.NODE_ENV === "development") {
+      if (process.env.NODE_ENV === "development" || process.env.ENV === "CD") {
         config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
       }
       // see: https://github.com/vercel/next.js/issues/49757
@@ -40,7 +40,7 @@ instance.interceptors.request.use(
       const headers = await cookies.headers();
       config.headers.Cookie = headers.get("Cookie");
     } else {
-      if (process.env.NODE_ENV === "development") {
+      if (process.env.NODE_ENV === "development" || process.env.ENV === "CD") {
         const token = clientStorage.getToken();
         if (token) {
           config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
