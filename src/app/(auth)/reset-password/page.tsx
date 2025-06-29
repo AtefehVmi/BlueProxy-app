@@ -17,11 +17,13 @@ import DarkLogoIcon from "public/auth-logo-dark.svg";
 import { useTheme } from "next-themes";
 import cn from "@/utils/cn";
 import { useEffect, useState } from "react";
+// import { Turnstile } from "@marsidev/react-turnstile";
 
 const changePassSchema = z
   .object({
     password: z.string().nonempty("Password is Required!"),
     confirm_password: z.string().nonempty("Confirm Password is Required!"),
+    // captcha: z.string().nonempty("Captcha verification failed"),
   })
   .refine((data) => data.password === data.confirm_password, {
     path: ["confirm_password"],
@@ -80,6 +82,7 @@ const ForgotPass = () => {
       const payload = {
         password: data.password,
         captcha: generateCaptcha(),
+        // captcha: data.captcha,
         token,
       };
 
@@ -152,6 +155,15 @@ const ForgotPass = () => {
               placeholder="Confirm your new Password"
               className="mt-5"
             />
+
+            {/* <Turnstile
+              {...register("captcha")}
+              siteKey={process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY!}
+              onSuccess={(token: any) => setValue("captcha", token)}
+              options={{
+                size: "invisible",
+              }}
+            /> */}
 
             <Button variant="primaryBig" className="w-full" loading={loading}>
               Update
