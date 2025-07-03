@@ -72,6 +72,9 @@ export interface InvoicesProps {
   quantity?: number;
   product: number;
   duration: number;
+  details?: {
+    proxies: string;
+  };
   plan: {
     duration: number;
     id: number;

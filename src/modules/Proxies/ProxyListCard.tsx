@@ -51,7 +51,6 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
 
   const handleFormatChange = (value: string) => {
     setSelectedFormat(value);
-    formatProxies([orderData], value);
   };
 
   const searchParams = useSearchParams();
@@ -72,62 +71,31 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
   }, [initialProxies]);
 
   useEffect(() => {
-    if (!orderData) {
+    if (!orderData || !orderData.details) {
       return;
     }
-    formatProxies([orderData], selectedFormat, true);
+    formatProxies(orderData.details?.proxies);
   }, [selectedPort]);
 
-  const formatProxy = (proxy: any, format?: string, formatPort?: boolean) => {
-    const { ip_address, port: orderPort, username, password } = proxy;
-    const finalFormat = format || selectedFormat;
-
-    let port = orderPort;
-    if (formatPort && selectedPort === "socks5") {
-      port = 12324;
-    }
-
-    switch (finalFormat) {
-      case "1":
-        return `${ip_address}:${port}:${username}:${password}`;
-      case "2":
-        return `${ip_address}:${port}@${username}:${password}`;
-      case "3":
-        return `${username}:${password}:${ip_address}:${port}`;
-      case "4":
-        return `${username}:${password}@${ip_address}:${port}`;
-      default:
-        return `${ip_address}:${port}:${username}:${password}`;
-    }
-  };
-
-  const formatProxies = (data: any, format: string, formatPort?: boolean) => {
+  const formatProxies = (data: string | string[]) => {
     if (!data?.length) return "";
+    if (data === "") return "";
+    let proxies: string[] = data as string[];
+    if (typeof data === "string") {
+      proxies = data.split("\n");
+    }
 
-    const totalProxies = new Array<string>();
-
-    data.forEach((proxyDetails: any) => {
-      if (proxyDetails?.credentials) {
-        totalProxies.push(proxyDetails.credentials);
-      } else if (proxyDetails.proxies?.length > 0) {
-        proxyDetails.proxies.forEach((proxy: any) => {
-          totalProxies.push(formatProxy(proxy, format, formatPort));
-        });
-      }
-    });
-
-    setProxies(totalProxies);
+    setProxies(proxies);
   };
 
-  useEffect(() => {
+  const fetchOrderDetails = () => {
     const id = searchParams.get("id");
 
     if (id) {
-      fetch(id)
+      fetch(id, selectedPort, selectedFormat)
         .then((resp) => {
-          console.log("oder", resp.order);
-          setOrderData({ ...resp.order, proxies: resp.proxies });
-          formatProxies(resp.data, selectedFormat);
+          setOrderData(resp);
+          formatProxies(resp.details?.proxies ?? "");
         })
         .catch((err) => {
           if (err.text) {
@@ -135,7 +103,11 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
           }
         });
     }
-  }, [searchParams]);
+  };
+
+  useEffect(() => {
+    fetchOrderDetails();
+  }, [searchParams, selectedFormat, selectedPort]);
 
   const downloadAll = () => {
     if (proxies && proxies.length > 0) {

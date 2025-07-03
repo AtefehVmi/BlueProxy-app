@@ -4,6 +4,7 @@ import axios from "axios";
 import {
   Country,
   InvoicesData,
+  InvoicesProps,
   Locations,
   ResiStates,
   TrialStatusResponse,
@@ -260,8 +261,8 @@ export async function getOrderData(
   id: number,
   port?: string,
   format?: string
-): Promise<any> {
-  return await instance.get(`/core/proxies/active/${id}`, {
+): Promise<InvoicesProps> {
+  return await instance.get(`/core/proxies/active/${id}/`, {
     params: { port, format },
   });
 }
