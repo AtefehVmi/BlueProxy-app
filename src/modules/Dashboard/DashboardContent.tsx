@@ -44,7 +44,7 @@ const DashboardContent = () => {
             href={"/"}
             Icon={DatacenterIcon}
             title="Datacenter Proxies"
-            desc="Leverage high-speed, low-latency IPs hosted in Tier-1 datacenters."
+            desc="Leverage high-speed, low-latency IPs hosted in Tier-1 datacenters"
             usecases={[
               "High Volume Scraping",
               "Low-Latency Bots",
