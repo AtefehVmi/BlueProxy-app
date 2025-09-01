@@ -12,7 +12,7 @@ import Link from "next/link";
 import TextSm from "../Typography/TextSm";
 import { logout } from "@/services/Api";
 import LogoutIcon from "public/icons/logout-sidebar-icon.svg";
-import LogoDarkIcon from "public/logo-dark.svg";
+import LogoDarkIcon from "public/Logo.svg";
 import { ROUTES } from "@/constants/routes";
 import ThemeToggle from "../ThemeToggle";
 import { useTheme } from "next-themes";

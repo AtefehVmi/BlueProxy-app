@@ -17,8 +17,8 @@ import LoginWithGoogle from "@/components/LoginWithGoogle";
 import TextXs from "@/components/Typography/TextXs";
 import TextSm from "@/components/Typography/TextSm";
 import PasswordInput from "@/components/PasswordInput";
-import LogoIcon from "public/Logo-black.svg";
-import DarkLogoIcon from "public/auth-logo-dark.svg";
+import LogoIcon from "public/Logo.svg";
+import DarkLogoIcon from "public/Logo.svg";
 import { useTheme } from "next-themes";
 import cn from "@/utils/cn";
 

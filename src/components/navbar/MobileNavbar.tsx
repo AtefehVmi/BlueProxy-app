@@ -1,8 +1,7 @@
 "use client";
 
 import cn from "@/utils/cn";
-import Image from "next/image";
-import Logo from "public/logo-mobile.png";
+import Logo from "public/logo-mobile.svg";
 import BarIcon from "public/icons/bars.svg";
 import ProfileIcon from "public/icons/profile.svg";
 import GiftIcon from "public/icons/gift.svg";
@@ -42,7 +41,7 @@ const MobileNavbar = ({ className }: { className?: string }) => {
     >
       <div className="flex items-center gap-3">
         <Link href={ROUTES.DASHBOARD}>
-          <Image src={Logo} alt="logo" quality={100} />
+          <Logo />
         </Link>
         <div
           onClick={() => setOpenMenu(!openMenu)}

@@ -15,10 +15,10 @@ const instrumentSans = Instrument_Sans({
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | BeyondProxy",
-    default: "Dashboard | BeyondProxy",
+    template: "%s | BlueProxy",
+    default: "Dashboard | BlueProxy",
   },
-  description: "BeyondProxy client area",
+  description: "BlueProxy client area",
 };
 
 export default function RootLayout({

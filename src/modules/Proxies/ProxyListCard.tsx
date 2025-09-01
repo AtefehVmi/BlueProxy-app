@@ -117,10 +117,10 @@ const ProxyListCard: React.FC<ProxyListCardProps> = ({
       a.href = url;
       a.download =
         type === "residential"
-          ? "beyondproxy-residential-export.txt"
+          ? "blueproxy-residential-export.txt"
           : type === "isp"
-          ? "beyondproxy-isp-export.txt"
-          : "beyondproxy-datacenter-export.txt";
+          ? "blueproxy-isp-export.txt"
+          : "blueproxy-datacenter-export.txt";
       a.click();
       URL.revokeObjectURL(url);
       setDownloadedAll(true);

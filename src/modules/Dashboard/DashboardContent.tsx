@@ -21,7 +21,7 @@ const DashboardContent = () => {
         <div className="mt-5 1420:mt-6 1700:mt-8">
           <ProxyCard
             bookmark
-            href={"https://beyondproxy.io/products/rotating-residential"}
+            href={"/"}
             Icon={RotatingIcon}
             title="Rotating Residential Proxies"
             desc="Rotate through pools of real-home IPs to stay undetected and avoid blocks."
@@ -29,7 +29,7 @@ const DashboardContent = () => {
           />
           <ProxyCard
             className="mt-5 1700:mt-8"
-            href={"https://beyondproxy.io/products/isp"}
+            href={"/"}
             Icon={IspIcon}
             title="ISP Proxies"
             desc="Assign static, ISP-backed IP addresses for stable, long-term connections."
@@ -41,7 +41,7 @@ const DashboardContent = () => {
           />
           <ProxyCard
             className="mt-5 1700:mt-8"
-            href={"https://beyondproxy.io/"}
+            href={"/"}
             Icon={DatacenterIcon}
             title="Datacenter Proxies"
             desc="Leverage high-speed, low-latency IPs hosted in Tier-1 datacenters."

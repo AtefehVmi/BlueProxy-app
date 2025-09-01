@@ -65,7 +65,7 @@ const Heading = ({ className }: { className?: string }) => {
             "rounded-lg bg-grey2 dark:bg-dark hover:bg-[#24A1DE] dark:hover:bg-[#24A1DE] p-3 ",
             "text-[#B1B1B1] hover:text-white dark:hover:text-white"
           )}
-          href={"https://t.me/beyondproxys"}
+          href={"PLACEHOLDER_HREF"}
           target="_blank"
         >
           <TelegramIcon className="" />

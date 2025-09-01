@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import Logo from "public/logo-mobile.png";
+import Logo from "public/logo-mobile.svg";
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import cn from "@/utils/cn";
@@ -70,7 +69,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ setCloseMenu }) => {
             )}
           >
             <div className="flex items-center gap-3">
-              <Image src={Logo} alt="logo" quality={100} />
+              <Logo />
               <div
                 className="bg-grey2 dark:bg-dark-300 rounded"
                 onClick={setCloseMenu}

@@ -2,7 +2,7 @@ import cn from "@/utils/cn";
 import Link from "next/link";
 import React from "react";
 
-const FOOTER_ITEMS = [{ name: "Support", href: "https://t.me/beyondproxys" }];
+const FOOTER_ITEMS = [{ name: "Support", href: "PLACEHOLDER_HREF" }];
 
 interface FooterProps {
   className?: string;
